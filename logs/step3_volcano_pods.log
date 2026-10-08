@@ -1,0 +1,4 @@
+NAME                                  READY   STATUS    RESTARTS   AGE
+volcano-admission-d5cf9dd6-wwgcw      1/1     Running   0          29s
+volcano-controllers-5c8c58f84-6r6q6   1/1     Running   0          29s
+volcano-scheduler-5c74f567f5-rqs9r    1/1     Running   0          29s

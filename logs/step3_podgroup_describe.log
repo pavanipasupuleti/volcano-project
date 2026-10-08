@@ -1,0 +1,42 @@
+Name:         gang-demo-3d0eb69a-44e7-4af8-9bbe-a59328a61d92
+Namespace:    default
+Labels:       <none>
+Annotations:  <none>
+API Version:  scheduling.volcano.sh/v1beta1
+Kind:         PodGroup
+Metadata:
+  Creation Timestamp:  2026-10-08T14:17:24Z
+  Generation:          3
+  Owner References:
+    API Version:           batch.volcano.sh/v1alpha1
+    Block Owner Deletion:  true
+    Controller:            true
+    Kind:                  Job
+    Name:                  gang-demo
+    UID:                   3d0eb69a-44e7-4af8-9bbe-a59328a61d92
+  Resource Version:        32226
+  UID:                     32685486-6319-4a62-8fbe-4373bcc9890f
+Spec:
+  Min Member:  2
+  Min Resources:
+    count/pods:    2
+    Cpu:           10
+    Pods:          2
+    requests.cpu:  10
+  Min Task Member:
+    Worker:  2
+  Queue:     default
+Status:
+  Conditions:
+    Last Transition Time:  2026-10-08T14:17:25Z
+    Message:               1/2 tasks in gang unschedulable: pod group is not ready, 2 Pending, 2 minAvailable; Pending: 1 Schedulable, 1 Unschedulable. Origin reason is gang-demo-worker-1: 0/2 nodes are unavailable: 1 Insufficient cpu, 1 node(s) had untolerated taint(s).
+    Reason:                NotEnoughResources
+    Status:                True
+    Transition ID:         f1fe4fe1-fa4f-47eb-834b-978ea0749cf8
+    Type:                  Unschedulable
+  Phase:                   Inqueue
+Events:
+  Type     Reason         Age              From     Message
+  ----     ------         ----             ----     -------
+  Warning  Unschedulable  10s              volcano  0/0 tasks in gang unschedulable: pod group is not ready, 2 minAvailable
+  Warning  Unschedulable  0s (x9 over 9s)  volcano  2/2 tasks in gang unschedulable: pod group is not ready, 2 Pending, 2 minAvailable; Pending: 1 Schedulable, 1 Unschedulable. Origin reason is gang-demo-worker-1: 0/2 nodes are unavailable: 1 Insufficient cpu, 1 node(s) had untolerated taint(s).

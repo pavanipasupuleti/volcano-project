@@ -1,0 +1,14 @@
+NAME: volcano
+LAST DEPLOYED: Thu Oct  8 19:46:27 2026
+NAMESPACE: volcano-system
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+NOTES:
+Thank you for installing volcano.
+
+Your release is named volcano.
+
+For more information on volcano, visit:
+https://volcano.sh/
