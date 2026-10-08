@@ -1,0 +1,11 @@
+NAME                                                    READY   STATUS    RESTARTS   AGE
+coredns-66bc5c9577-r9fjk                                1/1     Running   0          115s
+coredns-66bc5c9577-zcb4p                                1/1     Running   0          115s
+etcd-volcano-project-control-plane                      1/1     Running   0          2m3s
+kindnet-mz5np                                           1/1     Running   0          115s
+kindnet-vwlbj                                           1/1     Running   0          110s
+kube-apiserver-volcano-project-control-plane            1/1     Running   0          2m3s
+kube-controller-manager-volcano-project-control-plane   1/1     Running   0          2m3s
+kube-proxy-bt2sf                                        1/1     Running   0          110s
+kube-proxy-f9jvk                                        1/1     Running   0          115s
+kube-scheduler-volcano-project-control-plane            1/1     Running   0          2m2s
