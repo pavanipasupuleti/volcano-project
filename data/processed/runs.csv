@@ -1,0 +1,3 @@
+run_id,time_utc,scheduler,scenario,injected_cause,scheduled,schedule_latency_s,pod_states,podgroup_phase,podgroup_message,pod_event_message
+run001,2026-10-09T06:30:37+00:00,volcano,cpu-shortage-01,insufficient_cpu,False,,Pending,Inqueue,"1/1 tasks in gang unschedulable: pod group is not ready, 1 Pending, 1 minAvailable; Pending: 1 Unschedulable. Origin reason is cpu-shortage-01-worker-0: 0/5 nodes are unavailable: 5 Insufficient cpu.",0/5 nodes are unavailable: 5 Insufficient cpu.
+run002,2026-10-09T06:30:43+00:00,volcano,healthy-01,healthy,True,2.3,Succeeded,,,
