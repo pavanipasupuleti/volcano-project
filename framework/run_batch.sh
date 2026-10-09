@@ -24,6 +24,7 @@ SCENARIOS=(
   "healthy-01:healthy"
   "cpu-shortage-01:insufficient_cpu"
   "memory-shortage-01:insufficient_memory"
+  "cluster-capacity-01:exceeds_cluster_capacity"
   "selector-mismatch-01:node_selector_mismatch"
   "taint-01:untolerated_taint"
   "gang-unsat-01:gang_min_available"
