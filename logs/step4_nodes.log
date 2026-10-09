@@ -1,0 +1,6 @@
+NAME                            STATUS   ROLES           AGE   VERSION    TYPE
+kwok-node-0                     Ready    <none>          18s   fake       kwok
+kwok-node-1                     Ready    <none>          18s   fake       kwok
+kwok-node-2                     Ready    <none>          18s   fake       kwok
+volcano-project-control-plane   Ready    control-plane   23h   v1.34.11   
+volcano-project-worker          Ready    <none>          23h   v1.34.11   

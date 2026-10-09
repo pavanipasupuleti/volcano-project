@@ -1,0 +1,3 @@
+NAME                    READY   STATUS      RESTARTS   AGE   IP           NODE          NOMINATED NODE   READINESS GATES
+gang-kwok-ok-worker-0   0/1     Completed   0          16s   10.244.2.0   kwok-node-0   <none>           <none>
+gang-kwok-ok-worker-1   0/1     Completed   0          16s   10.244.4.0   kwok-node-2   <none>           <none>

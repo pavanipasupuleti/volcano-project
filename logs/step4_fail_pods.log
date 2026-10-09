@@ -1,0 +1,5 @@
+NAME                      READY   STATUS    RESTARTS   AGE   IP       NODE     NOMINATED NODE   READINESS GATES
+gang-kwok-fail-worker-0   0/1     Pending   0          14s   <none>   <none>   <none>           <none>
+gang-kwok-fail-worker-1   0/1     Pending   0          14s   <none>   <none>   <none>           <none>
+gang-kwok-fail-worker-2   0/1     Pending   0          14s   <none>   <none>   <none>           <none>
+gang-kwok-fail-worker-3   0/1     Pending   0          14s   <none>   <none>   <none>           <none>

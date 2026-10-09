@@ -1,0 +1,42 @@
+Name:         gang-kwok-fail-379af5f0-e60b-4634-9a07-892d2612d175
+Namespace:    default
+Labels:       <none>
+Annotations:  <none>
+API Version:  scheduling.volcano.sh/v1beta1
+Kind:         PodGroup
+Metadata:
+  Creation Timestamp:  2026-10-09T06:05:45Z
+  Generation:          3
+  Owner References:
+    API Version:           batch.volcano.sh/v1alpha1
+    Block Owner Deletion:  true
+    Controller:            true
+    Kind:                  Job
+    Name:                  gang-kwok-fail
+    UID:                   379af5f0-e60b-4634-9a07-892d2612d175
+  Resource Version:        50830
+  UID:                     ebace17c-f78b-474b-bb39-75b93a114fa9
+Spec:
+  Min Member:  4
+  Min Resources:
+    count/pods:    4
+    Cpu:           12
+    Pods:          4
+    requests.cpu:  12
+  Min Task Member:
+    Worker:  4
+  Queue:     default
+Status:
+  Conditions:
+    Last Transition Time:  2026-10-09T06:05:47Z
+    Message:               1/4 tasks in gang unschedulable: pod group is not ready, 4 Pending, 4 minAvailable; Pending: 1 Unschedulable, 3 Schedulable. Origin reason is gang-kwok-fail-worker-3: 0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 Insufficient cpu.
+    Reason:                NotEnoughResources
+    Status:                True
+    Transition ID:         b9322fc8-fbb7-44ff-b056-bd2ee4a521a6
+    Type:                  Unschedulable
+  Phase:                   Inqueue
+Events:
+  Type     Reason         Age                From     Message
+  ----     ------         ----               ----     -------
+  Warning  Unschedulable  14s                volcano  0/0 tasks in gang unschedulable: pod group is not ready, 4 minAvailable
+  Warning  Unschedulable  0s (x14 over 13s)  volcano  4/4 tasks in gang unschedulable: pod group is not ready, 4 Pending, 4 minAvailable; Pending: 1 Unschedulable, 3 Schedulable. Origin reason is gang-kwok-fail-worker-3: 0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 Insufficient cpu.
