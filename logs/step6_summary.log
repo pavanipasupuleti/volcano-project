@@ -1,0 +1,31 @@
+18 rows
+
+== healthy: 3 runs, scheduled=['True', 'True', 'True']
+   errors: []
+   wall_s: ['2.469', '2.293', '2.278'] api_s: ['1.0', '1.0', '1.0']
+   msg: 
+
+== insufficient_cpu: 3 runs, scheduled=['False', 'False', 'False']
+   errors: []
+   wall_s: ['', '', ''] api_s: ['', '', '']
+   msg: 1/1 tasks in gang unschedulable: pod group is not ready, 1 Pending, 1 minAvailable; Pending: 1 Unschedulable. Origin reason is cpu-shortage-01-worker-0: 0/5 nodes are unavailable: 5 Insufficient cpu.
+
+== insufficient_memory: 3 runs, scheduled=['False', 'False', 'False']
+   errors: []
+   wall_s: ['', '', ''] api_s: ['', '', '']
+   msg: 
+
+== node_selector_mismatch: 3 runs, scheduled=['False', 'False', 'False']
+   errors: []
+   wall_s: ['', '', ''] api_s: ['', '', '']
+   msg: 1/1 tasks in gang unschedulable: pod group is not ready, 1 Pending, 1 minAvailable; Pending: 1 Unschedulable. Origin reason is selector-mismatch-01-worker-0: 0/5 nodes are unavailable: 5 node(s) didn't match Pod's node affinity/selector.
+
+== untolerated_taint: 3 runs, scheduled=['False', 'False', 'False']
+   errors: []
+   wall_s: ['', '', ''] api_s: ['', '', '']
+   msg: 1/1 tasks in gang unschedulable: pod group is not ready, 1 Pending, 1 minAvailable; Pending: 1 Unschedulable. Origin reason is taint-01-worker-0: 0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 node(s) had untolerated taint(s)
+
+== gang_min_available: 3 runs, scheduled=['False', 'False', 'False']
+   errors: []
+   wall_s: ['', '', ''] api_s: ['', '', '']
+   msg: 5/8 tasks in gang unschedulable: pod group is not ready, 8 Pending, 8 minAvailable; Pending: 3 Schedulable, 5 Unschedulable. Origin reason is gang-unsat-01-worker-3: 0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 Insufficient

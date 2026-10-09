@@ -1,0 +1,13 @@
+{
+  "run_id": "test_healthy",
+  "time_utc": "2026-10-09T07:19:28+00:00",
+  "scheduler": "volcano",
+  "scenario": "healthy-01",
+  "injected_cause": "healthy",
+  "scheduled": true,
+  "schedule_latency_s": 2.4,
+  "pod_states": "Succeeded",
+  "podgroup_phase": "",
+  "podgroup_message": "",
+  "pod_event_message": ""
+}

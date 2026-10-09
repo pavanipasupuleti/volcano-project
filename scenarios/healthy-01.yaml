@@ -11,6 +11,8 @@ spec:
     template:
       spec:
         restartPolicy: Never
+        nodeSelector:
+          type: kwok
         tolerations:
         - key: kwok.x-k8s.io/node
           operator: Equal
