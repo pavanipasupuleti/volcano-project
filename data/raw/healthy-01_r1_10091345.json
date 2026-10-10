@@ -1,0 +1,299 @@
+{
+  "job": {
+    "apiVersion": "batch.volcano.sh/v1alpha1",
+    "kind": "Job",
+    "metadata": {
+      "annotations": {
+        "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"batch.volcano.sh/v1alpha1\",\"kind\":\"Job\",\"metadata\":{\"annotations\":{},\"name\":\"healthy-01\",\"namespace\":\"default\"},\"spec\":{\"minAvailable\":1,\"schedulerName\":\"volcano\",\"tasks\":[{\"name\":\"worker\",\"replicas\":1,\"template\":{\"spec\":{\"containers\":[{\"image\":\"registry.k8s.io/pause:3.10\",\"name\":\"pause\",\"resources\":{\"requests\":{\"cpu\":\"1\"}}}],\"nodeSelector\":{\"type\":\"kwok\"},\"restartPolicy\":\"Never\",\"tolerations\":[{\"effect\":\"NoSchedule\",\"key\":\"kwok.x-k8s.io/node\",\"operator\":\"Equal\",\"value\":\"fake\"}]}}}]}}\n"
+      },
+      "creationTimestamp": "2026-10-09T08:15:56Z",
+      "generation": 1,
+      "name": "healthy-01",
+      "namespace": "default",
+      "resourceVersion": "65554",
+      "uid": "4593efbc-3a98-44a5-b523-30cd876d81f9"
+    },
+    "spec": {
+      "maxRetry": 3,
+      "minAvailable": 1,
+      "queue": "default",
+      "schedulerName": "volcano",
+      "tasks": [
+        {
+          "maxRetry": 3,
+          "minAvailable": 1,
+          "name": "worker",
+          "replicas": 1,
+          "template": {
+            "metadata": {},
+            "spec": {
+              "containers": [
+                {
+                  "image": "registry.k8s.io/pause:3.10",
+                  "name": "pause",
+                  "resources": {
+                    "requests": {
+                      "cpu": "1"
+                    }
+                  }
+                }
+              ],
+              "nodeSelector": {
+                "type": "kwok"
+              },
+              "restartPolicy": "Never",
+              "tolerations": [
+                {
+                  "effect": "NoSchedule",
+                  "key": "kwok.x-k8s.io/node",
+                  "operator": "Equal",
+                  "value": "fake"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "status": {
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-10-09T08:15:56Z",
+          "status": "Pending"
+        },
+        {
+          "lastTransitionTime": "2026-10-09T08:15:57Z",
+          "status": "Running"
+        },
+        {
+          "lastTransitionTime": "2026-10-09T08:15:57Z",
+          "status": "Completed"
+        }
+      ],
+      "minAvailable": 1,
+      "runningDuration": "1s",
+      "state": {
+        "lastTransitionTime": "2026-10-09T08:15:57Z",
+        "phase": "Completed"
+      },
+      "version": 1
+    }
+  },
+  "podgroup": {},
+  "events": [],
+  "pods": [
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "annotations": {
+          "scheduling.k8s.io/group-name": "healthy-01-4593efbc-3a98-44a5-b523-30cd876d81f9",
+          "volcano.sh/job-name": "healthy-01",
+          "volcano.sh/job-retry-count": "0",
+          "volcano.sh/job-version": "0",
+          "volcano.sh/queue-name": "default",
+          "volcano.sh/task-index": "0",
+          "volcano.sh/task-spec": "worker",
+          "volcano.sh/template-uid": "healthy-01-worker"
+        },
+        "creationTimestamp": "2026-10-09T08:15:56Z",
+        "generation": 1,
+        "labels": {
+          "volcano.sh/job-name": "healthy-01",
+          "volcano.sh/job-namespace": "default",
+          "volcano.sh/queue-name": "default",
+          "volcano.sh/task-index": "0",
+          "volcano.sh/task-spec": "worker"
+        },
+        "name": "healthy-01-worker-0",
+        "namespace": "default",
+        "ownerReferences": [
+          {
+            "apiVersion": "batch.volcano.sh/v1alpha1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Job",
+            "name": "healthy-01",
+            "uid": "4593efbc-3a98-44a5-b523-30cd876d81f9"
+          }
+        ],
+        "resourceVersion": "65552",
+        "uid": "28fe2fe4-1585-49d7-bae7-e0cf1197abc2"
+      },
+      "spec": {
+        "containers": [
+          {
+            "image": "registry.k8s.io/pause:3.10",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "pause",
+            "resources": {
+              "requests": {
+                "cpu": "1"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-dk7g8",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "nodeName": "kwok-node-2",
+        "nodeSelector": {
+          "type": "kwok"
+        },
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Never",
+        "schedulerName": "volcano",
+        "securityContext": {},
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoSchedule",
+            "key": "kwok.x-k8s.io/node",
+            "operator": "Equal",
+            "value": "fake"
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ],
+        "volumes": [
+          {
+            "name": "kube-api-access-dk7g8",
+            "projected": {
+              "defaultMode": 420,
+              "sources": [
+                {
+                  "serviceAccountToken": {
+                    "expirationSeconds": 3607,
+                    "path": "token"
+                  }
+                },
+                {
+                  "configMap": {
+                    "items": [
+                      {
+                        "key": "ca.crt",
+                        "path": "ca.crt"
+                      }
+                    ],
+                    "name": "kube-root-ca.crt"
+                  }
+                },
+                {
+                  "downwardAPI": {
+                    "items": [
+                      {
+                        "fieldRef": {
+                          "apiVersion": "v1",
+                          "fieldPath": "metadata.namespace"
+                        },
+                        "path": "namespace"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-09T08:15:57Z",
+            "status": "True",
+            "type": "Initialized"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-09T08:15:57Z",
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-09T08:15:57Z",
+            "status": "True",
+            "type": "ContainersReady"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-09T08:15:57Z",
+            "status": "True",
+            "type": "PodScheduled"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "image": "registry.k8s.io/pause:3.10",
+            "imageID": "",
+            "lastState": {},
+            "name": "pause",
+            "ready": false,
+            "restartCount": 0,
+            "started": false,
+            "state": {
+              "terminated": {
+                "exitCode": 0,
+                "finishedAt": "2026-10-09T08:15:57Z",
+                "reason": "Completed",
+                "startedAt": "2026-10-09T08:15:57Z"
+              }
+            }
+          }
+        ],
+        "hostIP": "10.244.1.7",
+        "phase": "Succeeded",
+        "podIP": "10.244.4.0",
+        "podIPs": [
+          {
+            "ip": "10.244.4.0"
+          }
+        ],
+        "qosClass": "Burstable",
+        "startTime": "2026-10-09T08:15:57Z"
+      }
+    }
+  ],
+  "api_timestamp_latencies_s": {
+    "healthy-01-worker-0": 1.0
+  },
+  "run": {
+    "run_id": "healthy-01_r1_10091345",
+    "time_utc": "2026-10-09T08:15:58+00:00",
+    "scheduler": "volcano",
+    "scenario": "healthy-01",
+    "injected_cause": "healthy",
+    "scheduled": true,
+    "wall_clock_to_assignment_s": 2.397,
+    "api_timestamp_latency_s": 1.0,
+    "pod_states": "Succeeded",
+    "podgroup_phase": "",
+    "podgroup_message": "",
+    "pod_event_message": "",
+    "run_error": "",
+    "cleanup_error": ""
+  },
+  "capture_errors": []
+}

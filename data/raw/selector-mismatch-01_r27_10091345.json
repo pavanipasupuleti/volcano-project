@@ -1,0 +1,1139 @@
+{
+  "job": {
+    "apiVersion": "batch.volcano.sh/v1alpha1",
+    "kind": "Job",
+    "metadata": {
+      "annotations": {
+        "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"batch.volcano.sh/v1alpha1\",\"kind\":\"Job\",\"metadata\":{\"annotations\":{},\"name\":\"selector-mismatch-01\",\"namespace\":\"default\"},\"spec\":{\"minAvailable\":1,\"schedulerName\":\"volcano\",\"tasks\":[{\"name\":\"worker\",\"replicas\":1,\"template\":{\"spec\":{\"containers\":[{\"image\":\"registry.k8s.io/pause:3.10\",\"name\":\"pause\",\"resources\":{\"requests\":{\"cpu\":\"1\"}}}],\"nodeSelector\":{\"disktype\":\"ssd\"},\"restartPolicy\":\"Never\",\"tolerations\":[{\"effect\":\"NoSchedule\",\"key\":\"kwok.x-k8s.io/node\",\"operator\":\"Equal\",\"value\":\"fake\"}]}}}]}}\n"
+      },
+      "creationTimestamp": "2026-10-09T10:13:33Z",
+      "generation": 1,
+      "name": "selector-mismatch-01",
+      "namespace": "default",
+      "resourceVersion": "81228",
+      "uid": "9816bf98-62f0-48f5-86bb-1f862118efc3"
+    },
+    "spec": {
+      "maxRetry": 3,
+      "minAvailable": 1,
+      "queue": "default",
+      "schedulerName": "volcano",
+      "tasks": [
+        {
+          "maxRetry": 3,
+          "minAvailable": 1,
+          "name": "worker",
+          "replicas": 1,
+          "template": {
+            "metadata": {},
+            "spec": {
+              "containers": [
+                {
+                  "image": "registry.k8s.io/pause:3.10",
+                  "name": "pause",
+                  "resources": {
+                    "requests": {
+                      "cpu": "1"
+                    }
+                  }
+                }
+              ],
+              "nodeSelector": {
+                "disktype": "ssd"
+              },
+              "restartPolicy": "Never",
+              "tolerations": [
+                {
+                  "effect": "NoSchedule",
+                  "key": "kwok.x-k8s.io/node",
+                  "operator": "Equal",
+                  "value": "fake"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "status": {
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-10-09T10:13:34Z",
+          "status": "Pending"
+        }
+      ],
+      "minAvailable": 1,
+      "pending": 1,
+      "state": {
+        "lastTransitionTime": "2026-10-09T10:13:34Z",
+        "phase": "Pending"
+      },
+      "taskStatusCount": {
+        "worker": {
+          "phase": {
+            "Pending": 1
+          }
+        }
+      }
+    }
+  },
+  "podgroup": {
+    "apiVersion": "scheduling.volcano.sh/v1beta1",
+    "kind": "PodGroup",
+    "metadata": {
+      "annotations": {
+        "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"batch.volcano.sh/v1alpha1\",\"kind\":\"Job\",\"metadata\":{\"annotations\":{},\"name\":\"selector-mismatch-01\",\"namespace\":\"default\"},\"spec\":{\"minAvailable\":1,\"schedulerName\":\"volcano\",\"tasks\":[{\"name\":\"worker\",\"replicas\":1,\"template\":{\"spec\":{\"containers\":[{\"image\":\"registry.k8s.io/pause:3.10\",\"name\":\"pause\",\"resources\":{\"requests\":{\"cpu\":\"1\"}}}],\"nodeSelector\":{\"disktype\":\"ssd\"},\"restartPolicy\":\"Never\",\"tolerations\":[{\"effect\":\"NoSchedule\",\"key\":\"kwok.x-k8s.io/node\",\"operator\":\"Equal\",\"value\":\"fake\"}]}}}]}}\n"
+      },
+      "creationTimestamp": "2026-10-09T10:13:33Z",
+      "generation": 3,
+      "name": "selector-mismatch-01-9816bf98-62f0-48f5-86bb-1f862118efc3",
+      "namespace": "default",
+      "ownerReferences": [
+        {
+          "apiVersion": "batch.volcano.sh/v1alpha1",
+          "blockOwnerDeletion": true,
+          "controller": true,
+          "kind": "Job",
+          "name": "selector-mismatch-01",
+          "uid": "9816bf98-62f0-48f5-86bb-1f862118efc3"
+        }
+      ],
+      "resourceVersion": "81233",
+      "uid": "d5d8cbe2-8a0f-4ad9-8892-65a71f7f2e6c"
+    },
+    "spec": {
+      "minMember": 1,
+      "minResources": {
+        "count/pods": "1",
+        "cpu": "1",
+        "pods": "1",
+        "requests.cpu": "1"
+      },
+      "minTaskMember": {
+        "worker": 1
+      },
+      "queue": "default"
+    },
+    "status": {
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-10-09T10:13:35Z",
+          "message": "1/1 tasks in gang unschedulable: pod group is not ready, 1 Pending, 1 minAvailable; Pending: 1 Unschedulable. Origin reason is selector-mismatch-01-worker-0: 0/5 nodes are unavailable: 5 node(s) didn't match Pod's node affinity/selector.",
+          "reason": "NotEnoughResources",
+          "status": "True",
+          "transitionID": "21e3971d-66e5-4622-91c5-4e3f0ab97fb1",
+          "type": "Unschedulable"
+        }
+      ],
+      "phase": "Inqueue"
+    }
+  },
+  "events": [
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T08:16:41Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "selector-mismatch-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "65722",
+        "uid": "e11368e9-c118-48bb-acf6-7df591e8871d"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T08:16:41Z",
+      "message": "0/5 nodes are unavailable: 5 node(s) didn't match Pod's node affinity/selector.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T08:16:41Z",
+        "name": "selector-mismatch-01-worker-0.18dcce800ea707e8",
+        "namespace": "default",
+        "resourceVersion": "65731",
+        "uid": "b4618ef7-612b-455c-9bc8-d2e871bf9236"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T08:18:45Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "selector-mismatch-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "66302",
+        "uid": "a5b679da-486c-4519-bb26-6f1a3fefc4b8"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T08:18:45Z",
+      "message": "0/5 nodes are unavailable: 5 node(s) didn't match Pod's node affinity/selector.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T08:18:46Z",
+        "name": "selector-mismatch-01-worker-0.18dcce9d1e35c9da",
+        "namespace": "default",
+        "resourceVersion": "66309",
+        "uid": "a9c8160b-cbba-4854-b1ef-520c7491eb4b"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T08:20:50Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "selector-mismatch-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "66894",
+        "uid": "8833c7e5-f0d0-4486-86e8-ba0b1128bce3"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T08:20:50Z",
+      "message": "0/5 nodes are unavailable: 5 node(s) didn't match Pod's node affinity/selector.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T08:20:50Z",
+        "name": "selector-mismatch-01-worker-0.18dcceba2b7bebe5",
+        "namespace": "default",
+        "resourceVersion": "66901",
+        "uid": "34a97b95-aa2b-46f2-931f-4382f24e1ca9"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T08:22:56Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "selector-mismatch-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "67484",
+        "uid": "9cb94f86-13cb-446b-b316-f00b6c11069d"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T08:22:56Z",
+      "message": "0/5 nodes are unavailable: 5 node(s) didn't match Pod's node affinity/selector.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T08:22:56Z",
+        "name": "selector-mismatch-01-worker-0.18dcced7794c4bf4",
+        "namespace": "default",
+        "resourceVersion": "67489",
+        "uid": "1530aa72-33b5-43b4-9aeb-05737899abbd"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T08:25:01Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "selector-mismatch-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "68078",
+        "uid": "17b89965-18c0-4cdd-ae9f-610896437634"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T08:25:01Z",
+      "message": "0/5 nodes are unavailable: 5 node(s) didn't match Pod's node affinity/selector.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T08:25:01Z",
+        "name": "selector-mismatch-01-worker-0.18dccef489239c0f",
+        "namespace": "default",
+        "resourceVersion": "68087",
+        "uid": "84e7ff16-2ee5-498e-80c3-765ead54bb4b"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T08:27:06Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "selector-mismatch-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "68688",
+        "uid": "0d3665d7-54e6-48f3-8a55-f7902dbea0f9"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T08:27:06Z",
+      "message": "0/5 nodes are unavailable: 5 node(s) didn't match Pod's node affinity/selector.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T08:27:06Z",
+        "name": "selector-mismatch-01-worker-0.18dccf119a7a550e",
+        "namespace": "default",
+        "resourceVersion": "68696",
+        "uid": "ee0cbaeb-d8b4-4804-b665-ff82fd8a3a80"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T08:29:12Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "selector-mismatch-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "69285",
+        "uid": "407fcb95-347f-49fb-9896-998ef871e16b"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T08:29:12Z",
+      "message": "0/5 nodes are unavailable: 5 node(s) didn't match Pod's node affinity/selector.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T08:29:12Z",
+        "name": "selector-mismatch-01-worker-0.18dccf2ee455e677",
+        "namespace": "default",
+        "resourceVersion": "69290",
+        "uid": "ea99f76c-d847-426d-af65-b4ed03793222"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T08:31:16Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "selector-mismatch-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "69891",
+        "uid": "5c747d41-5a42-4213-8b0d-460586409cfb"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T08:31:16Z",
+      "message": "0/5 nodes are unavailable: 5 node(s) didn't match Pod's node affinity/selector.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T08:31:16Z",
+        "name": "selector-mismatch-01-worker-0.18dccf4bf4c899c3",
+        "namespace": "default",
+        "resourceVersion": "69898",
+        "uid": "bdfb6d8e-01a0-4b68-bed1-c0d000b81993"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T09:35:57Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "selector-mismatch-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "70511",
+        "uid": "8f95c183-62b2-4ad2-8dc7-061d244a1b61"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T09:35:57Z",
+      "message": "0/5 nodes are unavailable: 5 node(s) didn't match Pod's node affinity/selector.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T09:35:57Z",
+        "name": "selector-mismatch-01-worker-0.18dcd2d394051812",
+        "namespace": "default",
+        "resourceVersion": "70518",
+        "uid": "0638ef19-d0f5-49da-93cc-0e1c0eac8f8c"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T09:38:03Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "selector-mismatch-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "71113",
+        "uid": "004402df-c060-43cf-8e28-6c88e321a927"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T09:38:03Z",
+      "message": "0/5 nodes are unavailable: 5 node(s) didn't match Pod's node affinity/selector.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T09:38:03Z",
+        "name": "selector-mismatch-01-worker-0.18dcd2f0dfd90340",
+        "namespace": "default",
+        "resourceVersion": "71121",
+        "uid": "7cfee44b-3d83-4211-9860-d6b0d6ec6c1a"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T09:40:08Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "selector-mismatch-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "71698",
+        "uid": "5b81cac5-1b33-4a4e-ba00-2a6b8db6a7db"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T09:40:08Z",
+      "message": "0/5 nodes are unavailable: 5 node(s) didn't match Pod's node affinity/selector.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T09:40:08Z",
+        "name": "selector-mismatch-01-worker-0.18dcd30deb56d7c3",
+        "namespace": "default",
+        "resourceVersion": "71705",
+        "uid": "052e03fb-314e-4cc9-ac42-d02e75b34107"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T09:42:14Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "selector-mismatch-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "72310",
+        "uid": "0625ff4f-942b-40e5-9ead-92f14fdcc6da"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T09:42:14Z",
+      "message": "0/5 nodes are unavailable: 5 node(s) didn't match Pod's node affinity/selector.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T09:42:14Z",
+        "name": "selector-mismatch-01-worker-0.18dcd32b365162fe",
+        "namespace": "default",
+        "resourceVersion": "72316",
+        "uid": "38211327-c574-4015-a704-32bd1c29eed7"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T09:44:19Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "selector-mismatch-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "72905",
+        "uid": "ac6a84df-11e8-4b7a-a0ad-83cfcfab675c"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T09:44:19Z",
+      "message": "0/5 nodes are unavailable: 5 node(s) didn't match Pod's node affinity/selector.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T09:44:19Z",
+        "name": "selector-mismatch-01-worker-0.18dcd348420bf270",
+        "namespace": "default",
+        "resourceVersion": "72913",
+        "uid": "5ba86674-9ce4-4155-a45b-2c5a38a504d9"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T09:46:24Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "selector-mismatch-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "73479",
+        "uid": "843d6075-d68f-49c7-9ee5-a848e69ca0bc"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T09:46:24Z",
+      "message": "0/5 nodes are unavailable: 5 node(s) didn't match Pod's node affinity/selector.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T09:46:24Z",
+        "name": "selector-mismatch-01-worker-0.18dcd36585689030",
+        "namespace": "default",
+        "resourceVersion": "73484",
+        "uid": "a3f97a7c-092c-4640-a289-10caf38bb46e"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T09:48:30Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "selector-mismatch-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "74083",
+        "uid": "62ab85ed-1d10-48a5-bd82-35e0c91366a0"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T09:48:30Z",
+      "message": "0/5 nodes are unavailable: 5 node(s) didn't match Pod's node affinity/selector.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T09:48:30Z",
+        "name": "selector-mismatch-01-worker-0.18dcd382ce378af9",
+        "namespace": "default",
+        "resourceVersion": "74090",
+        "uid": "d3731a14-9151-44f6-befe-b3957a8318c2"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T09:50:35Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "selector-mismatch-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "74674",
+        "uid": "b172b9b8-27a7-4751-aa86-6cf205639b1b"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T09:50:35Z",
+      "message": "0/5 nodes are unavailable: 5 node(s) didn't match Pod's node affinity/selector.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T09:50:35Z",
+        "name": "selector-mismatch-01-worker-0.18dcd39fd8e31d88",
+        "namespace": "default",
+        "resourceVersion": "74681",
+        "uid": "a643ac82-7d9d-460e-af87-351c3bbf4bad"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T09:52:41Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "selector-mismatch-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "75277",
+        "uid": "38de9777-35e9-4a68-83e9-a4351e82a96c"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T09:52:41Z",
+      "message": "0/5 nodes are unavailable: 5 node(s) didn't match Pod's node affinity/selector.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T09:52:41Z",
+        "name": "selector-mismatch-01-worker-0.18dcd3bd21bab627",
+        "namespace": "default",
+        "resourceVersion": "75285",
+        "uid": "d81e4d9b-2897-48aa-8bb8-76614df5b731"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T09:54:45Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "selector-mismatch-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "75874",
+        "uid": "a153a9b6-f70d-4995-af8d-05537745e05b"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T09:54:45Z",
+      "message": "0/5 nodes are unavailable: 5 node(s) didn't match Pod's node affinity/selector.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T09:54:45Z",
+        "name": "selector-mismatch-01-worker-0.18dcd3da2d41f587",
+        "namespace": "default",
+        "resourceVersion": "75882",
+        "uid": "2ee83ba4-564a-4312-8815-09f4c6cf8b96"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T09:56:50Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "selector-mismatch-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "76458",
+        "uid": "1d3239f9-608d-483f-91f3-666093f18501"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T09:56:50Z",
+      "message": "0/5 nodes are unavailable: 5 node(s) didn't match Pod's node affinity/selector.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T09:56:50Z",
+        "name": "selector-mismatch-01-worker-0.18dcd3f73a203d4f",
+        "namespace": "default",
+        "resourceVersion": "76465",
+        "uid": "9eb6de01-92b7-48c7-bd16-64b42b6105e0"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T09:58:56Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "selector-mismatch-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "77038",
+        "uid": "ba7425a8-2b71-4dc3-a89b-124bfb5a6265"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T09:58:56Z",
+      "message": "0/5 nodes are unavailable: 5 node(s) didn't match Pod's node affinity/selector.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T09:58:56Z",
+        "name": "selector-mismatch-01-worker-0.18dcd4147f649afe",
+        "namespace": "default",
+        "resourceVersion": "77045",
+        "uid": "3db7898b-cad9-4f2e-b29c-22ec94be1fde"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T10:01:01Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "selector-mismatch-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "77632",
+        "uid": "465d731f-4975-48ba-996e-0156354d930a"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T10:01:01Z",
+      "message": "0/5 nodes are unavailable: 5 node(s) didn't match Pod's node affinity/selector.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T10:01:01Z",
+        "name": "selector-mismatch-01-worker-0.18dcd4318aedbca0",
+        "namespace": "default",
+        "resourceVersion": "77639",
+        "uid": "76def243-859e-4d42-9d1a-199845c5a3bd"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T10:03:06Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "selector-mismatch-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "78236",
+        "uid": "a93a7913-da83-435f-9771-9411ce1555fb"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T10:03:06Z",
+      "message": "0/5 nodes are unavailable: 5 node(s) didn't match Pod's node affinity/selector.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T10:03:06Z",
+        "name": "selector-mismatch-01-worker-0.18dcd44ed3fc7be6",
+        "namespace": "default",
+        "resourceVersion": "78241",
+        "uid": "3c0efe35-e070-4fb6-a170-f6c4681a1e12"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T10:05:12Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "selector-mismatch-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "78832",
+        "uid": "ae8862d2-f15e-4f7f-aa33-e4b46e743a2e"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T10:05:12Z",
+      "message": "0/5 nodes are unavailable: 5 node(s) didn't match Pod's node affinity/selector.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T10:05:12Z",
+        "name": "selector-mismatch-01-worker-0.18dcd46c1c333672",
+        "namespace": "default",
+        "resourceVersion": "78837",
+        "uid": "22e605a0-4395-41d7-bbce-fadc192eac81"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T10:07:18Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "selector-mismatch-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "79426",
+        "uid": "92063bc8-03ac-40a0-9f64-55af049ca298"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T10:07:18Z",
+      "message": "0/5 nodes are unavailable: 5 node(s) didn't match Pod's node affinity/selector.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T10:07:18Z",
+        "name": "selector-mismatch-01-worker-0.18dcd489635aa485",
+        "namespace": "default",
+        "resourceVersion": "79434",
+        "uid": "f7993549-c150-44cb-a845-1ab1d2707bc9"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T10:09:24Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "selector-mismatch-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "80033",
+        "uid": "23246ca6-4261-476b-9278-8ef60e059ff4"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T10:09:24Z",
+      "message": "0/5 nodes are unavailable: 5 node(s) didn't match Pod's node affinity/selector.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T10:09:24Z",
+        "name": "selector-mismatch-01-worker-0.18dcd4a6aba30c22",
+        "namespace": "default",
+        "resourceVersion": "80040",
+        "uid": "fa291182-5a7f-4424-b214-54d1e6724ccb"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T10:11:29Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "selector-mismatch-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "80626",
+        "uid": "d70aa123-b1c6-4e8c-a588-39aad904741b"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T10:11:29Z",
+      "message": "0/5 nodes are unavailable: 5 node(s) didn't match Pod's node affinity/selector.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T10:11:29Z",
+        "name": "selector-mismatch-01-worker-0.18dcd4c3f4b16cbc",
+        "namespace": "default",
+        "resourceVersion": "80634",
+        "uid": "e3682738-329d-4197-ae65-249d523e2364"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T10:13:35Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "selector-mismatch-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "81227",
+        "uid": "fa814c68-06a4-4f70-837c-0abcbdff84f0"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T10:13:35Z",
+      "message": "0/5 nodes are unavailable: 5 node(s) didn't match Pod's node affinity/selector.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T10:13:35Z",
+        "name": "selector-mismatch-01-worker-0.18dcd4e13b2dd059",
+        "namespace": "default",
+        "resourceVersion": "81236",
+        "uid": "e6bf3a9c-817c-499b-b320-62293be28377"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    }
+  ],
+  "pods": [
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "annotations": {
+          "scheduling.k8s.io/group-name": "selector-mismatch-01-9816bf98-62f0-48f5-86bb-1f862118efc3",
+          "volcano.sh/job-name": "selector-mismatch-01",
+          "volcano.sh/job-retry-count": "0",
+          "volcano.sh/job-version": "0",
+          "volcano.sh/queue-name": "default",
+          "volcano.sh/task-index": "0",
+          "volcano.sh/task-spec": "worker",
+          "volcano.sh/template-uid": "selector-mismatch-01-worker"
+        },
+        "creationTimestamp": "2026-10-09T10:13:34Z",
+        "generation": 1,
+        "labels": {
+          "volcano.sh/job-name": "selector-mismatch-01",
+          "volcano.sh/job-namespace": "default",
+          "volcano.sh/queue-name": "default",
+          "volcano.sh/task-index": "0",
+          "volcano.sh/task-spec": "worker"
+        },
+        "name": "selector-mismatch-01-worker-0",
+        "namespace": "default",
+        "ownerReferences": [
+          {
+            "apiVersion": "batch.volcano.sh/v1alpha1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Job",
+            "name": "selector-mismatch-01",
+            "uid": "9816bf98-62f0-48f5-86bb-1f862118efc3"
+          }
+        ],
+        "resourceVersion": "81235",
+        "uid": "fa814c68-06a4-4f70-837c-0abcbdff84f0"
+      },
+      "spec": {
+        "containers": [
+          {
+            "image": "registry.k8s.io/pause:3.10",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "pause",
+            "resources": {
+              "requests": {
+                "cpu": "1"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-kgpfb",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "nodeSelector": {
+          "disktype": "ssd"
+        },
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Never",
+        "schedulerName": "volcano",
+        "securityContext": {},
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoSchedule",
+            "key": "kwok.x-k8s.io/node",
+            "operator": "Equal",
+            "value": "fake"
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ],
+        "volumes": [
+          {
+            "name": "kube-api-access-kgpfb",
+            "projected": {
+              "defaultMode": 420,
+              "sources": [
+                {
+                  "serviceAccountToken": {
+                    "expirationSeconds": 3607,
+                    "path": "token"
+                  }
+                },
+                {
+                  "configMap": {
+                    "items": [
+                      {
+                        "key": "ca.crt",
+                        "path": "ca.crt"
+                      }
+                    ],
+                    "name": "kube-root-ca.crt"
+                  }
+                },
+                {
+                  "downwardAPI": {
+                    "items": [
+                      {
+                        "fieldRef": {
+                          "apiVersion": "v1",
+                          "fieldPath": "metadata.namespace"
+                        },
+                        "path": "namespace"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-09T10:13:35Z",
+            "message": "0/5 nodes are unavailable: 5 node(s) didn't match Pod's node affinity/selector.",
+            "reason": "Unschedulable",
+            "status": "False",
+            "type": "PodScheduled"
+          }
+        ],
+        "phase": "Pending",
+        "qosClass": "Burstable"
+      }
+    }
+  ],
+  "api_timestamp_latencies_s": {},
+  "run": {
+    "run_id": "selector-mismatch-01_r27_10091345",
+    "time_utc": "2026-10-09T10:13:54+00:00",
+    "scheduler": "volcano",
+    "scenario": "selector-mismatch-01",
+    "injected_cause": "node_selector_mismatch",
+    "scheduled": false,
+    "wall_clock_to_assignment_s": null,
+    "api_timestamp_latency_s": null,
+    "pod_states": "Pending",
+    "podgroup_phase": "Inqueue",
+    "podgroup_message": "1/1 tasks in gang unschedulable: pod group is not ready, 1 Pending, 1 minAvailable; Pending: 1 Unschedulable. Origin reason is selector-mismatch-01-worker-0: 0/5 nodes are unavailable: 5 node(s) didn't match Pod's node affinity/selector.",
+    "pod_event_message": "0/5 nodes are unavailable: 5 node(s) didn't match Pod's node affinity/selector.",
+    "run_error": "",
+    "cleanup_error": ""
+  },
+  "capture_errors": []
+}

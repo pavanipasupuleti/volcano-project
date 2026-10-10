@@ -1,0 +1,461 @@
+{
+  "job": {
+    "apiVersion": "batch.volcano.sh/v1alpha1",
+    "kind": "Job",
+    "metadata": {
+      "annotations": {
+        "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"batch.volcano.sh/v1alpha1\",\"kind\":\"Job\",\"metadata\":{\"annotations\":{},\"name\":\"memory-shortage-01\",\"namespace\":\"default\"},\"spec\":{\"minAvailable\":1,\"schedulerName\":\"volcano\",\"tasks\":[{\"name\":\"worker\",\"replicas\":1,\"template\":{\"spec\":{\"containers\":[{\"image\":\"registry.k8s.io/pause:3.10\",\"name\":\"pause\",\"resources\":{\"requests\":{\"cpu\":\"100m\",\"memory\":\"12Gi\"}}}],\"nodeSelector\":{\"type\":\"kwok\"},\"restartPolicy\":\"Never\",\"tolerations\":[{\"effect\":\"NoSchedule\",\"key\":\"kwok.x-k8s.io/node\",\"operator\":\"Equal\",\"value\":\"fake\"}]}}}]}}\n"
+      },
+      "creationTimestamp": "2026-10-09T08:18:03Z",
+      "generation": 1,
+      "name": "memory-shortage-01",
+      "namespace": "default",
+      "resourceVersion": "66153",
+      "uid": "ec626e93-f8cd-4499-a1ac-6833121cb84b"
+    },
+    "spec": {
+      "maxRetry": 3,
+      "minAvailable": 1,
+      "queue": "default",
+      "schedulerName": "volcano",
+      "tasks": [
+        {
+          "maxRetry": 3,
+          "minAvailable": 1,
+          "name": "worker",
+          "replicas": 1,
+          "template": {
+            "metadata": {},
+            "spec": {
+              "containers": [
+                {
+                  "image": "registry.k8s.io/pause:3.10",
+                  "name": "pause",
+                  "resources": {
+                    "requests": {
+                      "cpu": "100m",
+                      "memory": "12Gi"
+                    }
+                  }
+                }
+              ],
+              "nodeSelector": {
+                "type": "kwok"
+              },
+              "restartPolicy": "Never",
+              "tolerations": [
+                {
+                  "effect": "NoSchedule",
+                  "key": "kwok.x-k8s.io/node",
+                  "operator": "Equal",
+                  "value": "fake"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "status": {
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-10-09T08:18:03Z",
+          "status": "Pending"
+        }
+      ],
+      "minAvailable": 1,
+      "pending": 1,
+      "state": {
+        "lastTransitionTime": "2026-10-09T08:18:03Z",
+        "phase": "Pending"
+      },
+      "taskStatusCount": {
+        "worker": {
+          "phase": {
+            "Pending": 1
+          }
+        }
+      }
+    }
+  },
+  "podgroup": {
+    "apiVersion": "scheduling.volcano.sh/v1beta1",
+    "kind": "PodGroup",
+    "metadata": {
+      "annotations": {
+        "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"batch.volcano.sh/v1alpha1\",\"kind\":\"Job\",\"metadata\":{\"annotations\":{},\"name\":\"memory-shortage-01\",\"namespace\":\"default\"},\"spec\":{\"minAvailable\":1,\"schedulerName\":\"volcano\",\"tasks\":[{\"name\":\"worker\",\"replicas\":1,\"template\":{\"spec\":{\"containers\":[{\"image\":\"registry.k8s.io/pause:3.10\",\"name\":\"pause\",\"resources\":{\"requests\":{\"cpu\":\"100m\",\"memory\":\"12Gi\"}}}],\"nodeSelector\":{\"type\":\"kwok\"},\"restartPolicy\":\"Never\",\"tolerations\":[{\"effect\":\"NoSchedule\",\"key\":\"kwok.x-k8s.io/node\",\"operator\":\"Equal\",\"value\":\"fake\"}]}}}]}}\n"
+      },
+      "creationTimestamp": "2026-10-09T08:18:03Z",
+      "generation": 3,
+      "name": "memory-shortage-01-ec626e93-f8cd-4499-a1ac-6833121cb84b",
+      "namespace": "default",
+      "ownerReferences": [
+        {
+          "apiVersion": "batch.volcano.sh/v1alpha1",
+          "blockOwnerDeletion": true,
+          "controller": true,
+          "kind": "Job",
+          "name": "memory-shortage-01",
+          "uid": "ec626e93-f8cd-4499-a1ac-6833121cb84b"
+        }
+      ],
+      "resourceVersion": "66154",
+      "uid": "1e251b69-74e2-466e-997f-d069af89670d"
+    },
+    "spec": {
+      "minMember": 1,
+      "minResources": {
+        "count/pods": "1",
+        "cpu": "100m",
+        "memory": "12Gi",
+        "pods": "1",
+        "requests.cpu": "100m",
+        "requests.memory": "12Gi"
+      },
+      "minTaskMember": {
+        "worker": 1
+      },
+      "queue": "default"
+    },
+    "status": {
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-10-09T08:18:04Z",
+          "message": "1/1 tasks in gang unschedulable: pod group is not ready, 1 Pending, 1 minAvailable; Pending: 1 Unschedulable. Origin reason is memory-shortage-01-worker-0: 0/5 nodes are unavailable: 5 Insufficient memory.",
+          "reason": "NotEnoughResources",
+          "status": "True",
+          "transitionID": "b9e272e3-ab48-4ffc-8685-4dca76812e4f",
+          "type": "Unschedulable"
+        }
+      ],
+      "phase": "Inqueue"
+    }
+  },
+  "events": [
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T08:02:00Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "memory-shortage-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "63949",
+        "uid": "a2642b62-4631-4ec4-9202-97b693ff2677"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T08:02:00Z",
+      "message": "0/5 nodes are unavailable: 5 Insufficient memory.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T08:02:00Z",
+        "name": "memory-shortage-01-worker-0.18dccdb30618c030",
+        "namespace": "default",
+        "resourceVersion": "63954",
+        "uid": "8a158d39-8769-46f3-9f37-09b31e4f908d"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T08:05:21Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "memory-shortage-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "64331",
+        "uid": "6826ff1c-53d2-4846-9f91-330f133a7c76"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T08:05:21Z",
+      "message": "0/5 nodes are unavailable: 5 Insufficient memory.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T08:05:21Z",
+        "name": "memory-shortage-01-worker-0.18dccde1ca736119",
+        "namespace": "default",
+        "resourceVersion": "64337",
+        "uid": "2a16a91b-dbf0-4a1e-a52d-710f0ffd5b8d"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T08:05:41Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "memory-shortage-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "64399",
+        "uid": "7fea478a-2989-4128-a648-9a57493a1e0f"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T08:05:41Z",
+      "message": "0/5 nodes are unavailable: 5 Insufficient memory.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T08:05:41Z",
+        "name": "memory-shortage-01-worker-0.18dccde67917d6bc",
+        "namespace": "default",
+        "resourceVersion": "64405",
+        "uid": "94163cc9-76c7-480f-86bf-ff775c204e04"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T08:16:01Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "memory-shortage-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "65575",
+        "uid": "1f3d455b-3d16-42c4-b195-6e5c5375311b"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T08:16:01Z",
+      "message": "0/5 nodes are unavailable: 5 Insufficient memory.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T08:16:01Z",
+        "name": "memory-shortage-01-worker-0.18dcce76b48f5155",
+        "namespace": "default",
+        "resourceVersion": "65583",
+        "uid": "7fc73b17-2beb-4ebc-bc84-52237c4935a2"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T08:18:04Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "memory-shortage-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "66152",
+        "uid": "1e6595e8-046f-4754-b28a-5a4d97365fdb"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T08:18:04Z",
+      "message": "0/5 nodes are unavailable: 5 Insufficient memory.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T08:18:04Z",
+        "name": "memory-shortage-01-worker-0.18dcce938797806f",
+        "namespace": "default",
+        "resourceVersion": "66157",
+        "uid": "271967b4-1a03-4142-a7db-34a3572ab9ea"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    }
+  ],
+  "pods": [
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "annotations": {
+          "scheduling.k8s.io/group-name": "memory-shortage-01-ec626e93-f8cd-4499-a1ac-6833121cb84b",
+          "volcano.sh/job-name": "memory-shortage-01",
+          "volcano.sh/job-retry-count": "0",
+          "volcano.sh/job-version": "0",
+          "volcano.sh/queue-name": "default",
+          "volcano.sh/task-index": "0",
+          "volcano.sh/task-spec": "worker",
+          "volcano.sh/template-uid": "memory-shortage-01-worker"
+        },
+        "creationTimestamp": "2026-10-09T08:18:03Z",
+        "generation": 1,
+        "labels": {
+          "volcano.sh/job-name": "memory-shortage-01",
+          "volcano.sh/job-namespace": "default",
+          "volcano.sh/queue-name": "default",
+          "volcano.sh/task-index": "0",
+          "volcano.sh/task-spec": "worker"
+        },
+        "name": "memory-shortage-01-worker-0",
+        "namespace": "default",
+        "ownerReferences": [
+          {
+            "apiVersion": "batch.volcano.sh/v1alpha1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Job",
+            "name": "memory-shortage-01",
+            "uid": "ec626e93-f8cd-4499-a1ac-6833121cb84b"
+          }
+        ],
+        "resourceVersion": "66156",
+        "uid": "1e6595e8-046f-4754-b28a-5a4d97365fdb"
+      },
+      "spec": {
+        "containers": [
+          {
+            "image": "registry.k8s.io/pause:3.10",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "pause",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "12Gi"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-675f4",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "nodeSelector": {
+          "type": "kwok"
+        },
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Never",
+        "schedulerName": "volcano",
+        "securityContext": {},
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoSchedule",
+            "key": "kwok.x-k8s.io/node",
+            "operator": "Equal",
+            "value": "fake"
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ],
+        "volumes": [
+          {
+            "name": "kube-api-access-675f4",
+            "projected": {
+              "defaultMode": 420,
+              "sources": [
+                {
+                  "serviceAccountToken": {
+                    "expirationSeconds": 3607,
+                    "path": "token"
+                  }
+                },
+                {
+                  "configMap": {
+                    "items": [
+                      {
+                        "key": "ca.crt",
+                        "path": "ca.crt"
+                      }
+                    ],
+                    "name": "kube-root-ca.crt"
+                  }
+                },
+                {
+                  "downwardAPI": {
+                    "items": [
+                      {
+                        "fieldRef": {
+                          "apiVersion": "v1",
+                          "fieldPath": "metadata.namespace"
+                        },
+                        "path": "namespace"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-09T08:18:04Z",
+            "message": "0/5 nodes are unavailable: 5 Insufficient memory.",
+            "reason": "Unschedulable",
+            "status": "False",
+            "type": "PodScheduled"
+          }
+        ],
+        "phase": "Pending",
+        "qosClass": "Burstable"
+      }
+    }
+  ],
+  "api_timestamp_latencies_s": {},
+  "run": {
+    "run_id": "memory-shortage-01_r2_10091345",
+    "time_utc": "2026-10-09T08:18:23+00:00",
+    "scheduler": "volcano",
+    "scenario": "memory-shortage-01",
+    "injected_cause": "insufficient_memory",
+    "scheduled": false,
+    "wall_clock_to_assignment_s": null,
+    "api_timestamp_latency_s": null,
+    "pod_states": "Pending",
+    "podgroup_phase": "Inqueue",
+    "podgroup_message": "1/1 tasks in gang unschedulable: pod group is not ready, 1 Pending, 1 minAvailable; Pending: 1 Unschedulable. Origin reason is memory-shortage-01-worker-0: 0/5 nodes are unavailable: 5 Insufficient memory.",
+    "pod_event_message": "0/5 nodes are unavailable: 5 Insufficient memory.",
+    "run_error": "",
+    "cleanup_error": ""
+  },
+  "capture_errors": []
+}

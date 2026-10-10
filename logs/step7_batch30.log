@@ -1,0 +1,242 @@
+=== Round 1 of 30 ===
+>>> healthy-01_r1_10091345
+>>> cpu-shortage-01_r1_10091345
+RUN FAILED: cpu-shortage-01_r1_10091345 (see logs/batch_cpu-shortage-01_r1_10091345.log)
+>>> memory-shortage-01_r1_10091345
+>>> cluster-capacity-01_r1_10091345
+>>> selector-mismatch-01_r1_10091345
+>>> taint-01_r1_10091345
+>>> gang-unsat-01_r1_10091345
+=== Round 2 of 30 ===
+>>> healthy-01_r2_10091345
+>>> cpu-shortage-01_r2_10091345
+>>> memory-shortage-01_r2_10091345
+>>> cluster-capacity-01_r2_10091345
+>>> selector-mismatch-01_r2_10091345
+>>> taint-01_r2_10091345
+>>> gang-unsat-01_r2_10091345
+=== Round 3 of 30 ===
+>>> healthy-01_r3_10091345
+>>> cpu-shortage-01_r3_10091345
+>>> memory-shortage-01_r3_10091345
+>>> cluster-capacity-01_r3_10091345
+>>> selector-mismatch-01_r3_10091345
+>>> taint-01_r3_10091345
+>>> gang-unsat-01_r3_10091345
+=== Round 4 of 30 ===
+>>> healthy-01_r4_10091345
+>>> cpu-shortage-01_r4_10091345
+>>> memory-shortage-01_r4_10091345
+>>> cluster-capacity-01_r4_10091345
+>>> selector-mismatch-01_r4_10091345
+>>> taint-01_r4_10091345
+>>> gang-unsat-01_r4_10091345
+=== Round 5 of 30 ===
+>>> healthy-01_r5_10091345
+>>> cpu-shortage-01_r5_10091345
+>>> memory-shortage-01_r5_10091345
+>>> cluster-capacity-01_r5_10091345
+>>> selector-mismatch-01_r5_10091345
+>>> taint-01_r5_10091345
+>>> gang-unsat-01_r5_10091345
+=== Round 6 of 30 ===
+>>> healthy-01_r6_10091345
+>>> cpu-shortage-01_r6_10091345
+>>> memory-shortage-01_r6_10091345
+>>> cluster-capacity-01_r6_10091345
+>>> selector-mismatch-01_r6_10091345
+>>> taint-01_r6_10091345
+>>> gang-unsat-01_r6_10091345
+=== Round 7 of 30 ===
+>>> healthy-01_r7_10091345
+>>> cpu-shortage-01_r7_10091345
+>>> memory-shortage-01_r7_10091345
+>>> cluster-capacity-01_r7_10091345
+>>> selector-mismatch-01_r7_10091345
+>>> taint-01_r7_10091345
+>>> gang-unsat-01_r7_10091345
+=== Round 8 of 30 ===
+>>> healthy-01_r8_10091345
+>>> cpu-shortage-01_r8_10091345
+>>> memory-shortage-01_r8_10091345
+>>> cluster-capacity-01_r8_10091345
+>>> selector-mismatch-01_r8_10091345
+>>> taint-01_r8_10091345
+>>> gang-unsat-01_r8_10091345
+=== Round 9 of 30 ===
+>>> healthy-01_r9_10091345
+>>> cpu-shortage-01_r9_10091345
+>>> memory-shortage-01_r9_10091345
+>>> cluster-capacity-01_r9_10091345
+>>> selector-mismatch-01_r9_10091345
+>>> taint-01_r9_10091345
+>>> gang-unsat-01_r9_10091345
+=== Round 10 of 30 ===
+>>> healthy-01_r10_10091345
+>>> cpu-shortage-01_r10_10091345
+>>> memory-shortage-01_r10_10091345
+>>> cluster-capacity-01_r10_10091345
+>>> selector-mismatch-01_r10_10091345
+>>> taint-01_r10_10091345
+>>> gang-unsat-01_r10_10091345
+=== Round 11 of 30 ===
+>>> healthy-01_r11_10091345
+>>> cpu-shortage-01_r11_10091345
+>>> memory-shortage-01_r11_10091345
+>>> cluster-capacity-01_r11_10091345
+>>> selector-mismatch-01_r11_10091345
+>>> taint-01_r11_10091345
+>>> gang-unsat-01_r11_10091345
+=== Round 12 of 30 ===
+>>> healthy-01_r12_10091345
+>>> cpu-shortage-01_r12_10091345
+>>> memory-shortage-01_r12_10091345
+>>> cluster-capacity-01_r12_10091345
+>>> selector-mismatch-01_r12_10091345
+>>> taint-01_r12_10091345
+>>> gang-unsat-01_r12_10091345
+=== Round 13 of 30 ===
+>>> healthy-01_r13_10091345
+>>> cpu-shortage-01_r13_10091345
+>>> memory-shortage-01_r13_10091345
+>>> cluster-capacity-01_r13_10091345
+>>> selector-mismatch-01_r13_10091345
+>>> taint-01_r13_10091345
+>>> gang-unsat-01_r13_10091345
+=== Round 14 of 30 ===
+>>> healthy-01_r14_10091345
+>>> cpu-shortage-01_r14_10091345
+>>> memory-shortage-01_r14_10091345
+>>> cluster-capacity-01_r14_10091345
+>>> selector-mismatch-01_r14_10091345
+>>> taint-01_r14_10091345
+>>> gang-unsat-01_r14_10091345
+=== Round 15 of 30 ===
+>>> healthy-01_r15_10091345
+>>> cpu-shortage-01_r15_10091345
+>>> memory-shortage-01_r15_10091345
+>>> cluster-capacity-01_r15_10091345
+>>> selector-mismatch-01_r15_10091345
+>>> taint-01_r15_10091345
+>>> gang-unsat-01_r15_10091345
+=== Round 16 of 30 ===
+>>> healthy-01_r16_10091345
+>>> cpu-shortage-01_r16_10091345
+>>> memory-shortage-01_r16_10091345
+>>> cluster-capacity-01_r16_10091345
+>>> selector-mismatch-01_r16_10091345
+>>> taint-01_r16_10091345
+>>> gang-unsat-01_r16_10091345
+=== Round 17 of 30 ===
+>>> healthy-01_r17_10091345
+>>> cpu-shortage-01_r17_10091345
+>>> memory-shortage-01_r17_10091345
+>>> cluster-capacity-01_r17_10091345
+>>> selector-mismatch-01_r17_10091345
+>>> taint-01_r17_10091345
+>>> gang-unsat-01_r17_10091345
+=== Round 18 of 30 ===
+>>> healthy-01_r18_10091345
+>>> cpu-shortage-01_r18_10091345
+>>> memory-shortage-01_r18_10091345
+>>> cluster-capacity-01_r18_10091345
+>>> selector-mismatch-01_r18_10091345
+>>> taint-01_r18_10091345
+>>> gang-unsat-01_r18_10091345
+=== Round 19 of 30 ===
+>>> healthy-01_r19_10091345
+>>> cpu-shortage-01_r19_10091345
+>>> memory-shortage-01_r19_10091345
+>>> cluster-capacity-01_r19_10091345
+>>> selector-mismatch-01_r19_10091345
+>>> taint-01_r19_10091345
+>>> gang-unsat-01_r19_10091345
+=== Round 20 of 30 ===
+>>> healthy-01_r20_10091345
+>>> cpu-shortage-01_r20_10091345
+>>> memory-shortage-01_r20_10091345
+>>> cluster-capacity-01_r20_10091345
+>>> selector-mismatch-01_r20_10091345
+>>> taint-01_r20_10091345
+>>> gang-unsat-01_r20_10091345
+=== Round 21 of 30 ===
+>>> healthy-01_r21_10091345
+>>> cpu-shortage-01_r21_10091345
+>>> memory-shortage-01_r21_10091345
+>>> cluster-capacity-01_r21_10091345
+>>> selector-mismatch-01_r21_10091345
+>>> taint-01_r21_10091345
+>>> gang-unsat-01_r21_10091345
+=== Round 22 of 30 ===
+>>> healthy-01_r22_10091345
+>>> cpu-shortage-01_r22_10091345
+>>> memory-shortage-01_r22_10091345
+>>> cluster-capacity-01_r22_10091345
+>>> selector-mismatch-01_r22_10091345
+>>> taint-01_r22_10091345
+>>> gang-unsat-01_r22_10091345
+=== Round 23 of 30 ===
+>>> healthy-01_r23_10091345
+>>> cpu-shortage-01_r23_10091345
+>>> memory-shortage-01_r23_10091345
+>>> cluster-capacity-01_r23_10091345
+>>> selector-mismatch-01_r23_10091345
+>>> taint-01_r23_10091345
+>>> gang-unsat-01_r23_10091345
+=== Round 24 of 30 ===
+>>> healthy-01_r24_10091345
+>>> cpu-shortage-01_r24_10091345
+>>> memory-shortage-01_r24_10091345
+>>> cluster-capacity-01_r24_10091345
+>>> selector-mismatch-01_r24_10091345
+>>> taint-01_r24_10091345
+>>> gang-unsat-01_r24_10091345
+=== Round 25 of 30 ===
+>>> healthy-01_r25_10091345
+>>> cpu-shortage-01_r25_10091345
+>>> memory-shortage-01_r25_10091345
+>>> cluster-capacity-01_r25_10091345
+>>> selector-mismatch-01_r25_10091345
+>>> taint-01_r25_10091345
+>>> gang-unsat-01_r25_10091345
+=== Round 26 of 30 ===
+>>> healthy-01_r26_10091345
+>>> cpu-shortage-01_r26_10091345
+>>> memory-shortage-01_r26_10091345
+>>> cluster-capacity-01_r26_10091345
+>>> selector-mismatch-01_r26_10091345
+>>> taint-01_r26_10091345
+>>> gang-unsat-01_r26_10091345
+=== Round 27 of 30 ===
+>>> healthy-01_r27_10091345
+>>> cpu-shortage-01_r27_10091345
+>>> memory-shortage-01_r27_10091345
+>>> cluster-capacity-01_r27_10091345
+>>> selector-mismatch-01_r27_10091345
+>>> taint-01_r27_10091345
+>>> gang-unsat-01_r27_10091345
+=== Round 28 of 30 ===
+>>> healthy-01_r28_10091345
+>>> cpu-shortage-01_r28_10091345
+>>> memory-shortage-01_r28_10091345
+>>> cluster-capacity-01_r28_10091345
+>>> selector-mismatch-01_r28_10091345
+>>> taint-01_r28_10091345
+>>> gang-unsat-01_r28_10091345
+=== Round 29 of 30 ===
+>>> healthy-01_r29_10091345
+>>> cpu-shortage-01_r29_10091345
+>>> memory-shortage-01_r29_10091345
+>>> cluster-capacity-01_r29_10091345
+>>> selector-mismatch-01_r29_10091345
+>>> taint-01_r29_10091345
+>>> gang-unsat-01_r29_10091345
+=== Round 30 of 30 ===
+>>> healthy-01_r30_10091345
+>>> cpu-shortage-01_r30_10091345
+>>> memory-shortage-01_r30_10091345
+>>> cluster-capacity-01_r30_10091345
+>>> selector-mismatch-01_r30_10091345
+>>> taint-01_r30_10091345
+>>> gang-unsat-01_r30_10091345
+Batch finished. Failed operations: 1

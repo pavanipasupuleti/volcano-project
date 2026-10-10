@@ -158,6 +158,26 @@ def append_csv_row(row):
 try:
     # Start the wall-clock timer before apply, matching the earlier runs.
     apply_attempted = True
+
+    # Remove resources left by an earlier run of the same scenario.
+    kubectl(
+        "delete", "job.batch.volcano.sh", job_name,
+        "--ignore-not-found=true",
+        "--cascade=foreground",
+        "--wait=true",
+        timeout=45,
+    )
+    kubectl(
+        "delete", "pods", "-l",
+        f"volcano.sh/job-name={job_name}",
+        "--ignore-not-found=true",
+        "--wait=true",
+        timeout=45,
+    )
+
+    # Create a fresh Job for this experiment.
+    # Start timing immediately before apply.
+    started = time.monotonic()
     kubectl("apply", "-f", scenario_path)
 
     job_doc = json.loads(

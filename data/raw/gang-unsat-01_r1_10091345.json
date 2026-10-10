@@ -1,0 +1,3081 @@
+{
+  "job": {
+    "apiVersion": "batch.volcano.sh/v1alpha1",
+    "kind": "Job",
+    "metadata": {
+      "annotations": {
+        "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"batch.volcano.sh/v1alpha1\",\"kind\":\"Job\",\"metadata\":{\"annotations\":{},\"name\":\"gang-unsat-01\",\"namespace\":\"default\"},\"spec\":{\"minAvailable\":8,\"schedulerName\":\"volcano\",\"tasks\":[{\"name\":\"worker\",\"replicas\":8,\"template\":{\"spec\":{\"containers\":[{\"image\":\"registry.k8s.io/pause:3.10\",\"name\":\"pause\",\"resources\":{\"requests\":{\"cpu\":\"3\"}}}],\"nodeSelector\":{\"type\":\"kwok\"},\"restartPolicy\":\"Never\",\"tolerations\":[{\"effect\":\"NoSchedule\",\"key\":\"kwok.x-k8s.io/node\",\"operator\":\"Equal\",\"value\":\"fake\"}]}}}]}}\n"
+      },
+      "creationTimestamp": "2026-10-09T08:17:21Z",
+      "generation": 1,
+      "name": "gang-unsat-01",
+      "namespace": "default",
+      "resourceVersion": "65879",
+      "uid": "00a521a7-9a7a-4bb3-98d1-df166c6a5447"
+    },
+    "spec": {
+      "maxRetry": 3,
+      "minAvailable": 8,
+      "queue": "default",
+      "schedulerName": "volcano",
+      "tasks": [
+        {
+          "maxRetry": 3,
+          "minAvailable": 8,
+          "name": "worker",
+          "replicas": 8,
+          "template": {
+            "metadata": {},
+            "spec": {
+              "containers": [
+                {
+                  "image": "registry.k8s.io/pause:3.10",
+                  "name": "pause",
+                  "resources": {
+                    "requests": {
+                      "cpu": "3"
+                    }
+                  }
+                }
+              ],
+              "nodeSelector": {
+                "type": "kwok"
+              },
+              "restartPolicy": "Never",
+              "tolerations": [
+                {
+                  "effect": "NoSchedule",
+                  "key": "kwok.x-k8s.io/node",
+                  "operator": "Equal",
+                  "value": "fake"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "status": {
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-10-09T08:17:21Z",
+          "status": "Pending"
+        }
+      ],
+      "minAvailable": 8,
+      "pending": 8,
+      "state": {
+        "lastTransitionTime": "2026-10-09T08:17:21Z",
+        "phase": "Pending"
+      },
+      "taskStatusCount": {
+        "worker": {
+          "phase": {
+            "Pending": 8
+          }
+        }
+      }
+    }
+  },
+  "podgroup": {
+    "apiVersion": "scheduling.volcano.sh/v1beta1",
+    "kind": "PodGroup",
+    "metadata": {
+      "annotations": {
+        "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"batch.volcano.sh/v1alpha1\",\"kind\":\"Job\",\"metadata\":{\"annotations\":{},\"name\":\"gang-unsat-01\",\"namespace\":\"default\"},\"spec\":{\"minAvailable\":8,\"schedulerName\":\"volcano\",\"tasks\":[{\"name\":\"worker\",\"replicas\":8,\"template\":{\"spec\":{\"containers\":[{\"image\":\"registry.k8s.io/pause:3.10\",\"name\":\"pause\",\"resources\":{\"requests\":{\"cpu\":\"3\"}}}],\"nodeSelector\":{\"type\":\"kwok\"},\"restartPolicy\":\"Never\",\"tolerations\":[{\"effect\":\"NoSchedule\",\"key\":\"kwok.x-k8s.io/node\",\"operator\":\"Equal\",\"value\":\"fake\"}]}}}]}}\n"
+      },
+      "creationTimestamp": "2026-10-09T08:17:21Z",
+      "generation": 3,
+      "name": "gang-unsat-01-00a521a7-9a7a-4bb3-98d1-df166c6a5447",
+      "namespace": "default",
+      "ownerReferences": [
+        {
+          "apiVersion": "batch.volcano.sh/v1alpha1",
+          "blockOwnerDeletion": true,
+          "controller": true,
+          "kind": "Job",
+          "name": "gang-unsat-01",
+          "uid": "00a521a7-9a7a-4bb3-98d1-df166c6a5447"
+        }
+      ],
+      "resourceVersion": "65882",
+      "uid": "65505232-0272-4046-a4d3-57cedcff4aeb"
+    },
+    "spec": {
+      "minMember": 8,
+      "minResources": {
+        "count/pods": "8",
+        "cpu": "24",
+        "pods": "8",
+        "requests.cpu": "24"
+      },
+      "minTaskMember": {
+        "worker": 8
+      },
+      "queue": "default"
+    },
+    "status": {
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-10-09T08:17:22Z",
+          "message": "5/8 tasks in gang unschedulable: pod group is not ready, 8 Pending, 8 minAvailable; Pending: 3 Schedulable, 5 Unschedulable. Origin reason is gang-unsat-01-worker-3: 0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 Insufficient cpu.",
+          "reason": "NotEnoughResources",
+          "status": "True",
+          "transitionID": "9d87aafe-c46a-436c-8b43-19a7f4e11a42",
+          "type": "Unschedulable"
+        }
+      ],
+      "phase": "Inqueue"
+    }
+  },
+  "events": [
+    {
+      "apiVersion": "v1",
+      "count": 4,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:49:27Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "62143",
+        "uid": "f207e1dd-f45b-4f68-83cf-eb77b7e71ba2"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:49:45Z",
+      "message": "Pod default/gang-unsat-01-worker-0 can possibly be assigned to kwok-node-1, once minAvailable is satisfied",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:49:27Z",
+        "name": "gang-unsat-01-worker-0.18dccd03c6acd2a6",
+        "namespace": "default",
+        "resourceVersion": "62298",
+        "uid": "4d73ce8c-eff8-44de-be14-7ca135af91b9"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 5,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:49:27Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-1",
+        "namespace": "default",
+        "resourceVersion": "62148",
+        "uid": "a496cf9c-4653-4d5b-836b-9966f59a2e45"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:49:45Z",
+      "message": "Pod default/gang-unsat-01-worker-1 can possibly be assigned to kwok-node-2, once minAvailable is satisfied",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:49:27Z",
+        "name": "gang-unsat-01-worker-1.18dccd03c6aab867",
+        "namespace": "default",
+        "resourceVersion": "62296",
+        "uid": "40e6d379-ae99-41ad-98fd-29bd7941822d"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 4,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:49:27Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-2",
+        "namespace": "default",
+        "resourceVersion": "62149",
+        "uid": "a9825544-ef13-4547-b508-6cc1b48f25af"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:49:45Z",
+      "message": "Pod default/gang-unsat-01-worker-2 can possibly be assigned to kwok-node-0, once minAvailable is satisfied",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:49:27Z",
+        "name": "gang-unsat-01-worker-2.18dccd03c6aa1815",
+        "namespace": "default",
+        "resourceVersion": "62297",
+        "uid": "c019be55-ce79-4398-80ee-feee442ffa30"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:49:27Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-3",
+        "namespace": "default",
+        "resourceVersion": "62145",
+        "uid": "3e515bd3-fa7f-4e5a-9104-2d491a317cdb"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:49:27Z",
+      "message": "0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 Insufficient cpu.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:49:27Z",
+        "name": "gang-unsat-01-worker-3.18dccd03c6aea18a",
+        "namespace": "default",
+        "resourceVersion": "62178",
+        "uid": "6b728c53-b395-4235-8b19-69f9df702ec3"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:49:27Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-4",
+        "namespace": "default",
+        "resourceVersion": "62147",
+        "uid": "6d144e4a-568b-4580-9d76-8200fddddbbb"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:49:27Z",
+      "message": "pod group is not ready, 8 Pending, 8 minAvailable; Pending: 3 Schedulable, 5 Unschedulable. Origin reason is gang-unsat-01-worker-3: 0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 Insufficient cpu.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:49:27Z",
+        "name": "gang-unsat-01-worker-4.18dccd03c6a9389d",
+        "namespace": "default",
+        "resourceVersion": "62167",
+        "uid": "1b3e5dbc-2c4e-46bc-a764-5118a42333ef"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:49:27Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-5",
+        "namespace": "default",
+        "resourceVersion": "62144",
+        "uid": "70e5ea00-00bd-46ac-a6a6-da8fe00b925b"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:49:27Z",
+      "message": "pod group is not ready, 8 Pending, 8 minAvailable; Pending: 3 Schedulable, 5 Unschedulable. Origin reason is gang-unsat-01-worker-3: 0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 Insufficient cpu.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:49:27Z",
+        "name": "gang-unsat-01-worker-5.18dccd03c6ad58ed",
+        "namespace": "default",
+        "resourceVersion": "62176",
+        "uid": "be1acd3d-80a2-4513-a5d8-0fca03cd6d2a"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:49:27Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-6",
+        "namespace": "default",
+        "resourceVersion": "62146",
+        "uid": "d7d55079-7a72-400f-903d-5435a93014a3"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:49:27Z",
+      "message": "pod group is not ready, 8 Pending, 8 minAvailable; Pending: 3 Schedulable, 5 Unschedulable. Origin reason is gang-unsat-01-worker-3: 0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 Insufficient cpu.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:49:27Z",
+        "name": "gang-unsat-01-worker-6.18dccd03c6af8d0e",
+        "namespace": "default",
+        "resourceVersion": "62179",
+        "uid": "6f1bd262-9dca-4f61-be57-70bedf880962"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:49:27Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-7",
+        "namespace": "default",
+        "resourceVersion": "62150",
+        "uid": "e3a019cc-e9a7-4095-bcb8-c94cefb4ae37"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:49:27Z",
+      "message": "pod group is not ready, 8 Pending, 8 minAvailable; Pending: 3 Schedulable, 5 Unschedulable. Origin reason is gang-unsat-01-worker-3: 0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 Insufficient cpu.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:49:27Z",
+        "name": "gang-unsat-01-worker-7.18dccd03c6ac2fe4",
+        "namespace": "default",
+        "resourceVersion": "62173",
+        "uid": "777136dd-54bb-456b-b825-01ea25ab8698"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:49:28Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-1",
+        "namespace": "default",
+        "resourceVersion": "62165",
+        "uid": "a496cf9c-4653-4d5b-836b-9966f59a2e45"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:49:42Z",
+      "message": "Pod default/gang-unsat-01-worker-1 can possibly be assigned to kwok-node-0, once minAvailable is satisfied",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:49:28Z",
+        "name": "gang-unsat-01-worker-1.18dccd040344f901",
+        "namespace": "default",
+        "resourceVersion": "62276",
+        "uid": "d54b8d80-ab21-4644-8372-7d180f8f436d"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 6,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:49:28Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-2",
+        "namespace": "default",
+        "resourceVersion": "62163",
+        "uid": "a9825544-ef13-4547-b508-6cc1b48f25af"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:49:46Z",
+      "message": "Pod default/gang-unsat-01-worker-2 can possibly be assigned to kwok-node-2, once minAvailable is satisfied",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:49:28Z",
+        "name": "gang-unsat-01-worker-2.18dccd0403447819",
+        "namespace": "default",
+        "resourceVersion": "62306",
+        "uid": "747f505f-93ff-4b6f-9a33-ab8ecbd6599d"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:49:34Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "62159",
+        "uid": "f207e1dd-f45b-4f68-83cf-eb77b7e71ba2"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:49:46Z",
+      "message": "Pod default/gang-unsat-01-worker-0 can possibly be assigned to kwok-node-0, once minAvailable is satisfied",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:49:34Z",
+        "name": "gang-unsat-01-worker-0.18dccd056d499dfd",
+        "namespace": "default",
+        "resourceVersion": "62308",
+        "uid": "dcaa362f-b43d-4af0-9d6d-318eda0bb451"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 4,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:49:34Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-2",
+        "namespace": "default",
+        "resourceVersion": "62209",
+        "uid": "a9825544-ef13-4547-b508-6cc1b48f25af"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:49:44Z",
+      "message": "Pod default/gang-unsat-01-worker-2 can possibly be assigned to kwok-node-1, once minAvailable is satisfied",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:49:34Z",
+        "name": "gang-unsat-01-worker-2.18dccd056d4a6b8e",
+        "namespace": "default",
+        "resourceVersion": "62289",
+        "uid": "44ece6ac-8fce-4e07-8a9e-68d84653a2a4"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:49:35Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-1",
+        "namespace": "default",
+        "resourceVersion": "62217",
+        "uid": "a496cf9c-4653-4d5b-836b-9966f59a2e45"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:49:46Z",
+      "message": "Pod default/gang-unsat-01-worker-1 can possibly be assigned to kwok-node-1, once minAvailable is satisfied",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:49:36Z",
+        "name": "gang-unsat-01-worker-1.18dccd05a9ffe60b",
+        "namespace": "default",
+        "resourceVersion": "62307",
+        "uid": "70a43507-c548-4f36-b76a-71b6bf59a80e"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 2,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:49:42Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "62256",
+        "uid": "f207e1dd-f45b-4f68-83cf-eb77b7e71ba2"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:49:44Z",
+      "message": "Pod default/gang-unsat-01-worker-0 can possibly be assigned to kwok-node-2, once minAvailable is satisfied",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:49:42Z",
+        "name": "gang-unsat-01-worker-0.18dccd0713a799a1",
+        "namespace": "default",
+        "resourceVersion": "62290",
+        "uid": "fd4a2576-75d5-4159-a947-6b8efea9bc3b"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:49:48Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "62334",
+        "uid": "b918f930-1091-4310-b976-48646560812e"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:50:00Z",
+      "message": "Pod default/gang-unsat-01-worker-0 can possibly be assigned to kwok-node-0, once minAvailable is satisfied",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:49:48Z",
+        "name": "gang-unsat-01-worker-0.18dccd087fe03940",
+        "namespace": "default",
+        "resourceVersion": "62473",
+        "uid": "2a7f72eb-916b-48e5-98d6-dc7bda8f37a6"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:49:48Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-1",
+        "namespace": "default",
+        "resourceVersion": "62340",
+        "uid": "ac765c0c-95d5-4e07-98cf-6beecc05485c"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:49:58Z",
+      "message": "Pod default/gang-unsat-01-worker-1 can possibly be assigned to kwok-node-1, once minAvailable is satisfied",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:49:48Z",
+        "name": "gang-unsat-01-worker-1.18dccd087fe4fca6",
+        "namespace": "default",
+        "resourceVersion": "62460",
+        "uid": "d085009e-b41a-479f-ae27-bf410fc6b972"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 5,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:49:48Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-2",
+        "namespace": "default",
+        "resourceVersion": "62341",
+        "uid": "cfe21726-5197-4b2b-956f-5dc2cbdc3666"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:50:01Z",
+      "message": "Pod default/gang-unsat-01-worker-2 can possibly be assigned to kwok-node-2, once minAvailable is satisfied",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:49:48Z",
+        "name": "gang-unsat-01-worker-2.18dccd087fe02c11",
+        "namespace": "default",
+        "resourceVersion": "62480",
+        "uid": "e4a0b6cd-7f00-4d29-a5bc-9d85334ef9fa"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:49:48Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-3",
+        "namespace": "default",
+        "resourceVersion": "62338",
+        "uid": "ed44d1f1-d490-4a09-882a-1bec6be480bf"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:49:48Z",
+      "message": "0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 Insufficient cpu.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:49:48Z",
+        "name": "gang-unsat-01-worker-3.18dccd087fe6e7b3",
+        "namespace": "default",
+        "resourceVersion": "62368",
+        "uid": "adf96e1e-13d7-4582-be50-7b2ba2a3bb0b"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:49:48Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-4",
+        "namespace": "default",
+        "resourceVersion": "62337",
+        "uid": "4fc0d1ef-4e49-4803-9202-ca656cd7b285"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:49:48Z",
+      "message": "pod group is not ready, 8 Pending, 8 minAvailable; Pending: 3 Schedulable, 5 Unschedulable. Origin reason is gang-unsat-01-worker-3: 0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 Insufficient cpu.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:49:48Z",
+        "name": "gang-unsat-01-worker-4.18dccd087fe52022",
+        "namespace": "default",
+        "resourceVersion": "62366",
+        "uid": "2167a148-8dd2-43b8-baf9-f855f2dc412d"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:49:48Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-5",
+        "namespace": "default",
+        "resourceVersion": "62336",
+        "uid": "5b560f99-32dc-42b3-b6cd-2d61c365b2d5"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:49:48Z",
+      "message": "pod group is not ready, 8 Pending, 8 minAvailable; Pending: 3 Schedulable, 5 Unschedulable. Origin reason is gang-unsat-01-worker-3: 0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 Insufficient cpu.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:49:48Z",
+        "name": "gang-unsat-01-worker-5.18dccd087fe3801e",
+        "namespace": "default",
+        "resourceVersion": "62363",
+        "uid": "3f9a11bc-8f9d-436b-8ec9-2613e5b12b6b"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:49:48Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-6",
+        "namespace": "default",
+        "resourceVersion": "62339",
+        "uid": "858e5d4f-1860-4dc8-b900-4751c486e2c2"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:49:48Z",
+      "message": "pod group is not ready, 8 Pending, 8 minAvailable; Pending: 3 Schedulable, 5 Unschedulable. Origin reason is gang-unsat-01-worker-3: 0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 Insufficient cpu.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:49:48Z",
+        "name": "gang-unsat-01-worker-6.18dccd087fe22258",
+        "namespace": "default",
+        "resourceVersion": "62360",
+        "uid": "57cd68fe-1f40-47e6-a026-c811c77bdc55"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:49:48Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-7",
+        "namespace": "default",
+        "resourceVersion": "62335",
+        "uid": "0cda553b-2e89-44ee-80f5-1e407cfb74e1"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:49:48Z",
+      "message": "pod group is not ready, 8 Pending, 8 minAvailable; Pending: 3 Schedulable, 5 Unschedulable. Origin reason is gang-unsat-01-worker-3: 0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 Insufficient cpu.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:49:48Z",
+        "name": "gang-unsat-01-worker-7.18dccd087fe25d6d",
+        "namespace": "default",
+        "resourceVersion": "62362",
+        "uid": "0c4cb24a-8930-4e33-9da2-3259d2955e3d"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 5,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:49:49Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "62348",
+        "uid": "b918f930-1091-4310-b976-48646560812e"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:50:03Z",
+      "message": "Pod default/gang-unsat-01-worker-0 can possibly be assigned to kwok-node-2, once minAvailable is satisfied",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:49:49Z",
+        "name": "gang-unsat-01-worker-0.18dccd08bc586f2b",
+        "namespace": "default",
+        "resourceVersion": "62494",
+        "uid": "6b5b3b66-48f4-4583-8391-9471e44535f7"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 5,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:49:49Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-2",
+        "namespace": "default",
+        "resourceVersion": "62351",
+        "uid": "cfe21726-5197-4b2b-956f-5dc2cbdc3666"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:50:02Z",
+      "message": "Pod default/gang-unsat-01-worker-2 can possibly be assigned to kwok-node-0, once minAvailable is satisfied",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:49:49Z",
+        "name": "gang-unsat-01-worker-2.18dccd08bc57cffd",
+        "namespace": "default",
+        "resourceVersion": "62486",
+        "uid": "efbfcdd9-737d-468f-97d3-b1c848416fc7"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 5,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:49:50Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-1",
+        "namespace": "default",
+        "resourceVersion": "62350",
+        "uid": "ac765c0c-95d5-4e07-98cf-6beecc05485c"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:50:03Z",
+      "message": "Pod default/gang-unsat-01-worker-1 can possibly be assigned to kwok-node-0, once minAvailable is satisfied",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:49:50Z",
+        "name": "gang-unsat-01-worker-1.18dccd08f90f29a6",
+        "namespace": "default",
+        "resourceVersion": "62493",
+        "uid": "671da0e8-4a4c-47d5-a9fc-737554d87bfc"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 4,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:49:50Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-2",
+        "namespace": "default",
+        "resourceVersion": "62373",
+        "uid": "cfe21726-5197-4b2b-956f-5dc2cbdc3666"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:50:03Z",
+      "message": "Pod default/gang-unsat-01-worker-2 can possibly be assigned to kwok-node-1, once minAvailable is satisfied",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:49:50Z",
+        "name": "gang-unsat-01-worker-2.18dccd08f90eea02",
+        "namespace": "default",
+        "resourceVersion": "62492",
+        "uid": "a5c2dc40-a3cf-404f-9344-adb35bc30598"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:49:51Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "62374",
+        "uid": "b918f930-1091-4310-b976-48646560812e"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:50:01Z",
+      "message": "Pod default/gang-unsat-01-worker-0 can possibly be assigned to kwok-node-1, once minAvailable is satisfied",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:49:51Z",
+        "name": "gang-unsat-01-worker-0.18dccd0935573f6b",
+        "namespace": "default",
+        "resourceVersion": "62479",
+        "uid": "9fbe3e7b-50f3-414a-b198-580530fde27a"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 4,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:49:51Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-1",
+        "namespace": "default",
+        "resourceVersion": "62385",
+        "uid": "ac765c0c-95d5-4e07-98cf-6beecc05485c"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:50:02Z",
+      "message": "Pod default/gang-unsat-01-worker-1 can possibly be assigned to kwok-node-2, once minAvailable is satisfied",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:49:51Z",
+        "name": "gang-unsat-01-worker-1.18dccd09355622ea",
+        "namespace": "default",
+        "resourceVersion": "62487",
+        "uid": "010b34cd-5a5a-4e3b-9b59-db8688fd7672"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:50:08Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "62531",
+        "uid": "29761119-b394-4ff9-b931-273d61f5f0ee"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:50:24Z",
+      "message": "Pod default/gang-unsat-01-worker-0 can possibly be assigned to kwok-node-2, once minAvailable is satisfied",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:50:08Z",
+        "name": "gang-unsat-01-worker-0.18dccd0d3ac02cff",
+        "namespace": "default",
+        "resourceVersion": "62683",
+        "uid": "8596d970-80b2-4e2c-b54e-44cf9409a31a"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 4,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:50:08Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-1",
+        "namespace": "default",
+        "resourceVersion": "62533",
+        "uid": "08b3f886-d1fc-4c6f-b660-0875dbb7483f"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:50:25Z",
+      "message": "Pod default/gang-unsat-01-worker-1 can possibly be assigned to kwok-node-1, once minAvailable is satisfied",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:50:08Z",
+        "name": "gang-unsat-01-worker-1.18dccd0d3abe3db7",
+        "namespace": "default",
+        "resourceVersion": "62691",
+        "uid": "3ccd98ef-9a1e-4d41-8ea6-925df1edd515"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 5,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:50:08Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-2",
+        "namespace": "default",
+        "resourceVersion": "62532",
+        "uid": "bf7f89cd-7954-45a2-afb4-67326f16379f"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:50:25Z",
+      "message": "Pod default/gang-unsat-01-worker-2 can possibly be assigned to kwok-node-0, once minAvailable is satisfied",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:50:08Z",
+        "name": "gang-unsat-01-worker-2.18dccd0d3ac4820b",
+        "namespace": "default",
+        "resourceVersion": "62690",
+        "uid": "af3722ae-af52-4a8e-9699-8599a11593c2"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:50:08Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-3",
+        "namespace": "default",
+        "resourceVersion": "62530",
+        "uid": "167bb262-0813-4a72-a850-5f7802941bfa"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:50:08Z",
+      "message": "0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 Insufficient cpu.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:50:08Z",
+        "name": "gang-unsat-01-worker-3.18dccd0d3abda823",
+        "namespace": "default",
+        "resourceVersion": "62552",
+        "uid": "7aed5da3-f202-4cea-aad3-14fbb7ca54f8"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:50:08Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-4",
+        "namespace": "default",
+        "resourceVersion": "62537",
+        "uid": "919a7ccf-6908-4a70-8324-0003c57b6123"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:50:08Z",
+      "message": "pod group is not ready, 8 Pending, 8 minAvailable; Pending: 3 Schedulable, 5 Unschedulable. Origin reason is gang-unsat-01-worker-3: 0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 Insufficient cpu.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:50:08Z",
+        "name": "gang-unsat-01-worker-4.18dccd0d3ac3924c",
+        "namespace": "default",
+        "resourceVersion": "62561",
+        "uid": "4787d7c6-d9bb-4cef-8df4-9d3f785048cf"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:50:08Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-5",
+        "namespace": "default",
+        "resourceVersion": "62536",
+        "uid": "013001fa-ba38-46ab-99c3-e015647b60d2"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:50:08Z",
+      "message": "pod group is not ready, 8 Pending, 8 minAvailable; Pending: 3 Schedulable, 5 Unschedulable. Origin reason is gang-unsat-01-worker-3: 0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 Insufficient cpu.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:50:08Z",
+        "name": "gang-unsat-01-worker-5.18dccd0d3ac396b1",
+        "namespace": "default",
+        "resourceVersion": "62562",
+        "uid": "3d57f176-af5a-4bd2-bf74-65edd06b6d5c"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:50:08Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-6",
+        "namespace": "default",
+        "resourceVersion": "62534",
+        "uid": "71c10e24-b225-42e1-ae93-36f1cd82fa9c"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:50:08Z",
+      "message": "pod group is not ready, 8 Pending, 8 minAvailable; Pending: 3 Schedulable, 5 Unschedulable. Origin reason is gang-unsat-01-worker-3: 0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 Insufficient cpu.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:50:08Z",
+        "name": "gang-unsat-01-worker-6.18dccd0d3ac231ec",
+        "namespace": "default",
+        "resourceVersion": "62557",
+        "uid": "65323b90-ceae-4b67-abdc-57e2ec95d91b"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:50:08Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-7",
+        "namespace": "default",
+        "resourceVersion": "62535",
+        "uid": "817bae42-335b-420f-b0c5-7ef024d9ac37"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:50:08Z",
+      "message": "pod group is not ready, 8 Pending, 8 minAvailable; Pending: 3 Schedulable, 5 Unschedulable. Origin reason is gang-unsat-01-worker-3: 0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 Insufficient cpu.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:50:08Z",
+        "name": "gang-unsat-01-worker-7.18dccd0d3ac23caa",
+        "namespace": "default",
+        "resourceVersion": "62559",
+        "uid": "afa453a8-4480-4a63-9367-2402e7a2c2a6"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 4,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:50:09Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-1",
+        "namespace": "default",
+        "resourceVersion": "62548",
+        "uid": "08b3f886-d1fc-4c6f-b660-0875dbb7483f"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:50:26Z",
+      "message": "Pod default/gang-unsat-01-worker-1 can possibly be assigned to kwok-node-0, once minAvailable is satisfied",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:50:09Z",
+        "name": "gang-unsat-01-worker-1.18dccd0d7732c229",
+        "namespace": "default",
+        "resourceVersion": "62698",
+        "uid": "53ba6593-3964-423c-bf00-3890e3c3d20b"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 7,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:50:09Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-2",
+        "namespace": "default",
+        "resourceVersion": "62550",
+        "uid": "bf7f89cd-7954-45a2-afb4-67326f16379f"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:50:26Z",
+      "message": "Pod default/gang-unsat-01-worker-2 can possibly be assigned to kwok-node-1, once minAvailable is satisfied",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:50:09Z",
+        "name": "gang-unsat-01-worker-2.18dccd0d77331484",
+        "namespace": "default",
+        "resourceVersion": "62697",
+        "uid": "e8a6e308-e546-44a5-a8d8-efd3a9e56772"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 4,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:50:10Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "62543",
+        "uid": "29761119-b394-4ff9-b931-273d61f5f0ee"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:50:23Z",
+      "message": "Pod default/gang-unsat-01-worker-0 can possibly be assigned to kwok-node-1, once minAvailable is satisfied",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:50:10Z",
+        "name": "gang-unsat-01-worker-0.18dccd0db3f9f422",
+        "namespace": "default",
+        "resourceVersion": "62675",
+        "uid": "64f9818b-e6f7-4cbb-a49e-0ed71f4b29dc"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:50:10Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-1",
+        "namespace": "default",
+        "resourceVersion": "62569",
+        "uid": "08b3f886-d1fc-4c6f-b660-0875dbb7483f"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:50:22Z",
+      "message": "Pod default/gang-unsat-01-worker-1 can possibly be assigned to kwok-node-2, once minAvailable is satisfied",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:50:10Z",
+        "name": "gang-unsat-01-worker-1.18dccd0db3f96eac",
+        "namespace": "default",
+        "resourceVersion": "62668",
+        "uid": "97d3ede2-ea0a-4d38-9d18-393b9a71f433"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:50:16Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "62592",
+        "uid": "29761119-b394-4ff9-b931-273d61f5f0ee"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:50:20Z",
+      "message": "Pod default/gang-unsat-01-worker-0 can possibly be assigned to kwok-node-0, once minAvailable is satisfied",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:50:16Z",
+        "name": "gang-unsat-01-worker-0.18dccd0f1cd8d12b",
+        "namespace": "default",
+        "resourceVersion": "62656",
+        "uid": "10dafc50-aa82-41a4-9678-7a95e7cff8cd"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T07:50:16Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-2",
+        "namespace": "default",
+        "resourceVersion": "62593",
+        "uid": "bf7f89cd-7954-45a2-afb4-67326f16379f"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T07:50:23Z",
+      "message": "Pod default/gang-unsat-01-worker-2 can possibly be assigned to kwok-node-2, once minAvailable is satisfied",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T07:50:16Z",
+        "name": "gang-unsat-01-worker-2.18dccd0f1cd224ff",
+        "namespace": "default",
+        "resourceVersion": "62676",
+        "uid": "511b28b9-4624-4cd8-9b29-ae6c963cddb4"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 5,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T08:17:22Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "65875",
+        "uid": "2568f8f8-912c-4030-920d-021b36733232"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T08:17:36Z",
+      "message": "Pod default/gang-unsat-01-worker-0 can possibly be assigned to kwok-node-0, once minAvailable is satisfied",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T08:17:22Z",
+        "name": "gang-unsat-01-worker-0.18dcce89a7d3b8ff",
+        "namespace": "default",
+        "resourceVersion": "66010",
+        "uid": "f83d9cca-d2e8-441f-a038-22e13323d562"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 4,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T08:17:22Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-1",
+        "namespace": "default",
+        "resourceVersion": "65871",
+        "uid": "1289a6ed-cad6-48ed-9772-014d4a5e893f"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T08:17:36Z",
+      "message": "Pod default/gang-unsat-01-worker-1 can possibly be assigned to kwok-node-1, once minAvailable is satisfied",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T08:17:22Z",
+        "name": "gang-unsat-01-worker-1.18dcce89a7d1cab1",
+        "namespace": "default",
+        "resourceVersion": "66009",
+        "uid": "d571d975-1fb3-4ab4-8f89-674411cb568f"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T08:17:22Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-2",
+        "namespace": "default",
+        "resourceVersion": "65873",
+        "uid": "2d8eac57-bc28-4011-8543-f720f8573c7c"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T08:17:35Z",
+      "message": "Pod default/gang-unsat-01-worker-2 can possibly be assigned to kwok-node-2, once minAvailable is satisfied",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T08:17:22Z",
+        "name": "gang-unsat-01-worker-2.18dcce89a7cdd870",
+        "namespace": "default",
+        "resourceVersion": "66003",
+        "uid": "46852ef8-ad27-46cf-a703-b88cdf6e63d6"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T08:17:22Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-3",
+        "namespace": "default",
+        "resourceVersion": "65876",
+        "uid": "7ab8c8c3-5d60-4340-8d55-84af9e47c63c"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T08:17:22Z",
+      "message": "0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 Insufficient cpu.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T08:17:22Z",
+        "name": "gang-unsat-01-worker-3.18dcce89a7cbfef8",
+        "namespace": "default",
+        "resourceVersion": "65893",
+        "uid": "d2070a04-47e6-4130-8294-0714832a719a"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T08:17:22Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-4",
+        "namespace": "default",
+        "resourceVersion": "65874",
+        "uid": "c32d064f-5daa-4837-89af-63e52659d509"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T08:17:22Z",
+      "message": "pod group is not ready, 8 Pending, 8 minAvailable; Pending: 3 Schedulable, 5 Unschedulable. Origin reason is gang-unsat-01-worker-3: 0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 Insufficient cpu.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T08:17:22Z",
+        "name": "gang-unsat-01-worker-4.18dcce89a7d20984",
+        "namespace": "default",
+        "resourceVersion": "65903",
+        "uid": "152cb1f0-2cc5-47f1-8d7e-af2c7fc5d521"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T08:17:22Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-5",
+        "namespace": "default",
+        "resourceVersion": "65877",
+        "uid": "386a8abb-029b-44b0-8998-82c6fa0335cb"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T08:17:22Z",
+      "message": "pod group is not ready, 8 Pending, 8 minAvailable; Pending: 3 Schedulable, 5 Unschedulable. Origin reason is gang-unsat-01-worker-3: 0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 Insufficient cpu.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T08:17:22Z",
+        "name": "gang-unsat-01-worker-5.18dcce89a7cc6076",
+        "namespace": "default",
+        "resourceVersion": "65894",
+        "uid": "fcb7b8b9-2032-44ad-a714-c383f0b42f6e"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T08:17:22Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-6",
+        "namespace": "default",
+        "resourceVersion": "65878",
+        "uid": "bf8bf137-6d38-4729-a116-c8044ba220eb"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T08:17:22Z",
+      "message": "pod group is not ready, 8 Pending, 8 minAvailable; Pending: 3 Schedulable, 5 Unschedulable. Origin reason is gang-unsat-01-worker-3: 0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 Insufficient cpu.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T08:17:22Z",
+        "name": "gang-unsat-01-worker-6.18dcce89a7cd5b9a",
+        "namespace": "default",
+        "resourceVersion": "65896",
+        "uid": "9c758a01-d48e-48d0-a717-5312eeb49f00"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T08:17:22Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-7",
+        "namespace": "default",
+        "resourceVersion": "65872",
+        "uid": "26436fb2-3992-42a2-91ac-48dff88d45c1"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T08:17:22Z",
+      "message": "pod group is not ready, 8 Pending, 8 minAvailable; Pending: 3 Schedulable, 5 Unschedulable. Origin reason is gang-unsat-01-worker-3: 0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 Insufficient cpu.",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T08:17:22Z",
+        "name": "gang-unsat-01-worker-7.18dcce89a7d0d9a5",
+        "namespace": "default",
+        "resourceVersion": "65899",
+        "uid": "40df5d69-b499-438b-9a50-e4e639c67984"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 5,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T08:17:23Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "65887",
+        "uid": "2568f8f8-912c-4030-920d-021b36733232"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T08:17:39Z",
+      "message": "Pod default/gang-unsat-01-worker-0 can possibly be assigned to kwok-node-1, once minAvailable is satisfied",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T08:17:23Z",
+        "name": "gang-unsat-01-worker-0.18dcce89e454eb36",
+        "namespace": "default",
+        "resourceVersion": "66026",
+        "uid": "aa7988f5-4e7c-4dbb-ab4a-521d96915e35"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T08:17:23Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-1",
+        "namespace": "default",
+        "resourceVersion": "65889",
+        "uid": "1289a6ed-cad6-48ed-9772-014d4a5e893f"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T08:17:35Z",
+      "message": "Pod default/gang-unsat-01-worker-1 can possibly be assigned to kwok-node-0, once minAvailable is satisfied",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T08:17:23Z",
+        "name": "gang-unsat-01-worker-1.18dcce89e4458ccd",
+        "namespace": "default",
+        "resourceVersion": "66004",
+        "uid": "2a2eec70-9cea-4951-9797-049a36a91620"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T08:17:26Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-1",
+        "namespace": "default",
+        "resourceVersion": "65910",
+        "uid": "1289a6ed-cad6-48ed-9772-014d4a5e893f"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T08:17:39Z",
+      "message": "Pod default/gang-unsat-01-worker-1 can possibly be assigned to kwok-node-2, once minAvailable is satisfied",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T08:17:26Z",
+        "name": "gang-unsat-01-worker-1.18dcce8a984a9f74",
+        "namespace": "default",
+        "resourceVersion": "66027",
+        "uid": "a62c88ba-57f4-4cd5-8b30-1bd38ef2da79"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T08:17:26Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-2",
+        "namespace": "default",
+        "resourceVersion": "65890",
+        "uid": "2d8eac57-bc28-4011-8543-f720f8573c7c"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T08:17:31Z",
+      "message": "Pod default/gang-unsat-01-worker-2 can possibly be assigned to kwok-node-1, once minAvailable is satisfied",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T08:17:26Z",
+        "name": "gang-unsat-01-worker-2.18dcce8a984bac7f",
+        "namespace": "default",
+        "resourceVersion": "65978",
+        "uid": "6580a725-9189-4784-b3dd-da4b84672969"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T08:17:27Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-0",
+        "namespace": "default",
+        "resourceVersion": "65923",
+        "uid": "2568f8f8-912c-4030-920d-021b36733232"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T08:17:38Z",
+      "message": "Pod default/gang-unsat-01-worker-0 can possibly be assigned to kwok-node-2, once minAvailable is satisfied",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T08:17:27Z",
+        "name": "gang-unsat-01-worker-0.18dcce8ad4c2e118",
+        "namespace": "default",
+        "resourceVersion": "66019",
+        "uid": "d3a3ba5c-c658-486f-90a0-f006cc415dfe"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-10-09T08:17:30Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gang-unsat-01-worker-2",
+        "namespace": "default",
+        "resourceVersion": "65956",
+        "uid": "2d8eac57-bc28-4011-8543-f720f8573c7c"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-10-09T08:17:38Z",
+      "message": "Pod default/gang-unsat-01-worker-2 can possibly be assigned to kwok-node-0, once minAvailable is satisfied",
+      "metadata": {
+        "creationTimestamp": "2026-10-09T08:17:30Z",
+        "name": "gang-unsat-01-worker-2.18dcce8b8aad94d1",
+        "namespace": "default",
+        "resourceVersion": "66018",
+        "uid": "785cea03-cb1e-47f4-b650-0121b9db6266"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    }
+  ],
+  "pods": [
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "annotations": {
+          "scheduling.k8s.io/group-name": "gang-unsat-01-00a521a7-9a7a-4bb3-98d1-df166c6a5447",
+          "volcano.sh/job-name": "gang-unsat-01",
+          "volcano.sh/job-retry-count": "0",
+          "volcano.sh/job-version": "0",
+          "volcano.sh/queue-name": "default",
+          "volcano.sh/task-index": "0",
+          "volcano.sh/task-spec": "worker",
+          "volcano.sh/template-uid": "gang-unsat-01-worker"
+        },
+        "creationTimestamp": "2026-10-09T08:17:21Z",
+        "generation": 1,
+        "labels": {
+          "volcano.sh/job-name": "gang-unsat-01",
+          "volcano.sh/job-namespace": "default",
+          "volcano.sh/queue-name": "default",
+          "volcano.sh/task-index": "0",
+          "volcano.sh/task-spec": "worker"
+        },
+        "name": "gang-unsat-01-worker-0",
+        "namespace": "default",
+        "ownerReferences": [
+          {
+            "apiVersion": "batch.volcano.sh/v1alpha1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Job",
+            "name": "gang-unsat-01",
+            "uid": "00a521a7-9a7a-4bb3-98d1-df166c6a5447"
+          }
+        ],
+        "resourceVersion": "66024",
+        "uid": "2568f8f8-912c-4030-920d-021b36733232"
+      },
+      "spec": {
+        "containers": [
+          {
+            "image": "registry.k8s.io/pause:3.10",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "pause",
+            "resources": {
+              "requests": {
+                "cpu": "3"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-r4cct",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "nodeSelector": {
+          "type": "kwok"
+        },
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Never",
+        "schedulerName": "volcano",
+        "securityContext": {},
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoSchedule",
+            "key": "kwok.x-k8s.io/node",
+            "operator": "Equal",
+            "value": "fake"
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ],
+        "volumes": [
+          {
+            "name": "kube-api-access-r4cct",
+            "projected": {
+              "defaultMode": 420,
+              "sources": [
+                {
+                  "serviceAccountToken": {
+                    "expirationSeconds": 3607,
+                    "path": "token"
+                  }
+                },
+                {
+                  "configMap": {
+                    "items": [
+                      {
+                        "key": "ca.crt",
+                        "path": "ca.crt"
+                      }
+                    ],
+                    "name": "kube-root-ca.crt"
+                  }
+                },
+                {
+                  "downwardAPI": {
+                    "items": [
+                      {
+                        "fieldRef": {
+                          "apiVersion": "v1",
+                          "fieldPath": "metadata.namespace"
+                        },
+                        "path": "namespace"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-09T08:17:22Z",
+            "message": "Pod default/gang-unsat-01-worker-0 can possibly be assigned to kwok-node-1, once minAvailable is satisfied",
+            "reason": "Schedulable",
+            "status": "False",
+            "type": "PodScheduled"
+          }
+        ],
+        "phase": "Pending",
+        "qosClass": "Burstable"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "annotations": {
+          "scheduling.k8s.io/group-name": "gang-unsat-01-00a521a7-9a7a-4bb3-98d1-df166c6a5447",
+          "volcano.sh/job-name": "gang-unsat-01",
+          "volcano.sh/job-retry-count": "0",
+          "volcano.sh/job-version": "0",
+          "volcano.sh/queue-name": "default",
+          "volcano.sh/task-index": "1",
+          "volcano.sh/task-spec": "worker",
+          "volcano.sh/template-uid": "gang-unsat-01-worker"
+        },
+        "creationTimestamp": "2026-10-09T08:17:21Z",
+        "generation": 1,
+        "labels": {
+          "volcano.sh/job-name": "gang-unsat-01",
+          "volcano.sh/job-namespace": "default",
+          "volcano.sh/queue-name": "default",
+          "volcano.sh/task-index": "1",
+          "volcano.sh/task-spec": "worker"
+        },
+        "name": "gang-unsat-01-worker-1",
+        "namespace": "default",
+        "ownerReferences": [
+          {
+            "apiVersion": "batch.volcano.sh/v1alpha1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Job",
+            "name": "gang-unsat-01",
+            "uid": "00a521a7-9a7a-4bb3-98d1-df166c6a5447"
+          }
+        ],
+        "resourceVersion": "66025",
+        "uid": "1289a6ed-cad6-48ed-9772-014d4a5e893f"
+      },
+      "spec": {
+        "containers": [
+          {
+            "image": "registry.k8s.io/pause:3.10",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "pause",
+            "resources": {
+              "requests": {
+                "cpu": "3"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-ckfmh",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "nodeSelector": {
+          "type": "kwok"
+        },
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Never",
+        "schedulerName": "volcano",
+        "securityContext": {},
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoSchedule",
+            "key": "kwok.x-k8s.io/node",
+            "operator": "Equal",
+            "value": "fake"
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ],
+        "volumes": [
+          {
+            "name": "kube-api-access-ckfmh",
+            "projected": {
+              "defaultMode": 420,
+              "sources": [
+                {
+                  "serviceAccountToken": {
+                    "expirationSeconds": 3607,
+                    "path": "token"
+                  }
+                },
+                {
+                  "configMap": {
+                    "items": [
+                      {
+                        "key": "ca.crt",
+                        "path": "ca.crt"
+                      }
+                    ],
+                    "name": "kube-root-ca.crt"
+                  }
+                },
+                {
+                  "downwardAPI": {
+                    "items": [
+                      {
+                        "fieldRef": {
+                          "apiVersion": "v1",
+                          "fieldPath": "metadata.namespace"
+                        },
+                        "path": "namespace"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-09T08:17:22Z",
+            "message": "Pod default/gang-unsat-01-worker-1 can possibly be assigned to kwok-node-2, once minAvailable is satisfied",
+            "reason": "Schedulable",
+            "status": "False",
+            "type": "PodScheduled"
+          }
+        ],
+        "phase": "Pending",
+        "qosClass": "Burstable"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "annotations": {
+          "scheduling.k8s.io/group-name": "gang-unsat-01-00a521a7-9a7a-4bb3-98d1-df166c6a5447",
+          "volcano.sh/job-name": "gang-unsat-01",
+          "volcano.sh/job-retry-count": "0",
+          "volcano.sh/job-version": "0",
+          "volcano.sh/queue-name": "default",
+          "volcano.sh/task-index": "2",
+          "volcano.sh/task-spec": "worker",
+          "volcano.sh/template-uid": "gang-unsat-01-worker"
+        },
+        "creationTimestamp": "2026-10-09T08:17:21Z",
+        "generation": 1,
+        "labels": {
+          "volcano.sh/job-name": "gang-unsat-01",
+          "volcano.sh/job-namespace": "default",
+          "volcano.sh/queue-name": "default",
+          "volcano.sh/task-index": "2",
+          "volcano.sh/task-spec": "worker"
+        },
+        "name": "gang-unsat-01-worker-2",
+        "namespace": "default",
+        "ownerReferences": [
+          {
+            "apiVersion": "batch.volcano.sh/v1alpha1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Job",
+            "name": "gang-unsat-01",
+            "uid": "00a521a7-9a7a-4bb3-98d1-df166c6a5447"
+          }
+        ],
+        "resourceVersion": "66016",
+        "uid": "2d8eac57-bc28-4011-8543-f720f8573c7c"
+      },
+      "spec": {
+        "containers": [
+          {
+            "image": "registry.k8s.io/pause:3.10",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "pause",
+            "resources": {
+              "requests": {
+                "cpu": "3"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-jgw45",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "nodeSelector": {
+          "type": "kwok"
+        },
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Never",
+        "schedulerName": "volcano",
+        "securityContext": {},
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoSchedule",
+            "key": "kwok.x-k8s.io/node",
+            "operator": "Equal",
+            "value": "fake"
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ],
+        "volumes": [
+          {
+            "name": "kube-api-access-jgw45",
+            "projected": {
+              "defaultMode": 420,
+              "sources": [
+                {
+                  "serviceAccountToken": {
+                    "expirationSeconds": 3607,
+                    "path": "token"
+                  }
+                },
+                {
+                  "configMap": {
+                    "items": [
+                      {
+                        "key": "ca.crt",
+                        "path": "ca.crt"
+                      }
+                    ],
+                    "name": "kube-root-ca.crt"
+                  }
+                },
+                {
+                  "downwardAPI": {
+                    "items": [
+                      {
+                        "fieldRef": {
+                          "apiVersion": "v1",
+                          "fieldPath": "metadata.namespace"
+                        },
+                        "path": "namespace"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-09T08:17:22Z",
+            "message": "Pod default/gang-unsat-01-worker-2 can possibly be assigned to kwok-node-0, once minAvailable is satisfied",
+            "reason": "Schedulable",
+            "status": "False",
+            "type": "PodScheduled"
+          }
+        ],
+        "phase": "Pending",
+        "qosClass": "Burstable"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "annotations": {
+          "scheduling.k8s.io/group-name": "gang-unsat-01-00a521a7-9a7a-4bb3-98d1-df166c6a5447",
+          "volcano.sh/job-name": "gang-unsat-01",
+          "volcano.sh/job-retry-count": "0",
+          "volcano.sh/job-version": "0",
+          "volcano.sh/queue-name": "default",
+          "volcano.sh/task-index": "3",
+          "volcano.sh/task-spec": "worker",
+          "volcano.sh/template-uid": "gang-unsat-01-worker"
+        },
+        "creationTimestamp": "2026-10-09T08:17:21Z",
+        "generation": 1,
+        "labels": {
+          "volcano.sh/job-name": "gang-unsat-01",
+          "volcano.sh/job-namespace": "default",
+          "volcano.sh/queue-name": "default",
+          "volcano.sh/task-index": "3",
+          "volcano.sh/task-spec": "worker"
+        },
+        "name": "gang-unsat-01-worker-3",
+        "namespace": "default",
+        "ownerReferences": [
+          {
+            "apiVersion": "batch.volcano.sh/v1alpha1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Job",
+            "name": "gang-unsat-01",
+            "uid": "00a521a7-9a7a-4bb3-98d1-df166c6a5447"
+          }
+        ],
+        "resourceVersion": "65885",
+        "uid": "7ab8c8c3-5d60-4340-8d55-84af9e47c63c"
+      },
+      "spec": {
+        "containers": [
+          {
+            "image": "registry.k8s.io/pause:3.10",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "pause",
+            "resources": {
+              "requests": {
+                "cpu": "3"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-8pm8s",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "nodeSelector": {
+          "type": "kwok"
+        },
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Never",
+        "schedulerName": "volcano",
+        "securityContext": {},
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoSchedule",
+            "key": "kwok.x-k8s.io/node",
+            "operator": "Equal",
+            "value": "fake"
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ],
+        "volumes": [
+          {
+            "name": "kube-api-access-8pm8s",
+            "projected": {
+              "defaultMode": 420,
+              "sources": [
+                {
+                  "serviceAccountToken": {
+                    "expirationSeconds": 3607,
+                    "path": "token"
+                  }
+                },
+                {
+                  "configMap": {
+                    "items": [
+                      {
+                        "key": "ca.crt",
+                        "path": "ca.crt"
+                      }
+                    ],
+                    "name": "kube-root-ca.crt"
+                  }
+                },
+                {
+                  "downwardAPI": {
+                    "items": [
+                      {
+                        "fieldRef": {
+                          "apiVersion": "v1",
+                          "fieldPath": "metadata.namespace"
+                        },
+                        "path": "namespace"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-09T08:17:22Z",
+            "message": "0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 Insufficient cpu.",
+            "reason": "Unschedulable",
+            "status": "False",
+            "type": "PodScheduled"
+          }
+        ],
+        "phase": "Pending",
+        "qosClass": "Burstable"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "annotations": {
+          "scheduling.k8s.io/group-name": "gang-unsat-01-00a521a7-9a7a-4bb3-98d1-df166c6a5447",
+          "volcano.sh/job-name": "gang-unsat-01",
+          "volcano.sh/job-retry-count": "0",
+          "volcano.sh/job-version": "0",
+          "volcano.sh/queue-name": "default",
+          "volcano.sh/task-index": "4",
+          "volcano.sh/task-spec": "worker",
+          "volcano.sh/template-uid": "gang-unsat-01-worker"
+        },
+        "creationTimestamp": "2026-10-09T08:17:21Z",
+        "generation": 1,
+        "labels": {
+          "volcano.sh/job-name": "gang-unsat-01",
+          "volcano.sh/job-namespace": "default",
+          "volcano.sh/queue-name": "default",
+          "volcano.sh/task-index": "4",
+          "volcano.sh/task-spec": "worker"
+        },
+        "name": "gang-unsat-01-worker-4",
+        "namespace": "default",
+        "ownerReferences": [
+          {
+            "apiVersion": "batch.volcano.sh/v1alpha1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Job",
+            "name": "gang-unsat-01",
+            "uid": "00a521a7-9a7a-4bb3-98d1-df166c6a5447"
+          }
+        ],
+        "resourceVersion": "65883",
+        "uid": "c32d064f-5daa-4837-89af-63e52659d509"
+      },
+      "spec": {
+        "containers": [
+          {
+            "image": "registry.k8s.io/pause:3.10",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "pause",
+            "resources": {
+              "requests": {
+                "cpu": "3"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-l99qt",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "nodeSelector": {
+          "type": "kwok"
+        },
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Never",
+        "schedulerName": "volcano",
+        "securityContext": {},
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoSchedule",
+            "key": "kwok.x-k8s.io/node",
+            "operator": "Equal",
+            "value": "fake"
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ],
+        "volumes": [
+          {
+            "name": "kube-api-access-l99qt",
+            "projected": {
+              "defaultMode": 420,
+              "sources": [
+                {
+                  "serviceAccountToken": {
+                    "expirationSeconds": 3607,
+                    "path": "token"
+                  }
+                },
+                {
+                  "configMap": {
+                    "items": [
+                      {
+                        "key": "ca.crt",
+                        "path": "ca.crt"
+                      }
+                    ],
+                    "name": "kube-root-ca.crt"
+                  }
+                },
+                {
+                  "downwardAPI": {
+                    "items": [
+                      {
+                        "fieldRef": {
+                          "apiVersion": "v1",
+                          "fieldPath": "metadata.namespace"
+                        },
+                        "path": "namespace"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-09T08:17:22Z",
+            "message": "pod group is not ready, 8 Pending, 8 minAvailable; Pending: 3 Schedulable, 5 Unschedulable. Origin reason is gang-unsat-01-worker-3: 0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 Insufficient cpu.",
+            "reason": "Unschedulable",
+            "status": "False",
+            "type": "PodScheduled"
+          }
+        ],
+        "phase": "Pending",
+        "qosClass": "Burstable"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "annotations": {
+          "scheduling.k8s.io/group-name": "gang-unsat-01-00a521a7-9a7a-4bb3-98d1-df166c6a5447",
+          "volcano.sh/job-name": "gang-unsat-01",
+          "volcano.sh/job-retry-count": "0",
+          "volcano.sh/job-version": "0",
+          "volcano.sh/queue-name": "default",
+          "volcano.sh/task-index": "5",
+          "volcano.sh/task-spec": "worker",
+          "volcano.sh/template-uid": "gang-unsat-01-worker"
+        },
+        "creationTimestamp": "2026-10-09T08:17:21Z",
+        "generation": 1,
+        "labels": {
+          "volcano.sh/job-name": "gang-unsat-01",
+          "volcano.sh/job-namespace": "default",
+          "volcano.sh/queue-name": "default",
+          "volcano.sh/task-index": "5",
+          "volcano.sh/task-spec": "worker"
+        },
+        "name": "gang-unsat-01-worker-5",
+        "namespace": "default",
+        "ownerReferences": [
+          {
+            "apiVersion": "batch.volcano.sh/v1alpha1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Job",
+            "name": "gang-unsat-01",
+            "uid": "00a521a7-9a7a-4bb3-98d1-df166c6a5447"
+          }
+        ],
+        "resourceVersion": "65886",
+        "uid": "386a8abb-029b-44b0-8998-82c6fa0335cb"
+      },
+      "spec": {
+        "containers": [
+          {
+            "image": "registry.k8s.io/pause:3.10",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "pause",
+            "resources": {
+              "requests": {
+                "cpu": "3"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-d6z5r",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "nodeSelector": {
+          "type": "kwok"
+        },
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Never",
+        "schedulerName": "volcano",
+        "securityContext": {},
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoSchedule",
+            "key": "kwok.x-k8s.io/node",
+            "operator": "Equal",
+            "value": "fake"
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ],
+        "volumes": [
+          {
+            "name": "kube-api-access-d6z5r",
+            "projected": {
+              "defaultMode": 420,
+              "sources": [
+                {
+                  "serviceAccountToken": {
+                    "expirationSeconds": 3607,
+                    "path": "token"
+                  }
+                },
+                {
+                  "configMap": {
+                    "items": [
+                      {
+                        "key": "ca.crt",
+                        "path": "ca.crt"
+                      }
+                    ],
+                    "name": "kube-root-ca.crt"
+                  }
+                },
+                {
+                  "downwardAPI": {
+                    "items": [
+                      {
+                        "fieldRef": {
+                          "apiVersion": "v1",
+                          "fieldPath": "metadata.namespace"
+                        },
+                        "path": "namespace"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-09T08:17:22Z",
+            "message": "pod group is not ready, 8 Pending, 8 minAvailable; Pending: 3 Schedulable, 5 Unschedulable. Origin reason is gang-unsat-01-worker-3: 0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 Insufficient cpu.",
+            "reason": "Unschedulable",
+            "status": "False",
+            "type": "PodScheduled"
+          }
+        ],
+        "phase": "Pending",
+        "qosClass": "Burstable"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "annotations": {
+          "scheduling.k8s.io/group-name": "gang-unsat-01-00a521a7-9a7a-4bb3-98d1-df166c6a5447",
+          "volcano.sh/job-name": "gang-unsat-01",
+          "volcano.sh/job-retry-count": "0",
+          "volcano.sh/job-version": "0",
+          "volcano.sh/queue-name": "default",
+          "volcano.sh/task-index": "6",
+          "volcano.sh/task-spec": "worker",
+          "volcano.sh/template-uid": "gang-unsat-01-worker"
+        },
+        "creationTimestamp": "2026-10-09T08:17:21Z",
+        "generation": 1,
+        "labels": {
+          "volcano.sh/job-name": "gang-unsat-01",
+          "volcano.sh/job-namespace": "default",
+          "volcano.sh/queue-name": "default",
+          "volcano.sh/task-index": "6",
+          "volcano.sh/task-spec": "worker"
+        },
+        "name": "gang-unsat-01-worker-6",
+        "namespace": "default",
+        "ownerReferences": [
+          {
+            "apiVersion": "batch.volcano.sh/v1alpha1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Job",
+            "name": "gang-unsat-01",
+            "uid": "00a521a7-9a7a-4bb3-98d1-df166c6a5447"
+          }
+        ],
+        "resourceVersion": "65884",
+        "uid": "bf8bf137-6d38-4729-a116-c8044ba220eb"
+      },
+      "spec": {
+        "containers": [
+          {
+            "image": "registry.k8s.io/pause:3.10",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "pause",
+            "resources": {
+              "requests": {
+                "cpu": "3"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-rkmw5",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "nodeSelector": {
+          "type": "kwok"
+        },
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Never",
+        "schedulerName": "volcano",
+        "securityContext": {},
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoSchedule",
+            "key": "kwok.x-k8s.io/node",
+            "operator": "Equal",
+            "value": "fake"
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ],
+        "volumes": [
+          {
+            "name": "kube-api-access-rkmw5",
+            "projected": {
+              "defaultMode": 420,
+              "sources": [
+                {
+                  "serviceAccountToken": {
+                    "expirationSeconds": 3607,
+                    "path": "token"
+                  }
+                },
+                {
+                  "configMap": {
+                    "items": [
+                      {
+                        "key": "ca.crt",
+                        "path": "ca.crt"
+                      }
+                    ],
+                    "name": "kube-root-ca.crt"
+                  }
+                },
+                {
+                  "downwardAPI": {
+                    "items": [
+                      {
+                        "fieldRef": {
+                          "apiVersion": "v1",
+                          "fieldPath": "metadata.namespace"
+                        },
+                        "path": "namespace"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-09T08:17:22Z",
+            "message": "pod group is not ready, 8 Pending, 8 minAvailable; Pending: 3 Schedulable, 5 Unschedulable. Origin reason is gang-unsat-01-worker-3: 0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 Insufficient cpu.",
+            "reason": "Unschedulable",
+            "status": "False",
+            "type": "PodScheduled"
+          }
+        ],
+        "phase": "Pending",
+        "qosClass": "Burstable"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "annotations": {
+          "scheduling.k8s.io/group-name": "gang-unsat-01-00a521a7-9a7a-4bb3-98d1-df166c6a5447",
+          "volcano.sh/job-name": "gang-unsat-01",
+          "volcano.sh/job-retry-count": "0",
+          "volcano.sh/job-version": "0",
+          "volcano.sh/queue-name": "default",
+          "volcano.sh/task-index": "7",
+          "volcano.sh/task-spec": "worker",
+          "volcano.sh/template-uid": "gang-unsat-01-worker"
+        },
+        "creationTimestamp": "2026-10-09T08:17:21Z",
+        "generation": 1,
+        "labels": {
+          "volcano.sh/job-name": "gang-unsat-01",
+          "volcano.sh/job-namespace": "default",
+          "volcano.sh/queue-name": "default",
+          "volcano.sh/task-index": "7",
+          "volcano.sh/task-spec": "worker"
+        },
+        "name": "gang-unsat-01-worker-7",
+        "namespace": "default",
+        "ownerReferences": [
+          {
+            "apiVersion": "batch.volcano.sh/v1alpha1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Job",
+            "name": "gang-unsat-01",
+            "uid": "00a521a7-9a7a-4bb3-98d1-df166c6a5447"
+          }
+        ],
+        "resourceVersion": "65891",
+        "uid": "26436fb2-3992-42a2-91ac-48dff88d45c1"
+      },
+      "spec": {
+        "containers": [
+          {
+            "image": "registry.k8s.io/pause:3.10",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "pause",
+            "resources": {
+              "requests": {
+                "cpu": "3"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-r6mpd",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "nodeSelector": {
+          "type": "kwok"
+        },
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Never",
+        "schedulerName": "volcano",
+        "securityContext": {},
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoSchedule",
+            "key": "kwok.x-k8s.io/node",
+            "operator": "Equal",
+            "value": "fake"
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ],
+        "volumes": [
+          {
+            "name": "kube-api-access-r6mpd",
+            "projected": {
+              "defaultMode": 420,
+              "sources": [
+                {
+                  "serviceAccountToken": {
+                    "expirationSeconds": 3607,
+                    "path": "token"
+                  }
+                },
+                {
+                  "configMap": {
+                    "items": [
+                      {
+                        "key": "ca.crt",
+                        "path": "ca.crt"
+                      }
+                    ],
+                    "name": "kube-root-ca.crt"
+                  }
+                },
+                {
+                  "downwardAPI": {
+                    "items": [
+                      {
+                        "fieldRef": {
+                          "apiVersion": "v1",
+                          "fieldPath": "metadata.namespace"
+                        },
+                        "path": "namespace"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-09T08:17:22Z",
+            "message": "pod group is not ready, 8 Pending, 8 minAvailable; Pending: 3 Schedulable, 5 Unschedulable. Origin reason is gang-unsat-01-worker-3: 0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 Insufficient cpu.",
+            "reason": "Unschedulable",
+            "status": "False",
+            "type": "PodScheduled"
+          }
+        ],
+        "phase": "Pending",
+        "qosClass": "Burstable"
+      }
+    }
+  ],
+  "api_timestamp_latencies_s": {},
+  "run": {
+    "run_id": "gang-unsat-01_r1_10091345",
+    "time_utc": "2026-10-09T08:17:41+00:00",
+    "scheduler": "volcano",
+    "scenario": "gang-unsat-01",
+    "injected_cause": "gang_min_available",
+    "scheduled": false,
+    "wall_clock_to_assignment_s": null,
+    "api_timestamp_latency_s": null,
+    "pod_states": "Pending",
+    "podgroup_phase": "Inqueue",
+    "podgroup_message": "5/8 tasks in gang unschedulable: pod group is not ready, 8 Pending, 8 minAvailable; Pending: 3 Schedulable, 5 Unschedulable. Origin reason is gang-unsat-01-worker-3: 0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 Insufficient cpu.",
+    "pod_event_message": "Pod default/gang-unsat-01-worker-2 can possibly be assigned to kwok-node-0, once minAvailable is satisfied",
+    "run_error": "",
+    "cleanup_error": ""
+  },
+  "capture_errors": []
+}

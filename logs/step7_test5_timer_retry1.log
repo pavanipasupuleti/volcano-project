@@ -1,0 +1,16 @@
+{
+  "run_id": "test5_timer_retry1",
+  "time_utc": "2026-10-10T06:52:56+00:00",
+  "scheduler": "volcano",
+  "scenario": "healthy-01",
+  "injected_cause": "healthy",
+  "scheduled": true,
+  "wall_clock_to_assignment_s": 2.344,
+  "api_timestamp_latency_s": 1.0,
+  "pod_states": "Pending",
+  "podgroup_phase": "Inqueue",
+  "podgroup_message": "",
+  "pod_event_message": "",
+  "run_error": "",
+  "cleanup_error": ""
+}

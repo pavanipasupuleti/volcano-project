@@ -1,0 +1,25 @@
+real row count: 210
+
+== exceeds_cluster_capacity: 30 rows | scheduled={'False': 30} | rows with errors=0
+    30x  ''
+
+== gang_min_available: 30 rows | scheduled={'False': 30} | rows with errors=0
+    30x  " gang-unsat-N-worker-N: N/N nodes are unavailable: N node(s) didn't match Pod's node affinity/selector, N Insufficient cpu."
+
+== healthy: 30 rows | scheduled={'True': 30} | rows with errors=0
+    30x  ''
+
+== insufficient_cpu: 30 rows | scheduled={'False': 30} | rows with errors=1
+    30x  ' cpu-shortage-N-worker-N: N/N nodes are unavailable: N Insufficient cpu.'
+
+== insufficient_memory: 30 rows | scheduled={'False': 30} | rows with errors=0
+    30x  ' memory-shortage-N-worker-N: N/N nodes are unavailable: N Insufficient memory.'
+
+== node_selector_mismatch: 30 rows | scheduled={'False': 30} | rows with errors=0
+    30x  " selector-mismatch-N-worker-N: N/N nodes are unavailable: N node(s) didn't match Pod's node affinity/selector."
+
+== untolerated_taint: 30 rows | scheduled={'False': 30} | rows with errors=0
+    30x  " taint-N-worker-N: N/N nodes are unavailable: N node(s) didn't match Pod's node affinity/selector, N node(s) had untolerated taint(s)."
+
+--- rows with errors ---
+cpu-shortage-01_r1_10091345 | RuntimeError: Command failed (exit 1): kubectl apply -f scenarios/cpu-shortage-01.yaml // Error from server: error when applying patch: // {"spec":{"tasks":[{"name":"worker","replicas":1,"template":{"spec":{"containers":[{"image":"registry.k8s.io/pause:3.10","name":"pause","resources":{"requests":{"cpu":"
