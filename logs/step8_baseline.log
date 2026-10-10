@@ -1,0 +1,22 @@
+Rows: 210   Accuracy: 150/210 = 0.714
+
+class                      precision  recall     f1
+healthy                         1.00    1.00   1.00
+insufficient_cpu                1.00    1.00   1.00
+insufficient_memory             1.00    1.00   1.00
+exceeds_cluster_capacity        0.00    0.00   0.00
+node_selector_mismatch          1.00    1.00   1.00
+untolerated_taint               1.00    1.00   1.00
+gang_min_available              0.00    0.00   0.00
+
+Confusion matrix (rows = true cause, columns = guess):
+                               healthy insufficien insufficien exceeds_clu node_select untolerated gang_min_av     unknown
+healthy                             30           0           0           0           0           0           0           0
+insufficient_cpu                     0          30           0           0           0           0           0           0
+insufficient_memory                  0           0          30           0           0           0           0           0
+exceeds_cluster_capacity             0           0           0           0           0           0           0          30
+node_selector_mismatch               0           0           0           0          30           0           0           0
+untolerated_taint                    0           0           0           0           0          30           0           0
+gang_min_available                   0           0           0           0           0           0           0          30
+
+Saved results/baseline_confusion.csv
