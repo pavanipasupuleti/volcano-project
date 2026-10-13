@@ -1,5 +1,0 @@
-run_id,time_utc,scheduler,scenario,injected_cause,scheduled,schedule_latency_s,pod_states,podgroup_phase,podgroup_message,pod_event_message
-run001,2026-10-09T06:30:37+00:00,volcano,cpu-shortage-01,insufficient_cpu,False,,Pending,Inqueue,"1/1 tasks in gang unschedulable: pod group is not ready, 1 Pending, 1 minAvailable; Pending: 1 Unschedulable. Origin reason is cpu-shortage-01-worker-0: 0/5 nodes are unavailable: 5 Insufficient cpu.",0/5 nodes are unavailable: 5 Insufficient cpu.
-run002,2026-10-09T06:30:43+00:00,volcano,healthy-01,healthy,True,2.3,Succeeded,,,
-test_healthy,2026-10-09T07:19:28+00:00,volcano,healthy-01,healthy,True,2.4,Succeeded,,,
-test_taint,2026-10-09T07:19:49+00:00,volcano,taint-01,untolerated_taint,False,,Pending,Inqueue,"1/1 tasks in gang unschedulable: pod group is not ready, 1 Pending, 1 minAvailable; Pending: 1 Unschedulable. Origin reason is taint-01-worker-0: 0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 node(s) had untolerated taint(s).","0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 node(s) had untolerated taint(s)."

@@ -1,375 +1,336 @@
 #!/usr/bin/env python3
-"""Run one Volcano scheduling scenario and save its measurements."""
+"""Run one Volcano scheduling scenario and record what the scheduler did.
 
+For one scenario it applies the Job manifest, waits until all pods are placed
+on a node (or the wait time ends), collects the evidence from the Kubernetes
+API, deletes the Job again, and saves:
+
+  * one raw JSON file with the full evidence  (data/raw/<run_id>.json)
+  * one summary row in the dataset            (data/processed/runs.csv)
+
+Example:
+    python3 framework/run_scenario.py cpu-shortage-01 --run-id cpu-shortage-01_r1
+"""
+
+import argparse
 import csv
-import datetime
+import datetime as dt
 import json
-import os
-import subprocess
+import re
 import sys
 import time
 from pathlib import Path
+from typing import Dict, List, Optional
 
-if len(sys.argv) not in (4, 5):
-    print(
-        "Usage: run_scenario.py <scenario.yaml> "
-        "<injected_cause> <run_id> [wait_seconds]",
-        file=sys.stderr,
-    )
-    sys.exit(2)
-
-scenario_path = Path(sys.argv[1])
-truth = sys.argv[2]
-run_id = sys.argv[3]
-wait_s = int(sys.argv[4]) if len(sys.argv) == 5 else 20
-job_name = scenario_path.stem
-
-if not scenario_path.is_file():
-    sys.exit(f"Scenario file not found: {scenario_path}")
-
-CSV_FIELDS = [
-    "run_id",
-    "time_utc",
-    "scheduler",
-    "scenario",
-    "injected_cause",
-    "scheduled",
-    "wall_clock_to_assignment_s",
-    "api_timestamp_latency_s",
-    "pod_states",
-    "podgroup_phase",
-    "podgroup_message",
-    "pod_event_message",
-    "run_error",
-    "cleanup_error",
-]
-
-out_csv = Path("data/processed/runs.csv")
-raw_path = Path("data/raw") / f"{run_id}.json"
-
-wall_clock_s = None
-api_latency_s = None
-scheduled = False
-expected = 0
-job_uid = None
-job_doc = {}
-pod_items = []
-podgroup = {}
-events = []
-capture_errors = []
-run_error = ""
-cleanup_error = ""
-apply_attempted = False
-started = time.monotonic()
-
-raw = {
-    "job": None,
-    "podgroup": None,
-    "events": [],
-    "pods": [],
-    "api_timestamp_latencies_s": {},
-}
+import config
+from config import Scenario
+from kube import kubectl, kubectl_json, list_pods_of_job
 
 
-def kubectl(*args, timeout=30):
-    """Run kubectl and raise an informative error on failure."""
-    command = ["kubectl", *map(str, args)]
-    try:
-        result = subprocess.run(
-            command,
-            capture_output=True,
-            text=True,
-            timeout=timeout,
-            check=False,
-        )
-    except subprocess.TimeoutExpired as exc:
-        raise RuntimeError(
-            f"Command timed out after {timeout}s: {' '.join(command)}"
-        ) from exc
-
-    if result.returncode != 0:
-        details = (result.stderr or result.stdout).strip()
-        raise RuntimeError(
-            f"Command failed (exit {result.returncode}): "
-            f"{' '.join(command)}\n{details}"
-        )
-
-    return result.stdout
-
-
-def get_pods():
-    result = kubectl(
-        "get", "pods",
-        "-l", f"volcano.sh/job-name={job_name}",
-        "-o", "json",
-    )
-    return json.loads(result)["items"]
-
-
-def parse_timestamp(value):
+def parse_timestamp(value: Optional[str]) -> Optional[dt.datetime]:
     if not value:
         return None
-    return datetime.datetime.fromisoformat(value.replace("Z", "+00:00"))
+    return dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
 
 
-def append_csv_row(row):
-    """Preserve historical rows and migrate the old latency column."""
-    out_csv.parent.mkdir(parents=True, exist_ok=True)
+def default_run_id(scenario: str) -> str:
+    return f"{scenario}_{dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')}"
 
-    if out_csv.exists() and out_csv.stat().st_size > 0:
-        with open(out_csv, newline="") as file:
-            reader = csv.DictReader(file)
-            old_fields = reader.fieldnames or []
-            old_rows = list(reader)
 
-        if old_fields != CSV_FIELDS:
-            migrated = []
-            for old in old_rows:
-                item = {field: old.get(field, "") for field in CSV_FIELDS}
+# --------------------------------------------------------------------------
+# Running the experiment
+# --------------------------------------------------------------------------
 
-                # Previous schedule_latency_s was a wall-clock measurement.
-                if (
-                    not item["wall_clock_to_assignment_s"]
-                    and old.get("schedule_latency_s") not in (None, "")
-                ):
-                    item["wall_clock_to_assignment_s"] = (
-                        old["schedule_latency_s"]
-                    )
-
-                migrated.append(item)
-
-            temp_csv = out_csv.with_suffix(".csv.tmp")
-            with open(temp_csv, "w", newline="") as file:
-                writer = csv.DictWriter(file, fieldnames=CSV_FIELDS)
-                writer.writeheader()
-                writer.writerows(migrated)
-            os.replace(temp_csv, out_csv)
-
-    needs_header = (
-        not out_csv.exists() or out_csv.stat().st_size == 0
+def remove_leftovers(job_name: str) -> None:
+    """Delete a Job (and its pods) left behind by an earlier run."""
+    kubectl(
+        "delete", "job.batch.volcano.sh", job_name,
+        "--ignore-not-found=true", "--cascade=foreground", "--wait=true",
+        timeout=config.CLEANUP_TIMEOUT_SECONDS,
     )
-    with open(out_csv, "a", newline="") as file:
-        writer = csv.DictWriter(file, fieldnames=CSV_FIELDS)
+    kubectl(
+        "delete", "pods", "-l", f"volcano.sh/job-name={job_name}",
+        "--ignore-not-found=true", "--wait=true",
+        timeout=config.CLEANUP_TIMEOUT_SECONDS,
+    )
+
+
+def expected_pod_count(job: dict) -> int:
+    tasks = job.get("spec", {}).get("tasks", [])
+    count = sum(int(task.get("replicas", 1)) for task in tasks)
+    if count < 1:
+        raise RuntimeError("The Volcano Job has no expected task replicas.")
+    return count
+
+
+def all_pods_placed(pods: List[dict], expected: int) -> bool:
+    return len(pods) >= expected and all(
+        pod.get("spec", {}).get("nodeName") for pod in pods
+    )
+
+
+def apply_and_wait(scenario: Scenario, wait_seconds: int, raw: dict) -> dict:
+    """Apply the manifest and wait for placement.
+
+    Returns {"scheduled", "wall_clock_s", "job_uid"}. The wall-clock timer
+    starts immediately before `kubectl apply`.
+    """
+    job_name = scenario.name
+    remove_leftovers(job_name)
+
+    started = time.monotonic()
+    kubectl("apply", "-f", scenario.manifest)
+
+    job = kubectl_json("get", "job.batch.volcano.sh", job_name)
+    raw["job"] = job
+    outcome = {
+        "scheduled": False,
+        "wall_clock_s": None,
+        "job_uid": job.get("metadata", {}).get("uid"),
+    }
+    expected = expected_pod_count(job)
+
+    deadline = time.monotonic() + wait_seconds
+    while time.monotonic() < deadline:
+        if all_pods_placed(list_pods_of_job(job_name), expected):
+            outcome["scheduled"] = True
+            outcome["wall_clock_s"] = round(time.monotonic() - started, 3)
+            break
+        time.sleep(min(config.POLL_INTERVAL_SECONDS,
+                       max(0, deadline - time.monotonic())))
+    return outcome
+
+
+# --------------------------------------------------------------------------
+# Collecting evidence
+# --------------------------------------------------------------------------
+
+def find_podgroup(job_uid: Optional[str]) -> dict:
+    """Return the PodGroup owned by this exact Job instance (not just name)."""
+    if not job_uid:
+        return {}
+    for group in kubectl_json("get", "podgroups")["items"]:
+        owners = group.get("metadata", {}).get("ownerReferences", [])
+        if any(owner.get("uid") == job_uid for owner in owners):
+            return group
+    return {}
+
+
+def failed_scheduling_events(pods: List[dict]) -> List[dict]:
+    pod_uids = {pod.get("metadata", {}).get("uid") for pod in pods}
+    pod_uids.discard(None)
+    events = [
+        event for event in kubectl_json("get", "events")["items"]
+        if event.get("involvedObject", {}).get("uid") in pod_uids
+        and event.get("reason") == "FailedScheduling"
+    ]
+    events.sort(key=lambda e: e.get("metadata", {}).get("creationTimestamp", ""))
+    return events
+
+
+def pod_scheduling_latencies(pods: List[dict]) -> Dict[str, float]:
+    """Seconds from pod creation to the PodScheduled=True condition."""
+    latencies = {}
+    for pod in pods:
+        metadata = pod.get("metadata", {})
+        created = parse_timestamp(metadata.get("creationTimestamp"))
+        conditions = pod.get("status", {}).get("conditions", [])
+        scheduled = next(
+            (c for c in conditions
+             if c.get("type") == "PodScheduled" and c.get("status") == "True"),
+            None,
+        )
+        if created and scheduled:
+            transitioned = parse_timestamp(scheduled.get("lastTransitionTime"))
+            if transitioned:
+                latencies[metadata.get("name", "unknown")] = round(
+                    (transitioned - created).total_seconds(), 3
+                )
+    return latencies
+
+
+def collect_evidence(scenario: Scenario, job_uid: Optional[str], raw: dict,
+                     errors: List[str]) -> dict:
+    """Fetch job, pods, podgroup and events. Failures are recorded, not raised."""
+    evidence = {"pods": [], "podgroup": {}, "events": []}
+
+    steps = (
+        ("Job", lambda: raw.__setitem__(
+            "job", kubectl_json("get", "job.batch.volcano.sh", scenario.name))),
+        ("Pod", lambda: evidence.__setitem__(
+            "pods", list_pods_of_job(scenario.name))),
+        ("PodGroup", lambda: evidence.__setitem__(
+            "podgroup", find_podgroup(job_uid))),
+    )
+    for label, step in steps:
+        try:
+            step()
+        except Exception as exc:  # keep collecting the remaining evidence
+            errors.append(f"{label} capture: {exc}")
+
+    try:
+        evidence["events"] = failed_scheduling_events(evidence["pods"])
+    except Exception as exc:
+        errors.append(f"Event capture: {exc}")
+
+    raw["pods"] = evidence["pods"]
+    raw["podgroup"] = evidence["podgroup"]
+    raw["events"] = evidence["events"]
+    return evidence
+
+
+def cleanup(scenario: Scenario) -> str:
+    """Delete the scenario resources. Returns an error text, or ''."""
+    try:
+        remove_leftovers(scenario.name)
+        return ""
+    except Exception as exc:
+        return f"{type(exc).__name__}: {exc}"
+
+
+# --------------------------------------------------------------------------
+# Saving results
+# --------------------------------------------------------------------------
+
+def append_csv_row(csv_path: Path, row: dict) -> None:
+    csv_path.parent.mkdir(parents=True, exist_ok=True)
+    needs_header = not csv_path.exists() or csv_path.stat().st_size == 0
+    with open(csv_path, "a", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=config.RUN_FIELDS)
         if needs_header:
             writer.writeheader()
         writer.writerow(row)
 
 
-try:
-    # Start the wall-clock timer before apply, matching the earlier runs.
-    apply_attempted = True
-
-    # Remove resources left by an earlier run of the same scenario.
-    kubectl(
-        "delete", "job.batch.volcano.sh", job_name,
-        "--ignore-not-found=true",
-        "--cascade=foreground",
-        "--wait=true",
-        timeout=45,
-    )
-    kubectl(
-        "delete", "pods", "-l",
-        f"volcano.sh/job-name={job_name}",
-        "--ignore-not-found=true",
-        "--wait=true",
-        timeout=45,
-    )
-
-    # Create a fresh Job for this experiment.
-    # Start timing immediately before apply.
-    started = time.monotonic()
-    kubectl("apply", "-f", scenario_path)
-
-    job_doc = json.loads(
-        kubectl("get", "job.batch.volcano.sh", job_name, "-o", "json")
-    )
-    job_uid = job_doc.get("metadata", {}).get("uid")
-    raw["job"] = job_doc
-
-    tasks = job_doc.get("spec", {}).get("tasks", [])
-    expected = sum(int(task.get("replicas", 1)) for task in tasks)
-    if expected < 1:
-        raise RuntimeError("The Volcano Job has no expected task replicas.")
-
-    deadline = time.monotonic() + wait_s
-
-    while time.monotonic() < deadline:
-        current_pods = get_pods()
-
-        if (
-            len(current_pods) >= expected
-            and all(pod.get("spec", {}).get("nodeName") for pod in current_pods)
-        ):
-            scheduled = True
-            wall_clock_s = round(time.monotonic() - started, 3)
-            break
-
-        time.sleep(min(1, max(0, deadline - time.monotonic())))
-
-except Exception as exc:
-    run_error = f"{type(exc).__name__}: {exc}"
-    print(f"RUN ERROR: {run_error}", file=sys.stderr)
-
-finally:
-    # Collect evidence before deleting the workload.
-    try:
-        latest_job = json.loads(
-            kubectl("get", "job.batch.volcano.sh", job_name, "-o", "json")
-        )
-        raw["job"] = latest_job
-        job_uid = latest_job.get("metadata", {}).get("uid") or job_uid
-    except Exception as exc:
-        capture_errors.append(f"Job capture: {exc}")
-
-    try:
-        pod_items = get_pods()
-        raw["pods"] = pod_items
-    except Exception as exc:
-        capture_errors.append(f"Pod capture: {exc}")
-
-    try:
-        all_groups = json.loads(
-            kubectl("get", "podgroups", "-o", "json")
-        )["items"]
-
-        # Match the PodGroup to this exact Job instance, not just its name.
-        if job_uid:
-            for group in all_groups:
-                owners = group.get("metadata", {}).get("ownerReferences", [])
-                if any(owner.get("uid") == job_uid for owner in owners):
-                    podgroup = group
-                    break
-
-        raw["podgroup"] = podgroup
-    except Exception as exc:
-        capture_errors.append(f"PodGroup capture: {exc}")
-
-    try:
-        all_events = json.loads(
-            kubectl("get", "events", "-o", "json")
-        )["items"]
-
-        pod_names = {
-            pod.get("metadata", {}).get("name") for pod in pod_items
-        }
-        events = [
-            event for event in all_events
-            if event.get("involvedObject", {}).get("name") in pod_names
-            and event.get("reason") == "FailedScheduling"
-        ]
-        events.sort(
-            key=lambda event: event.get("metadata", {}).get(
-                "creationTimestamp", ""
-            )
-        )
-        raw["events"] = events
-    except Exception as exc:
-        capture_errors.append(f"Event capture: {exc}")
-
-    # API-based latency: Pod creationTimestamp to PodScheduled=True
-    # condition lastTransitionTime, calculated separately for each Pod.
-    per_pod_latency = {}
-
-    for pod in pod_items:
-        metadata = pod.get("metadata", {})
-        pod_name = metadata.get("name", "unknown")
-        created = parse_timestamp(metadata.get("creationTimestamp"))
-
-        conditions = pod.get("status", {}).get("conditions", [])
-        scheduled_condition = next(
-            (
-                condition for condition in conditions
-                if condition.get("type") == "PodScheduled"
-                and condition.get("status") == "True"
-            ),
-            None,
-        )
-
-        if created and scheduled_condition:
-            transitioned = parse_timestamp(
-                scheduled_condition.get("lastTransitionTime")
-            )
-            if transitioned:
-                per_pod_latency[pod_name] = round(
-                    (transitioned - created).total_seconds(), 3
-                )
-
-    raw["api_timestamp_latencies_s"] = per_pod_latency
-    if per_pod_latency:
-        # Use the slowest Pod's individual API-timestamp latency for the run.
-        api_latency_s = max(per_pod_latency.values())
-
-    # Always attempt bounded cleanup, even when the experiment failed.
-    if apply_attempted:
-        try:
-            kubectl(
-                "delete", "-f", scenario_path, "--wait=true",
-                timeout=45,
-            )
-        except Exception as exc:
-            cleanup_error = f"{type(exc).__name__}: {exc}"
-            print(f"CLEANUP ERROR: {cleanup_error}", file=sys.stderr)
-
-    if capture_errors and not run_error:
-        run_error = " | ".join(capture_errors)
-    elif capture_errors:
-        run_error += " | Capture errors: " + " | ".join(capture_errors)
-
-    pod_states = ",".join(
-        sorted({
-            pod.get("status", {}).get("phase", "Unknown")
-            for pod in pod_items
-        })
-    )
-
+def build_row(scenario: Scenario, run_id: str, outcome: dict, evidence: dict,
+              latencies: Dict[str, float], run_error: str,
+              cleanup_error: str) -> dict:
+    podgroup = evidence["podgroup"]
     conditions = podgroup.get("status", {}).get("conditions", [])
-    pg_message = next(
-        (
-            condition.get("message", "")
-            for condition in conditions
-            if condition.get("type") == "Unschedulable"
-        ),
+    podgroup_message = next(
+        (c.get("message", "") for c in conditions if c.get("type") == "Unschedulable"),
         "",
     )
-
-    row = {
+    events = evidence["events"]
+    pod_states = ",".join(sorted({
+        pod.get("status", {}).get("phase", "Unknown") for pod in evidence["pods"]
+    }))
+    return {
         "run_id": run_id,
-        "time_utc": datetime.datetime.now(
-            datetime.timezone.utc
-        ).isoformat(timespec="seconds"),
-        "scheduler": "volcano",
-        "scenario": job_name,
-        "injected_cause": truth,
-        "scheduled": scheduled,
-        "wall_clock_to_assignment_s": wall_clock_s,
-        "api_timestamp_latency_s": api_latency_s,
+        "time_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        "scheduler": config.SCHEDULER_NAME,
+        "scenario": scenario.name,
+        "injected_cause": scenario.injected_cause,
+        "scheduled": outcome["scheduled"],
+        "wall_clock_to_assignment_s": outcome["wall_clock_s"],
+        # Slowest pod of the run, measured from API timestamps.
+        "api_timestamp_latency_s": max(latencies.values()) if latencies else None,
         "pod_states": pod_states,
         "podgroup_phase": podgroup.get("status", {}).get("phase", ""),
-        "podgroup_message": pg_message,
+        "podgroup_message": podgroup_message,
         "pod_event_message": events[-1].get("message", "") if events else "",
         "run_error": run_error,
         "cleanup_error": cleanup_error,
     }
 
+
+def validate_run(run_id: str, wait_seconds: int, csv_path: Path, raw_dir: Path) -> None:
+    """Reject invalid output settings before modifying the cluster."""
+    if wait_seconds <= 0:
+        raise ValueError("Wait time must be positive.")
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", run_id):
+        raise ValueError("Run IDs must contain only letters, digits, dots, underscores, or hyphens.")
+    if (raw_dir / f"{run_id}.json").exists():
+        raise ValueError(f"Raw evidence already exists for run ID: {run_id}")
+    if csv_path.exists() and csv_path.stat().st_size:
+        with open(csv_path, newline="") as file:
+            reader = csv.DictReader(file)
+            if reader.fieldnames != config.RUN_FIELDS:
+                raise ValueError("The output CSV header does not match the current dataset schema.")
+            if any(row["run_id"] == run_id for row in reader):
+                raise ValueError(f"Run ID already exists in the dataset: {run_id}")
+
+
+def run_scenario(scenario: Scenario, run_id: str, wait_seconds: int,
+                 csv_path: Path, raw_dir: Path) -> dict:
+    """Run one experiment, save raw JSON and a CSV row, return the row."""
+    validate_run(run_id, wait_seconds, csv_path, raw_dir)
+    raw = {"job": None, "podgroup": None, "events": [], "pods": [],
+           "api_timestamp_latencies_s": {}}
+    outcome = {"scheduled": False, "wall_clock_s": None, "job_uid": None}
+    errors: List[str] = []
+    run_error = ""
+
+    try:
+        try:
+            outcome = apply_and_wait(scenario, wait_seconds, raw)
+        except Exception as exc:
+            run_error = f"{type(exc).__name__}: {exc}"
+            print(f"RUN ERROR: {run_error}", file=sys.stderr)
+
+        # Evidence is collected before the workload is deleted.
+        evidence = collect_evidence(scenario, outcome["job_uid"], raw, errors)
+        latencies = pod_scheduling_latencies(evidence["pods"])
+        raw["api_timestamp_latencies_s"] = latencies
+    finally:
+        cleanup_error = cleanup(scenario)
+    if cleanup_error:
+        print(f"CLEANUP ERROR: {cleanup_error}", file=sys.stderr)
+
+    if errors:
+        capture_text = " | ".join(errors)
+        run_error = f"{run_error} | Capture errors: {capture_text}" if run_error else capture_text
+
+    row = build_row(scenario, run_id, outcome, evidence, latencies,
+                    run_error, cleanup_error)
     raw["run"] = row
-    raw["capture_errors"] = capture_errors
+    raw["capture_errors"] = errors
 
-    try:
-        raw_path.parent.mkdir(parents=True, exist_ok=True)
-        with open(raw_path, "w") as file:
-            json.dump(raw, file, indent=2)
-    except Exception as exc:
-        print(f"RAW DATA WRITE ERROR: {exc}", file=sys.stderr)
-        run_error = (run_error + " | " if run_error else "") + str(exc)
-        row["run_error"] = run_error
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    with open(raw_dir / f"{run_id}.json", "w") as file:
+        json.dump(raw, file, indent=2)
+    append_csv_row(csv_path, row)
+    return row
 
-    try:
-        append_csv_row(row)
-    except Exception as exc:
-        print(f"CSV WRITE ERROR: {exc}", file=sys.stderr)
-        sys.exit(1)
 
-print(json.dumps(row, indent=2))
+def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Run one scheduling scenario and record the result.")
+    parser.add_argument("scenario",
+                        help="Scenario name from scenarios/scenario_catalog.csv")
+    parser.add_argument("--run-id", help="Identifier of this run "
+                        "(default: <scenario>_<timestamp>)")
+    parser.add_argument("--wait", type=int, default=config.DEFAULT_WAIT_SECONDS,
+                        help="Seconds to wait for scheduling (default: %(default)s)")
+    parser.add_argument("--output-csv", type=Path, default=config.RUNS_CSV,
+                        help="Dataset CSV to append to (default: %(default)s)")
+    parser.add_argument("--raw-dir", type=Path, default=config.RAW_DATA_DIR,
+                        help="Folder for raw JSON files (default: %(default)s)")
+    args = parser.parse_args(argv)
+    if args.wait <= 0:
+        parser.error("--wait must be positive")
+    return args
 
-if run_error or cleanup_error:
-    sys.exit(1)
+
+def main(argv: Optional[List[str]] = None) -> int:
+    args = parse_args(argv)
+    catalog = config.catalog_by_name()
+    if args.scenario not in catalog:
+        print(f"Unknown scenario '{args.scenario}'. Available: "
+              f"{', '.join(catalog)}", file=sys.stderr)
+        return 2
+    scenario = catalog[args.scenario]
+    if not scenario.manifest.is_file():
+        print(f"Manifest not found: {scenario.manifest}", file=sys.stderr)
+        return 2
+
+    run_id = args.run_id or default_run_id(scenario.name)
+    # Share the same fault setup and teardown for single and batch runs.
+    from run_batch import run_one
+
+    config.BATCH_LOG_DIR.mkdir(parents=True, exist_ok=True)
+    return 1 if run_one(scenario, run_id, args) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

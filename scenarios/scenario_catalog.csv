@@ -1,0 +1,8 @@
+scenario,injected_cause,setup_script,teardown_script,description
+healthy-01,healthy,,,Control run. One pod asks for 1 CPU and fits on a node. It should be scheduled.
+cpu-shortage-01,insufficient_cpu,,,One pod asks for 16 CPU but every node has only 4 CPU.
+memory-shortage-01,insufficient_memory,,,One pod asks for 12Gi memory but every node has only 8Gi.
+cluster-capacity-01,exceeds_cluster_capacity,,,One pod asks for 64Gi memory which is more than the whole cluster has in total.
+selector-mismatch-01,node_selector_mismatch,,,One pod requires the node label disktype=ssd but no node has this label.
+taint-01,untolerated_taint,taint-01.setup.sh,taint-01.teardown.sh,All nodes are tainted by the setup script and the pod has no matching toleration.
+gang-unsat-01,gang_min_available,,,A gang of 8 pods needs 3 CPU each at the same time (minAvailable=8). The cluster cannot start all 8 together.
