@@ -1,0 +1,8 @@
+Raw (un-normalised) distinct messages per class, run 2026-11-02
+exceeds_cluster_capacity   runs=30  raw podgroup=1  raw pod-event=1
+gang_min_available         runs=30  raw podgroup=1  raw pod-event=8
+healthy                    runs=30  raw podgroup=1  raw pod-event=1
+insufficient_cpu           runs=30  raw podgroup=1  raw pod-event=1
+insufficient_memory        runs=30  raw podgroup=1  raw pod-event=1
+node_selector_mismatch     runs=30  raw podgroup=1  raw pod-event=1
+untolerated_taint          runs=30  raw podgroup=1  raw pod-event=1

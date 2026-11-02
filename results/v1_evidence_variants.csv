@@ -1,0 +1,8 @@
+class,runs,podgroup_patterns,pod_event_patterns,combined_patterns
+exceeds_cluster_capacity,30,1,1,1
+gang_min_available,30,1,1,1
+healthy,30,1,1,1
+insufficient_cpu,30,1,1,1
+insufficient_memory,30,1,1,1
+node_selector_mismatch,30,1,1,1
+untolerated_taint,30,1,1,1
