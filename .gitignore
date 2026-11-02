@@ -3,3 +3,5 @@ __pycache__/
 
 # macOS
 .DS_Store
+.venv/
+data/external/
