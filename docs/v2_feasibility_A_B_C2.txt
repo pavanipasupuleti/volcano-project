@@ -1,0 +1,36 @@
+=== A: default scheduler, 64Gi request on KWOK-selected pod ===
+pod/default-capacity created
+NAME               READY   STATUS    RESTARTS   AGE
+default-capacity   0/1     Pending   0          8s
+Events:
+  Type     Reason            Age   From               Message
+  ----     ------            ----  ----               -------
+  Warning  FailedScheduling  8s    default-scheduler  0/5 nodes are available: 1 node(s) didn't match Pod's node affinity/selector, 1 node(s) had untolerated taint(s), 3 Insufficient memory. no new claims to deallocate, preemption: 0/5 nodes are available: 5 Preemption is not helpful for scheduling.
+pod "default-capacity" deleted from default namespace
+=== B: default scheduler, two causes (missing label plus 16 CPU) ===
+pod/default-mixed created
+Events:
+  Type     Reason            Age   From               Message
+  ----     ------            ----  ----               -------
+  Warning  FailedScheduling  8s    default-scheduler  0/5 nodes are available: 1 node(s) had untolerated taint(s), 4 node(s) didn't match Pod's node affinity/selector. no new claims to deallocate, preemption: 0/5 nodes are available: 5 Preemption is not helpful for scheduling.
+pod "default-mixed" deleted from default namespace
+=== C ladder part 2: finer sizes ===
+--- 39Gi ---
+ladder-d3126dc4-9c2f-4c56-8538-d004387b46f3   Inqueue   1           10s
+ladder pods:        1
+    Message:               1/1 tasks in gang unschedulable: pod group is not ready, 1 Pending, 1 minAvailable; Pending: 1 Unschedulable. Origin reason is ladder-worker-0: 0/5 nodes are unavailable: 5 Insufficient memory.
+--- 40Gi ---
+ladder-44c4186e-ec8f-4838-b441-97334fde81e5   Pending   1           10s
+ladder pods:        0
+--- 44Gi ---
+ladder-1ac6f99e-dc13-4d6e-80ba-19942b6fb210   Pending   1           10s
+ladder pods:        0
+--- 48Gi ---
+ladder-2c49597f-5397-4f05-bb60-30bf0ba69939   Pending   1           10s
+ladder pods:        0
+--- 56Gi ---
+ladder-28f5eacf-4d10-497f-b643-ac6a82c2b240   Pending   1           10s
+ladder pods:        0
+=== leftovers ===
+No resources found in default namespace.
+No resources found in default namespace.

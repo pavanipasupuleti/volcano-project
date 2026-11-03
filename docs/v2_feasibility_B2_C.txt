@@ -1,0 +1,42 @@
+=== B2: Volcano job, two causes (missing label disktype=ssd plus 16 CPU) ===
+job.batch.volcano.sh/volcano-mixed created
+Status:
+  Conditions:
+    Last Transition Time:  2026-11-02T08:26:22Z
+    Message:               1/1 tasks in gang unschedulable: pod group is not ready, 1 Pending, 1 minAvailable; Pending: 1 Unschedulable. Origin reason is volcano-mixed-worker-0: 0/5 nodes are unavailable: 5 Insufficient cpu.
+    Reason:                NotEnoughResources
+    Status:                True
+    Transition ID:         b0f6735d-aa13-4dd5-bdc5-2f4f320f13d8
+    Type:                  Unschedulable
+  Phase:                   Inqueue
+Events:
+  Type     Reason         Age              From     Message
+  ----     ------         ----             ----     -------
+  Warning  Unschedulable  10s              volcano  0/0 tasks in gang unschedulable: pod group is not ready, 1 minAvailable
+  Warning  Unschedulable  1s (x9 over 9s)  volcano  1/1 tasks in gang unschedulable: pod group is not ready, 1 Pending, 1 minAvailable; Pending: 1 Unschedulable. Origin reason is volcano-mixed-worker-0: 0/5 nodes are unavailable: 5 Insufficient cpu.
+NAME                     READY   STATUS    RESTARTS   AGE
+volcano-mixed-worker-0   0/1     Pending   0          10s
+Events:
+  Type     Reason            Age   From     Message
+  ----     ------            ----  ----     -------
+  Warning  FailedScheduling  9s    volcano  0/5 nodes are unavailable: 5 Insufficient cpu.
+job.batch.volcano.sh "volcano-mixed" deleted from default namespace
+=== C ladder: memory request vs Volcano admission ===
+--- 20Gi ---
+ladder-38720d08-67a4-4ff9-b37b-e300f24b2c8e   Inqueue   1           10s
+ladder pods:        1
+--- 26Gi ---
+ladder-ccbeda7c-41c0-4fbb-933b-1a94f8abae45   Inqueue   1           10s
+ladder pods:        1
+--- 30Gi ---
+ladder-e9e20ab2-84f9-4779-b7dc-8e0f72766f86   Inqueue   1           10s
+ladder pods:        1
+--- 34Gi ---
+ladder-76a4f376-4dc4-47e3-bd6d-7c511a066ec6   Inqueue   1           10s
+ladder pods:        1
+--- 38Gi ---
+ladder-d3a35e24-4cf3-4c02-bb98-f41f9147245d   Inqueue   1           11s
+ladder pods:        1
+=== leftovers ===
+No resources found in default namespace.
+No resources found in default namespace.
