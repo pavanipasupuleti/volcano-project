@@ -1,0 +1,211 @@
+run_id,diagnosed_primary,diagnosed_causes,reason
+healthy-01_r1_10091345,healthy,,scheduled
+memory-shortage-01_r1_10091345,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 5}
+cluster-capacity-01_r1_10091345,exceeds_cluster_capacity,exceeds_cluster_capacity,"PodGroup never admitted: no pods, no message"
+selector-mismatch-01_r1_10091345,node_selector_mismatch,node_selector_mismatch,event reasons: {'node_selector_mismatch': 5}
+taint-01_r1_10091345,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 3}
+gang-unsat-01_r1_10091345,gang_min_available,gang_min_available,minAvailable=8 not reachable
+healthy-01_r2_10091345,healthy,,scheduled
+cpu-shortage-01_r2_10091345,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 5}
+memory-shortage-01_r2_10091345,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 5}
+cluster-capacity-01_r2_10091345,exceeds_cluster_capacity,exceeds_cluster_capacity,"PodGroup never admitted: no pods, no message"
+selector-mismatch-01_r2_10091345,node_selector_mismatch,node_selector_mismatch,event reasons: {'node_selector_mismatch': 5}
+taint-01_r2_10091345,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 3}
+gang-unsat-01_r2_10091345,gang_min_available,gang_min_available,minAvailable=8 not reachable
+healthy-01_r3_10091345,healthy,,scheduled
+cpu-shortage-01_r3_10091345,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 5}
+memory-shortage-01_r3_10091345,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 5}
+cluster-capacity-01_r3_10091345,exceeds_cluster_capacity,exceeds_cluster_capacity,"PodGroup never admitted: no pods, no message"
+selector-mismatch-01_r3_10091345,node_selector_mismatch,node_selector_mismatch,event reasons: {'node_selector_mismatch': 5}
+taint-01_r3_10091345,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 3}
+gang-unsat-01_r3_10091345,gang_min_available,gang_min_available,minAvailable=8 not reachable
+healthy-01_r4_10091345,healthy,,scheduled
+cpu-shortage-01_r4_10091345,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 5}
+memory-shortage-01_r4_10091345,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 5}
+cluster-capacity-01_r4_10091345,exceeds_cluster_capacity,exceeds_cluster_capacity,"PodGroup never admitted: no pods, no message"
+selector-mismatch-01_r4_10091345,node_selector_mismatch,node_selector_mismatch,event reasons: {'node_selector_mismatch': 5}
+taint-01_r4_10091345,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 3}
+gang-unsat-01_r4_10091345,gang_min_available,gang_min_available,minAvailable=8 not reachable
+healthy-01_r5_10091345,healthy,,scheduled
+cpu-shortage-01_r5_10091345,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 5}
+memory-shortage-01_r5_10091345,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 5}
+cluster-capacity-01_r5_10091345,exceeds_cluster_capacity,exceeds_cluster_capacity,"PodGroup never admitted: no pods, no message"
+selector-mismatch-01_r5_10091345,node_selector_mismatch,node_selector_mismatch,event reasons: {'node_selector_mismatch': 5}
+taint-01_r5_10091345,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 3}
+gang-unsat-01_r5_10091345,gang_min_available,gang_min_available,minAvailable=8 not reachable
+healthy-01_r6_10091345,healthy,,scheduled
+cpu-shortage-01_r6_10091345,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 5}
+memory-shortage-01_r6_10091345,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 5}
+cluster-capacity-01_r6_10091345,exceeds_cluster_capacity,exceeds_cluster_capacity,"PodGroup never admitted: no pods, no message"
+selector-mismatch-01_r6_10091345,node_selector_mismatch,node_selector_mismatch,event reasons: {'node_selector_mismatch': 5}
+taint-01_r6_10091345,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 3}
+gang-unsat-01_r6_10091345,gang_min_available,gang_min_available,minAvailable=8 not reachable
+healthy-01_r7_10091345,healthy,,scheduled
+cpu-shortage-01_r7_10091345,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 5}
+memory-shortage-01_r7_10091345,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 5}
+cluster-capacity-01_r7_10091345,exceeds_cluster_capacity,exceeds_cluster_capacity,"PodGroup never admitted: no pods, no message"
+selector-mismatch-01_r7_10091345,node_selector_mismatch,node_selector_mismatch,event reasons: {'node_selector_mismatch': 5}
+taint-01_r7_10091345,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 3}
+gang-unsat-01_r7_10091345,gang_min_available,gang_min_available,minAvailable=8 not reachable
+healthy-01_r8_10091345,healthy,,scheduled
+cpu-shortage-01_r8_10091345,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 5}
+memory-shortage-01_r8_10091345,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 5}
+cluster-capacity-01_r8_10091345,exceeds_cluster_capacity,exceeds_cluster_capacity,"PodGroup never admitted: no pods, no message"
+selector-mismatch-01_r8_10091345,node_selector_mismatch,node_selector_mismatch,event reasons: {'node_selector_mismatch': 5}
+taint-01_r8_10091345,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 3}
+gang-unsat-01_r8_10091345,gang_min_available,gang_min_available,minAvailable=8 not reachable
+healthy-01_r9_10091345,healthy,,scheduled
+cpu-shortage-01_r9_10091345,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 5}
+memory-shortage-01_r9_10091345,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 5}
+cluster-capacity-01_r9_10091345,exceeds_cluster_capacity,exceeds_cluster_capacity,"PodGroup never admitted: no pods, no message"
+selector-mismatch-01_r9_10091345,node_selector_mismatch,node_selector_mismatch,event reasons: {'node_selector_mismatch': 5}
+taint-01_r9_10091345,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 3}
+gang-unsat-01_r9_10091345,gang_min_available,gang_min_available,minAvailable=8 not reachable
+healthy-01_r10_10091345,healthy,,scheduled
+cpu-shortage-01_r10_10091345,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 5}
+memory-shortage-01_r10_10091345,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 5}
+cluster-capacity-01_r10_10091345,exceeds_cluster_capacity,exceeds_cluster_capacity,"PodGroup never admitted: no pods, no message"
+selector-mismatch-01_r10_10091345,node_selector_mismatch,node_selector_mismatch,event reasons: {'node_selector_mismatch': 5}
+taint-01_r10_10091345,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 3}
+gang-unsat-01_r10_10091345,gang_min_available,gang_min_available,minAvailable=8 not reachable
+healthy-01_r11_10091345,healthy,,scheduled
+cpu-shortage-01_r11_10091345,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 5}
+memory-shortage-01_r11_10091345,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 5}
+cluster-capacity-01_r11_10091345,exceeds_cluster_capacity,exceeds_cluster_capacity,"PodGroup never admitted: no pods, no message"
+selector-mismatch-01_r11_10091345,node_selector_mismatch,node_selector_mismatch,event reasons: {'node_selector_mismatch': 5}
+taint-01_r11_10091345,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 3}
+gang-unsat-01_r11_10091345,gang_min_available,gang_min_available,minAvailable=8 not reachable
+healthy-01_r12_10091345,healthy,,scheduled
+cpu-shortage-01_r12_10091345,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 5}
+memory-shortage-01_r12_10091345,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 5}
+cluster-capacity-01_r12_10091345,exceeds_cluster_capacity,exceeds_cluster_capacity,"PodGroup never admitted: no pods, no message"
+selector-mismatch-01_r12_10091345,node_selector_mismatch,node_selector_mismatch,event reasons: {'node_selector_mismatch': 5}
+taint-01_r12_10091345,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 3}
+gang-unsat-01_r12_10091345,gang_min_available,gang_min_available,minAvailable=8 not reachable
+healthy-01_r13_10091345,healthy,,scheduled
+cpu-shortage-01_r13_10091345,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 5}
+memory-shortage-01_r13_10091345,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 5}
+cluster-capacity-01_r13_10091345,exceeds_cluster_capacity,exceeds_cluster_capacity,"PodGroup never admitted: no pods, no message"
+selector-mismatch-01_r13_10091345,node_selector_mismatch,node_selector_mismatch,event reasons: {'node_selector_mismatch': 5}
+taint-01_r13_10091345,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 3}
+gang-unsat-01_r13_10091345,gang_min_available,gang_min_available,minAvailable=8 not reachable
+healthy-01_r14_10091345,healthy,,scheduled
+cpu-shortage-01_r14_10091345,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 5}
+memory-shortage-01_r14_10091345,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 5}
+cluster-capacity-01_r14_10091345,exceeds_cluster_capacity,exceeds_cluster_capacity,"PodGroup never admitted: no pods, no message"
+selector-mismatch-01_r14_10091345,node_selector_mismatch,node_selector_mismatch,event reasons: {'node_selector_mismatch': 5}
+taint-01_r14_10091345,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 3}
+gang-unsat-01_r14_10091345,gang_min_available,gang_min_available,minAvailable=8 not reachable
+healthy-01_r15_10091345,healthy,,scheduled
+cpu-shortage-01_r15_10091345,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 5}
+memory-shortage-01_r15_10091345,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 5}
+cluster-capacity-01_r15_10091345,exceeds_cluster_capacity,exceeds_cluster_capacity,"PodGroup never admitted: no pods, no message"
+selector-mismatch-01_r15_10091345,node_selector_mismatch,node_selector_mismatch,event reasons: {'node_selector_mismatch': 5}
+taint-01_r15_10091345,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 3}
+gang-unsat-01_r15_10091345,gang_min_available,gang_min_available,minAvailable=8 not reachable
+healthy-01_r16_10091345,healthy,,scheduled
+cpu-shortage-01_r16_10091345,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 5}
+memory-shortage-01_r16_10091345,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 5}
+cluster-capacity-01_r16_10091345,exceeds_cluster_capacity,exceeds_cluster_capacity,"PodGroup never admitted: no pods, no message"
+selector-mismatch-01_r16_10091345,node_selector_mismatch,node_selector_mismatch,event reasons: {'node_selector_mismatch': 5}
+taint-01_r16_10091345,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 3}
+gang-unsat-01_r16_10091345,gang_min_available,gang_min_available,minAvailable=8 not reachable
+healthy-01_r17_10091345,healthy,,scheduled
+cpu-shortage-01_r17_10091345,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 5}
+memory-shortage-01_r17_10091345,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 5}
+cluster-capacity-01_r17_10091345,exceeds_cluster_capacity,exceeds_cluster_capacity,"PodGroup never admitted: no pods, no message"
+selector-mismatch-01_r17_10091345,node_selector_mismatch,node_selector_mismatch,event reasons: {'node_selector_mismatch': 5}
+taint-01_r17_10091345,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 3}
+gang-unsat-01_r17_10091345,gang_min_available,gang_min_available,minAvailable=8 not reachable
+healthy-01_r18_10091345,healthy,,scheduled
+cpu-shortage-01_r18_10091345,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 5}
+memory-shortage-01_r18_10091345,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 5}
+cluster-capacity-01_r18_10091345,exceeds_cluster_capacity,exceeds_cluster_capacity,"PodGroup never admitted: no pods, no message"
+selector-mismatch-01_r18_10091345,node_selector_mismatch,node_selector_mismatch,event reasons: {'node_selector_mismatch': 5}
+taint-01_r18_10091345,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 3}
+gang-unsat-01_r18_10091345,gang_min_available,gang_min_available,minAvailable=8 not reachable
+healthy-01_r19_10091345,healthy,,scheduled
+cpu-shortage-01_r19_10091345,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 5}
+memory-shortage-01_r19_10091345,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 5}
+cluster-capacity-01_r19_10091345,exceeds_cluster_capacity,exceeds_cluster_capacity,"PodGroup never admitted: no pods, no message"
+selector-mismatch-01_r19_10091345,node_selector_mismatch,node_selector_mismatch,event reasons: {'node_selector_mismatch': 5}
+taint-01_r19_10091345,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 3}
+gang-unsat-01_r19_10091345,gang_min_available,gang_min_available,minAvailable=8 not reachable
+healthy-01_r20_10091345,healthy,,scheduled
+cpu-shortage-01_r20_10091345,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 5}
+memory-shortage-01_r20_10091345,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 5}
+cluster-capacity-01_r20_10091345,exceeds_cluster_capacity,exceeds_cluster_capacity,"PodGroup never admitted: no pods, no message"
+selector-mismatch-01_r20_10091345,node_selector_mismatch,node_selector_mismatch,event reasons: {'node_selector_mismatch': 5}
+taint-01_r20_10091345,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 3}
+gang-unsat-01_r20_10091345,gang_min_available,gang_min_available,minAvailable=8 not reachable
+healthy-01_r21_10091345,healthy,,scheduled
+cpu-shortage-01_r21_10091345,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 5}
+memory-shortage-01_r21_10091345,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 5}
+cluster-capacity-01_r21_10091345,exceeds_cluster_capacity,exceeds_cluster_capacity,"PodGroup never admitted: no pods, no message"
+selector-mismatch-01_r21_10091345,node_selector_mismatch,node_selector_mismatch,event reasons: {'node_selector_mismatch': 5}
+taint-01_r21_10091345,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 3}
+gang-unsat-01_r21_10091345,gang_min_available,gang_min_available,minAvailable=8 not reachable
+healthy-01_r22_10091345,healthy,,scheduled
+cpu-shortage-01_r22_10091345,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 5}
+memory-shortage-01_r22_10091345,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 5}
+cluster-capacity-01_r22_10091345,exceeds_cluster_capacity,exceeds_cluster_capacity,"PodGroup never admitted: no pods, no message"
+selector-mismatch-01_r22_10091345,node_selector_mismatch,node_selector_mismatch,event reasons: {'node_selector_mismatch': 5}
+taint-01_r22_10091345,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 3}
+gang-unsat-01_r22_10091345,gang_min_available,gang_min_available,minAvailable=8 not reachable
+healthy-01_r23_10091345,healthy,,scheduled
+cpu-shortage-01_r23_10091345,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 5}
+memory-shortage-01_r23_10091345,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 5}
+cluster-capacity-01_r23_10091345,exceeds_cluster_capacity,exceeds_cluster_capacity,"PodGroup never admitted: no pods, no message"
+selector-mismatch-01_r23_10091345,node_selector_mismatch,node_selector_mismatch,event reasons: {'node_selector_mismatch': 5}
+taint-01_r23_10091345,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 3}
+gang-unsat-01_r23_10091345,gang_min_available,gang_min_available,minAvailable=8 not reachable
+healthy-01_r24_10091345,healthy,,scheduled
+cpu-shortage-01_r24_10091345,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 5}
+memory-shortage-01_r24_10091345,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 5}
+cluster-capacity-01_r24_10091345,exceeds_cluster_capacity,exceeds_cluster_capacity,"PodGroup never admitted: no pods, no message"
+selector-mismatch-01_r24_10091345,node_selector_mismatch,node_selector_mismatch,event reasons: {'node_selector_mismatch': 5}
+taint-01_r24_10091345,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 3}
+gang-unsat-01_r24_10091345,gang_min_available,gang_min_available,minAvailable=8 not reachable
+healthy-01_r25_10091345,healthy,,scheduled
+cpu-shortage-01_r25_10091345,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 5}
+memory-shortage-01_r25_10091345,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 5}
+cluster-capacity-01_r25_10091345,exceeds_cluster_capacity,exceeds_cluster_capacity,"PodGroup never admitted: no pods, no message"
+selector-mismatch-01_r25_10091345,node_selector_mismatch,node_selector_mismatch,event reasons: {'node_selector_mismatch': 5}
+taint-01_r25_10091345,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 3}
+gang-unsat-01_r25_10091345,gang_min_available,gang_min_available,minAvailable=8 not reachable
+healthy-01_r26_10091345,healthy,,scheduled
+cpu-shortage-01_r26_10091345,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 5}
+memory-shortage-01_r26_10091345,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 5}
+cluster-capacity-01_r26_10091345,exceeds_cluster_capacity,exceeds_cluster_capacity,"PodGroup never admitted: no pods, no message"
+selector-mismatch-01_r26_10091345,node_selector_mismatch,node_selector_mismatch,event reasons: {'node_selector_mismatch': 5}
+taint-01_r26_10091345,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 3}
+gang-unsat-01_r26_10091345,gang_min_available,gang_min_available,minAvailable=8 not reachable
+healthy-01_r27_10091345,healthy,,scheduled
+cpu-shortage-01_r27_10091345,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 5}
+memory-shortage-01_r27_10091345,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 5}
+cluster-capacity-01_r27_10091345,exceeds_cluster_capacity,exceeds_cluster_capacity,"PodGroup never admitted: no pods, no message"
+selector-mismatch-01_r27_10091345,node_selector_mismatch,node_selector_mismatch,event reasons: {'node_selector_mismatch': 5}
+taint-01_r27_10091345,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 3}
+gang-unsat-01_r27_10091345,gang_min_available,gang_min_available,minAvailable=8 not reachable
+healthy-01_r28_10091345,healthy,,scheduled
+cpu-shortage-01_r28_10091345,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 5}
+memory-shortage-01_r28_10091345,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 5}
+cluster-capacity-01_r28_10091345,exceeds_cluster_capacity,exceeds_cluster_capacity,"PodGroup never admitted: no pods, no message"
+selector-mismatch-01_r28_10091345,node_selector_mismatch,node_selector_mismatch,event reasons: {'node_selector_mismatch': 5}
+taint-01_r28_10091345,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 3}
+gang-unsat-01_r28_10091345,gang_min_available,gang_min_available,minAvailable=8 not reachable
+healthy-01_r29_10091345,healthy,,scheduled
+cpu-shortage-01_r29_10091345,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 5}
+memory-shortage-01_r29_10091345,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 5}
+cluster-capacity-01_r29_10091345,exceeds_cluster_capacity,exceeds_cluster_capacity,"PodGroup never admitted: no pods, no message"
+selector-mismatch-01_r29_10091345,node_selector_mismatch,node_selector_mismatch,event reasons: {'node_selector_mismatch': 5}
+taint-01_r29_10091345,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 3}
+gang-unsat-01_r29_10091345,gang_min_available,gang_min_available,minAvailable=8 not reachable
+healthy-01_r30_10091345,healthy,,scheduled
+cpu-shortage-01_r30_10091345,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 5}
+memory-shortage-01_r30_10091345,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 5}
+cluster-capacity-01_r30_10091345,exceeds_cluster_capacity,exceeds_cluster_capacity,"PodGroup never admitted: no pods, no message"
+selector-mismatch-01_r30_10091345,node_selector_mismatch,node_selector_mismatch,event reasons: {'node_selector_mismatch': 5}
+taint-01_r30_10091345,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 3}
+gang-unsat-01_r30_10091345,gang_min_available,gang_min_available,minAvailable=8 not reachable
+cpu-shortage-01_r1_rerun,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 5}
