@@ -1,0 +1,8 @@
+true,healthy,insufficient_cpu,insufficient_memory,exceeds_cluster_capacity,node_selector_mismatch,untolerated_taint,gang_min_available,unknown
+healthy,10,0,0,0,0,0,0,5
+insufficient_cpu,0,15,0,0,0,0,0,0
+insufficient_memory,0,0,15,0,0,0,0,0
+exceeds_cluster_capacity,0,0,0,0,0,0,0,15
+node_selector_mismatch,0,0,0,0,15,0,0,0
+untolerated_taint,0,0,0,0,0,15,0,0
+gang_min_available,0,0,0,0,0,0,0,15
