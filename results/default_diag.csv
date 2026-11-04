@@ -1,0 +1,70 @@
+run_id,diagnosed_primary,diagnosed_causes,reason
+v2-taint-fault-d1,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 5}
+v2-taint-maintenance-d1,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 5}
+v2-taint-dedicated-d2,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 5}
+v2-cpu-5-d3,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 3}
+v2-mem-20gi-d1,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 3}
+v2-mem-30gi-d1,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 3}
+v2-healthy-2pod-1cpu-d1,healthy,,scheduled
+v2-healthy-1pod-500m-d2,healthy,,scheduled
+v2-mixed-selector-taint-d2,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 5}
+v2-selector-disktype-d1,unknown,,message not recognised
+v2-mem-30gi-d3,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 3}
+v2-selector-disktype-d2,unknown,,message not recognised
+v2-cpu-8-d3,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 3}
+v2-taint-maintenance-d2,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 5}
+v2-mixed-cpu-selector-d2,unknown,,message not recognised
+v2-capacity-128gi-d3,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 3}
+v2-healthy-2pod-1cpu-d2,healthy,,scheduled
+v2-cpu-12-d3,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 3}
+v2-mem-9gi-d2,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 3}
+v2-cpu-8-d1,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 3}
+v2-mem-12gi-d1,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 3}
+v2-cpu-16-d3,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 3}
+v2-capacity-40gi-d1,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 3}
+v2-cpu-8-d2,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 3}
+v2-selector-disktype-d3,unknown,,message not recognised
+v2-healthy-1pod-500m-d3,healthy,,scheduled
+v2-taint-maintenance-d3,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 5}
+v2-capacity-48gi-d1,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 3}
+v2-mem-12gi-d3,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 3}
+v2-cpu-12-d1,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 3}
+v2-capacity-48gi-d2,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 3}
+v2-capacity-40gi-d3,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 3}
+v2-mem-12gi-d2,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 3}
+v2-cpu-16-d2,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 3}
+v2-mem-20gi-d2,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 3}
+v2-mixed-selector-taint-d1,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 5}
+v2-mem-9gi-d3,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 3}
+v2-mixed-cpu-selector-d3,unknown,,message not recognised
+v2-selector-gpu-d1,unknown,,message not recognised
+v2-selector-gpu-d3,unknown,,message not recognised
+v2-cpu-5-d1,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 3}
+v2-mem-9gi-d1,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 3}
+v2-cpu-5-d2,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 3}
+v2-healthy-2pod-1cpu-d3,healthy,,scheduled
+v2-mixed-cpu-selector-d1,unknown,,message not recognised
+v2-healthy-1pod-500m-d1,healthy,,scheduled
+v2-mixed-selector-taint-d3,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 5}
+v2-mixed-mem-taint-d1,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 5}
+v2-capacity-64gi-d2,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 3}
+v2-selector-zone-d1,unknown,,message not recognised
+v2-capacity-40gi-d2,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 3}
+v2-taint-fault-d2,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 5}
+v2-selector-zone-d2,unknown,,message not recognised
+v2-selector-gpu-d2,unknown,,message not recognised
+v2-taint-fault-d3,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 5}
+v2-taint-dedicated-d3,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 5}
+v2-capacity-64gi-d1,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 3}
+v2-selector-zone-d3,unknown,,message not recognised
+v2-mem-20gi-d3,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 3}
+v2-capacity-48gi-d3,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 3}
+v2-capacity-128gi-d1,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 3}
+v2-capacity-64gi-d3,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 3}
+v2-taint-dedicated-d1,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 5}
+v2-mem-30gi-d2,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 3}
+v2-cpu-12-d2,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 3}
+v2-mixed-mem-taint-d3,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 5}
+v2-mixed-mem-taint-d2,untolerated_taint,untolerated_taint,event reasons: {'untolerated_taint': 5}
+v2-capacity-128gi-d2,insufficient_memory,insufficient_memory,event reasons: {'insufficient_memory': 3}
+v2-cpu-16-d1,insufficient_cpu,insufficient_cpu,event reasons: {'insufficient_cpu': 3}
