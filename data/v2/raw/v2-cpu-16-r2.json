@@ -1,0 +1,333 @@
+{
+  "job": {
+    "apiVersion": "batch.volcano.sh/v1alpha1",
+    "kind": "Job",
+    "metadata": {
+      "annotations": {
+        "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"batch.volcano.sh/v1alpha1\",\"kind\":\"Job\",\"metadata\":{\"annotations\":{},\"name\":\"v2-cpu-16\",\"namespace\":\"default\"},\"spec\":{\"minAvailable\":1,\"schedulerName\":\"volcano\",\"tasks\":[{\"name\":\"worker\",\"replicas\":1,\"template\":{\"spec\":{\"containers\":[{\"image\":\"registry.k8s.io/pause:3.10\",\"name\":\"pause\",\"resources\":{\"requests\":{\"cpu\":\"16\"}}}],\"nodeSelector\":{\"type\":\"kwok\"},\"restartPolicy\":\"Never\",\"tolerations\":[{\"effect\":\"NoSchedule\",\"key\":\"kwok.x-k8s.io/node\",\"operator\":\"Equal\",\"value\":\"fake\"}]}}}]}}\n"
+      },
+      "creationTimestamp": "2026-11-04T07:53:34Z",
+      "generation": 1,
+      "name": "v2-cpu-16",
+      "namespace": "default",
+      "resourceVersion": "295408",
+      "uid": "c85d1ad0-8c70-4044-84d7-c3f4ae854189"
+    },
+    "spec": {
+      "maxRetry": 3,
+      "minAvailable": 1,
+      "queue": "default",
+      "schedulerName": "volcano",
+      "tasks": [
+        {
+          "maxRetry": 3,
+          "minAvailable": 1,
+          "name": "worker",
+          "replicas": 1,
+          "template": {
+            "metadata": {},
+            "spec": {
+              "containers": [
+                {
+                  "image": "registry.k8s.io/pause:3.10",
+                  "name": "pause",
+                  "resources": {
+                    "requests": {
+                      "cpu": "16"
+                    }
+                  }
+                }
+              ],
+              "nodeSelector": {
+                "type": "kwok"
+              },
+              "restartPolicy": "Never",
+              "tolerations": [
+                {
+                  "effect": "NoSchedule",
+                  "key": "kwok.x-k8s.io/node",
+                  "operator": "Equal",
+                  "value": "fake"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "status": {
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-11-04T07:53:34Z",
+          "status": "Pending"
+        }
+      ],
+      "minAvailable": 1,
+      "pending": 1,
+      "state": {
+        "lastTransitionTime": "2026-11-04T07:53:34Z",
+        "phase": "Pending"
+      },
+      "taskStatusCount": {
+        "worker": {
+          "phase": {
+            "Pending": 1
+          }
+        }
+      }
+    }
+  },
+  "podgroup": {
+    "apiVersion": "scheduling.volcano.sh/v1beta1",
+    "kind": "PodGroup",
+    "metadata": {
+      "annotations": {
+        "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"batch.volcano.sh/v1alpha1\",\"kind\":\"Job\",\"metadata\":{\"annotations\":{},\"name\":\"v2-cpu-16\",\"namespace\":\"default\"},\"spec\":{\"minAvailable\":1,\"schedulerName\":\"volcano\",\"tasks\":[{\"name\":\"worker\",\"replicas\":1,\"template\":{\"spec\":{\"containers\":[{\"image\":\"registry.k8s.io/pause:3.10\",\"name\":\"pause\",\"resources\":{\"requests\":{\"cpu\":\"16\"}}}],\"nodeSelector\":{\"type\":\"kwok\"},\"restartPolicy\":\"Never\",\"tolerations\":[{\"effect\":\"NoSchedule\",\"key\":\"kwok.x-k8s.io/node\",\"operator\":\"Equal\",\"value\":\"fake\"}]}}}]}}\n"
+      },
+      "creationTimestamp": "2026-11-04T07:53:34Z",
+      "generation": 3,
+      "name": "v2-cpu-16-c85d1ad0-8c70-4044-84d7-c3f4ae854189",
+      "namespace": "default",
+      "ownerReferences": [
+        {
+          "apiVersion": "batch.volcano.sh/v1alpha1",
+          "blockOwnerDeletion": true,
+          "controller": true,
+          "kind": "Job",
+          "name": "v2-cpu-16",
+          "uid": "c85d1ad0-8c70-4044-84d7-c3f4ae854189"
+        }
+      ],
+      "resourceVersion": "295409",
+      "uid": "161abd54-4864-44d8-9213-32fe9e292103"
+    },
+    "spec": {
+      "minMember": 1,
+      "minResources": {
+        "count/pods": "1",
+        "cpu": "16",
+        "pods": "1",
+        "requests.cpu": "16"
+      },
+      "minTaskMember": {
+        "worker": 1
+      },
+      "queue": "default"
+    },
+    "status": {
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-11-04T07:53:35Z",
+          "message": "1/1 tasks in gang unschedulable: pod group is not ready, 1 Pending, 1 minAvailable; Pending: 1 Unschedulable. Origin reason is v2-cpu-16-worker-0: 0/5 nodes are unavailable: 5 Insufficient cpu.",
+          "reason": "NotEnoughResources",
+          "status": "True",
+          "transitionID": "826d2a35-c3e5-4b5f-96a6-415666859c11",
+          "type": "Unschedulable"
+        }
+      ],
+      "phase": "Inqueue"
+    }
+  },
+  "events": [
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-04T07:53:35Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "v2-cpu-16-worker-0",
+        "namespace": "default",
+        "resourceVersion": "295407",
+        "uid": "7e9f50fb-c2bc-4a3d-8f78-9014b93d1092"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-04T07:53:35Z",
+      "message": "0/5 nodes are unavailable: 5 Insufficient cpu.",
+      "metadata": {
+        "creationTimestamp": "2026-11-04T07:53:35Z",
+        "name": "v2-cpu-16-worker-0.18e4c85441ab56f4",
+        "namespace": "default",
+        "resourceVersion": "295412",
+        "uid": "e837b148-ffbb-451f-b3a2-7321e35f38bf"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    }
+  ],
+  "pods": [
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "annotations": {
+          "scheduling.k8s.io/group-name": "v2-cpu-16-c85d1ad0-8c70-4044-84d7-c3f4ae854189",
+          "volcano.sh/job-name": "v2-cpu-16",
+          "volcano.sh/job-retry-count": "0",
+          "volcano.sh/job-version": "0",
+          "volcano.sh/queue-name": "default",
+          "volcano.sh/task-index": "0",
+          "volcano.sh/task-spec": "worker",
+          "volcano.sh/template-uid": "v2-cpu-16-worker"
+        },
+        "creationTimestamp": "2026-11-04T07:53:34Z",
+        "generation": 1,
+        "labels": {
+          "volcano.sh/job-name": "v2-cpu-16",
+          "volcano.sh/job-namespace": "default",
+          "volcano.sh/queue-name": "default",
+          "volcano.sh/task-index": "0",
+          "volcano.sh/task-spec": "worker"
+        },
+        "name": "v2-cpu-16-worker-0",
+        "namespace": "default",
+        "ownerReferences": [
+          {
+            "apiVersion": "batch.volcano.sh/v1alpha1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Job",
+            "name": "v2-cpu-16",
+            "uid": "c85d1ad0-8c70-4044-84d7-c3f4ae854189"
+          }
+        ],
+        "resourceVersion": "295411",
+        "uid": "7e9f50fb-c2bc-4a3d-8f78-9014b93d1092"
+      },
+      "spec": {
+        "containers": [
+          {
+            "image": "registry.k8s.io/pause:3.10",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "pause",
+            "resources": {
+              "requests": {
+                "cpu": "16"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-fhp9b",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "nodeSelector": {
+          "type": "kwok"
+        },
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Never",
+        "schedulerName": "volcano",
+        "securityContext": {},
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoSchedule",
+            "key": "kwok.x-k8s.io/node",
+            "operator": "Equal",
+            "value": "fake"
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ],
+        "volumes": [
+          {
+            "name": "kube-api-access-fhp9b",
+            "projected": {
+              "defaultMode": 420,
+              "sources": [
+                {
+                  "serviceAccountToken": {
+                    "expirationSeconds": 3607,
+                    "path": "token"
+                  }
+                },
+                {
+                  "configMap": {
+                    "items": [
+                      {
+                        "key": "ca.crt",
+                        "path": "ca.crt"
+                      }
+                    ],
+                    "name": "kube-root-ca.crt"
+                  }
+                },
+                {
+                  "downwardAPI": {
+                    "items": [
+                      {
+                        "fieldRef": {
+                          "apiVersion": "v1",
+                          "fieldPath": "metadata.namespace"
+                        },
+                        "path": "namespace"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-04T07:53:35Z",
+            "message": "0/5 nodes are unavailable: 5 Insufficient cpu.",
+            "reason": "Unschedulable",
+            "status": "False",
+            "type": "PodScheduled"
+          }
+        ],
+        "phase": "Pending",
+        "qosClass": "Burstable"
+      }
+    }
+  ],
+  "api_timestamp_latencies_s": {},
+  "run": {
+    "run_id": "v2-cpu-16-r2",
+    "time_utc": "2026-11-04T07:54:20+00:00",
+    "scheduler": "volcano",
+    "scenario": "v2-cpu-16",
+    "injected_cause": "insufficient_cpu",
+    "scheduled": false,
+    "wall_clock_to_assignment_s": null,
+    "api_timestamp_latency_s": null,
+    "pod_states": "Pending",
+    "podgroup_phase": "Inqueue",
+    "podgroup_message": "1/1 tasks in gang unschedulable: pod group is not ready, 1 Pending, 1 minAvailable; Pending: 1 Unschedulable. Origin reason is v2-cpu-16-worker-0: 0/5 nodes are unavailable: 5 Insufficient cpu.",
+    "pod_event_message": "0/5 nodes are unavailable: 5 Insufficient cpu.",
+    "run_error": "",
+    "cleanup_error": ""
+  },
+  "capture_errors": []
+}

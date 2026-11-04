@@ -1,0 +1,333 @@
+{
+  "job": {
+    "apiVersion": "batch.volcano.sh/v1alpha1",
+    "kind": "Job",
+    "metadata": {
+      "annotations": {
+        "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"batch.volcano.sh/v1alpha1\",\"kind\":\"Job\",\"metadata\":{\"annotations\":{},\"name\":\"v2-taint-fault\",\"namespace\":\"default\"},\"spec\":{\"minAvailable\":1,\"schedulerName\":\"volcano\",\"tasks\":[{\"name\":\"worker\",\"replicas\":1,\"template\":{\"spec\":{\"containers\":[{\"image\":\"registry.k8s.io/pause:3.10\",\"name\":\"pause\",\"resources\":{\"requests\":{\"cpu\":\"1\"}}}],\"nodeSelector\":{\"type\":\"kwok\"},\"restartPolicy\":\"Never\",\"tolerations\":[{\"effect\":\"NoSchedule\",\"key\":\"kwok.x-k8s.io/node\",\"operator\":\"Equal\",\"value\":\"fake\"}]}}}]}}\n"
+      },
+      "creationTimestamp": "2026-11-04T08:42:17Z",
+      "generation": 1,
+      "name": "v2-taint-fault",
+      "namespace": "default",
+      "resourceVersion": "305880",
+      "uid": "d3fa4ecc-b1b7-4b07-8f66-4808256dff63"
+    },
+    "spec": {
+      "maxRetry": 3,
+      "minAvailable": 1,
+      "queue": "default",
+      "schedulerName": "volcano",
+      "tasks": [
+        {
+          "maxRetry": 3,
+          "minAvailable": 1,
+          "name": "worker",
+          "replicas": 1,
+          "template": {
+            "metadata": {},
+            "spec": {
+              "containers": [
+                {
+                  "image": "registry.k8s.io/pause:3.10",
+                  "name": "pause",
+                  "resources": {
+                    "requests": {
+                      "cpu": "1"
+                    }
+                  }
+                }
+              ],
+              "nodeSelector": {
+                "type": "kwok"
+              },
+              "restartPolicy": "Never",
+              "tolerations": [
+                {
+                  "effect": "NoSchedule",
+                  "key": "kwok.x-k8s.io/node",
+                  "operator": "Equal",
+                  "value": "fake"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "status": {
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-11-04T08:42:17Z",
+          "status": "Pending"
+        }
+      ],
+      "minAvailable": 1,
+      "pending": 1,
+      "state": {
+        "lastTransitionTime": "2026-11-04T08:42:17Z",
+        "phase": "Pending"
+      },
+      "taskStatusCount": {
+        "worker": {
+          "phase": {
+            "Pending": 1
+          }
+        }
+      }
+    }
+  },
+  "podgroup": {
+    "apiVersion": "scheduling.volcano.sh/v1beta1",
+    "kind": "PodGroup",
+    "metadata": {
+      "annotations": {
+        "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"batch.volcano.sh/v1alpha1\",\"kind\":\"Job\",\"metadata\":{\"annotations\":{},\"name\":\"v2-taint-fault\",\"namespace\":\"default\"},\"spec\":{\"minAvailable\":1,\"schedulerName\":\"volcano\",\"tasks\":[{\"name\":\"worker\",\"replicas\":1,\"template\":{\"spec\":{\"containers\":[{\"image\":\"registry.k8s.io/pause:3.10\",\"name\":\"pause\",\"resources\":{\"requests\":{\"cpu\":\"1\"}}}],\"nodeSelector\":{\"type\":\"kwok\"},\"restartPolicy\":\"Never\",\"tolerations\":[{\"effect\":\"NoSchedule\",\"key\":\"kwok.x-k8s.io/node\",\"operator\":\"Equal\",\"value\":\"fake\"}]}}}]}}\n"
+      },
+      "creationTimestamp": "2026-11-04T08:42:17Z",
+      "generation": 3,
+      "name": "v2-taint-fault-d3fa4ecc-b1b7-4b07-8f66-4808256dff63",
+      "namespace": "default",
+      "ownerReferences": [
+        {
+          "apiVersion": "batch.volcano.sh/v1alpha1",
+          "blockOwnerDeletion": true,
+          "controller": true,
+          "kind": "Job",
+          "name": "v2-taint-fault",
+          "uid": "d3fa4ecc-b1b7-4b07-8f66-4808256dff63"
+        }
+      ],
+      "resourceVersion": "305883",
+      "uid": "c01b1eec-c269-45f8-bbb0-192512183718"
+    },
+    "spec": {
+      "minMember": 1,
+      "minResources": {
+        "count/pods": "1",
+        "cpu": "1",
+        "pods": "1",
+        "requests.cpu": "1"
+      },
+      "minTaskMember": {
+        "worker": 1
+      },
+      "queue": "default"
+    },
+    "status": {
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-11-04T08:42:18Z",
+          "message": "1/1 tasks in gang unschedulable: pod group is not ready, 1 Pending, 1 minAvailable; Pending: 1 Unschedulable. Origin reason is v2-taint-fault-worker-0: 0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 node(s) had untolerated taint(s).",
+          "reason": "NotEnoughResources",
+          "status": "True",
+          "transitionID": "53c637d8-9b6a-408b-b8fa-f55a09541914",
+          "type": "Unschedulable"
+        }
+      ],
+      "phase": "Inqueue"
+    }
+  },
+  "events": [
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-04T08:42:18Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "v2-taint-fault-worker-0",
+        "namespace": "default",
+        "resourceVersion": "305878",
+        "uid": "7e111931-cda1-41a5-8a13-4f5d8827a018"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-04T08:42:18Z",
+      "message": "0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 node(s) had untolerated taint(s).",
+      "metadata": {
+        "creationTimestamp": "2026-11-04T08:42:18Z",
+        "name": "v2-taint-fault-worker-0.18e4cafcda054e8c",
+        "namespace": "default",
+        "resourceVersion": "305886",
+        "uid": "fe4604a7-dcd3-4560-81ac-cd9a09f641c6"
+      },
+      "reason": "FailedScheduling",
+      "reportingComponent": "volcano",
+      "reportingInstance": "",
+      "source": {
+        "component": "volcano"
+      },
+      "type": "Warning"
+    }
+  ],
+  "pods": [
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "annotations": {
+          "scheduling.k8s.io/group-name": "v2-taint-fault-d3fa4ecc-b1b7-4b07-8f66-4808256dff63",
+          "volcano.sh/job-name": "v2-taint-fault",
+          "volcano.sh/job-retry-count": "0",
+          "volcano.sh/job-version": "0",
+          "volcano.sh/queue-name": "default",
+          "volcano.sh/task-index": "0",
+          "volcano.sh/task-spec": "worker",
+          "volcano.sh/template-uid": "v2-taint-fault-worker"
+        },
+        "creationTimestamp": "2026-11-04T08:42:17Z",
+        "generation": 1,
+        "labels": {
+          "volcano.sh/job-name": "v2-taint-fault",
+          "volcano.sh/job-namespace": "default",
+          "volcano.sh/queue-name": "default",
+          "volcano.sh/task-index": "0",
+          "volcano.sh/task-spec": "worker"
+        },
+        "name": "v2-taint-fault-worker-0",
+        "namespace": "default",
+        "ownerReferences": [
+          {
+            "apiVersion": "batch.volcano.sh/v1alpha1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Job",
+            "name": "v2-taint-fault",
+            "uid": "d3fa4ecc-b1b7-4b07-8f66-4808256dff63"
+          }
+        ],
+        "resourceVersion": "305885",
+        "uid": "7e111931-cda1-41a5-8a13-4f5d8827a018"
+      },
+      "spec": {
+        "containers": [
+          {
+            "image": "registry.k8s.io/pause:3.10",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "pause",
+            "resources": {
+              "requests": {
+                "cpu": "1"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-mnnr4",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "nodeSelector": {
+          "type": "kwok"
+        },
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Never",
+        "schedulerName": "volcano",
+        "securityContext": {},
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoSchedule",
+            "key": "kwok.x-k8s.io/node",
+            "operator": "Equal",
+            "value": "fake"
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ],
+        "volumes": [
+          {
+            "name": "kube-api-access-mnnr4",
+            "projected": {
+              "defaultMode": 420,
+              "sources": [
+                {
+                  "serviceAccountToken": {
+                    "expirationSeconds": 3607,
+                    "path": "token"
+                  }
+                },
+                {
+                  "configMap": {
+                    "items": [
+                      {
+                        "key": "ca.crt",
+                        "path": "ca.crt"
+                      }
+                    ],
+                    "name": "kube-root-ca.crt"
+                  }
+                },
+                {
+                  "downwardAPI": {
+                    "items": [
+                      {
+                        "fieldRef": {
+                          "apiVersion": "v1",
+                          "fieldPath": "metadata.namespace"
+                        },
+                        "path": "namespace"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-04T08:42:18Z",
+            "message": "0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 node(s) had untolerated taint(s).",
+            "reason": "Unschedulable",
+            "status": "False",
+            "type": "PodScheduled"
+          }
+        ],
+        "phase": "Pending",
+        "qosClass": "Burstable"
+      }
+    }
+  ],
+  "api_timestamp_latencies_s": {},
+  "run": {
+    "run_id": "v2-taint-fault-r2",
+    "time_utc": "2026-11-04T08:43:03+00:00",
+    "scheduler": "volcano",
+    "scenario": "v2-taint-fault",
+    "injected_cause": "untolerated_taint",
+    "scheduled": false,
+    "wall_clock_to_assignment_s": null,
+    "api_timestamp_latency_s": null,
+    "pod_states": "Pending",
+    "podgroup_phase": "Inqueue",
+    "podgroup_message": "1/1 tasks in gang unschedulable: pod group is not ready, 1 Pending, 1 minAvailable; Pending: 1 Unschedulable. Origin reason is v2-taint-fault-worker-0: 0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 node(s) had untolerated taint(s).",
+    "pod_event_message": "0/5 nodes are unavailable: 2 node(s) didn't match Pod's node affinity/selector, 3 node(s) had untolerated taint(s).",
+    "run_error": "",
+    "cleanup_error": ""
+  },
+  "capture_errors": []
+}
