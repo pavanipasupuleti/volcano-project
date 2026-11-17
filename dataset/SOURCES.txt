@@ -1,0 +1,5 @@
+data/processed/runs.csv  sha256=3140ae6fe64633dcd7c6768aa48093fa03756c62149bd62ffdf02337194052dc
+data/processed/v1_truth.csv  sha256=cebb4f2b397d91cf587aabb5d2e47e0e11d304b687c7104f1995969cc7075dba
+data/v2/v2_runs.csv  sha256=c98f586e7425bab28274cf8720609532d20e98b0dbbb97559fafe897b1b6f3cc
+data/v2/v2_truth.csv  sha256=3ac9283b9342f097e5d3d7c78b5b3cb621715c32b15babf3a6121ef7f659359c
+data/v2/default_runs.csv  sha256=acdf148166561e76b9a41085ef32c9d5caf758e75da1baf8c6669e2796ab3716
