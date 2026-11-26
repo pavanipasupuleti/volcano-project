@@ -1,0 +1,36 @@
+Original records: 719
+Official Pod Scheduling records: 12
+
+Selected defect titles:
+[81] Control Plane Node missing no schedule taint
+[160] can not upload file over 100M with spark backend
+[190] Initial deployment fails when using nodeSelector in values.yaml
+[222] Z2JK v1.2.0: user-placeholder pods and single user pods go into a pending state and are never scheduled on a node in their designated GKE K8s node-pool
+[225] Core pods (hub/proxy/autohttps/user-scheduler) doesn't get the hub.jupyter.org/dedicated=core:NoSchedule toleration
+[303] Controller ends up on fargate nodes, fails to start
+[315] Error on ebs-csi-controller pod
+[322] DaemonSet Tolerations empty
+[332] component Deployment affinity not set
+[375] [cinder-csi-plugin] nodeplugin DaemonSet doesn't tolerate taints
+[389] [Bug] Add nodeSelector to the reports cleanup helm hook
+[401] [Bug] - Helm delete kyverno - missing toleration for pre-hook-delete job
+
+Saved: data/external/pod_scheduling_defects.csv
+
+Official category counts:
+Defect Category
+Entity Referencing         125
+Unsatisfied Dependency     105
+Security                    92
+Data Fields                 87
+Version Incompatibility     58
+Container Provisoning       52
+Custom Resource             46
+Conditional                 40
+Volume Mounting             30
+Probing                     22
+Namespaces                  15
+Incorrect Helming           13
+Pod Scheduling              12
+Property Annotation         12
+Orphanism                   10

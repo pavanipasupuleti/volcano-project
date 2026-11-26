@@ -1,0 +1,79 @@
+Files align row by row: True | rows: 719
+
+== Defect categories ==
+Defect Category
+Entity Referencing         125
+Unsatisfied Dependency     105
+Security                    92
+Data Fields                 87
+Version Incompatibility     58
+Container Provisoning       52
+Custom Resource             46
+Conditional                 40
+Volume Mounting             30
+Probing                     22
+Namespaces                  15
+Incorrect Helming           13
+Pod Scheduling              12
+Property Annotation         12
+Orphanism                   10
+
+== Sub-categories inside 'Pod Scheduling' ==
+Sub-category
+(none)    12
+
+== Rows mentioning scheduling words in title or category: 26 ==
+[67] Data Fields / Voilation of Restrications | 1. Crash | 3. Property Modification
+     aws-vpc-cni chart duplicates toleration key in DaemonSet
+[75] Data Fields / Incorrect Data Types | 1. Crash | 9. Directive Fix
+     Can't use nodeSelector with helm chart
+[77] Incorrect Helming / - | 1. Crash | 3. Property Modification
+     Unable to set an custom nodeAffinity via values.yaml
+[79] Pod Scheduling / - | 8. Performance | 3. Property Modification
+     Control Plane Node missing no schedule taint
+[83] Data Fields / Voilation of Restrications | 1. Crash | 9. Directive Fix
+     [aws-load-balancer-controller] podAntiAffinity is rendered two times if custom affinity is specified.
+[110] Data Fields / Syntax  | 1. Crash | 7. Syntax Fix
+     nodeSelector indentation should be fixed
+[158] Pod Scheduling / - | 7. Incorrect Operations | 3. Property Modification
+     can not upload file over 100M with spark backend
+[188] Pod Scheduling / - | 1. Crash | 8. Adding Conditional Statements
+     Initial deployment fails when using nodeSelector in values.yaml
+[216] Incorrect Helming / - | 3. Outage | 9. Directive Fix
+     User-scheduler role-binding uses hardcoded service-account name
+[220] Pod Scheduling / - | 3. Outage | 9. Directive Fix
+     Z2JK v1.2.0: user-placeholder pods and single user pods go into a pending state and are never scheduled on a n
+[221] Unsatisfied Dependency / - | 7. Incorrect Operations | 4. Rule Fix
+     kube-scheduler binary bump to 1.16 make user-scheduler in 1.15 k8s fail
+[223] Pod Scheduling / - | 9. Configuration Inexecutability | 3. Property Modification
+     Core pods (hub/proxy/autohttps/user-scheduler) doesn't get the hub.jupyter.org/dedicated=core:NoSchedule toler
+[301] Pod Scheduling / - | 3. Outage | 8. Adding Conditional Statements
+     Controller ends up on fargate nodes, fails to start
+[313] Pod Scheduling / - | 3. Outage | 3. Property Modification
+     Error on ebs-csi-controller pod
+[320] Pod Scheduling / - | 8. Performance | 3. Property Modification
+     DaemonSet Tolerations empty
+[330] Pod Scheduling / - | 8. Performance | 3. Property Modification
+     component Deployment affinity not set
+[373] Pod Scheduling / - | 3. Outage | 3. Property Modification
+     [cinder-csi-plugin] nodeplugin DaemonSet doesn't tolerate taints
+[377] Data Fields / Voilation of Restrications | 1. Crash | 3. Property Modification
+     [cinder-csi-plugin] Duplicate tolerations key in chart template nodeplugin-daemonset.yaml
+[387] Pod Scheduling / - | 7. Incorrect Operations | 3. Property Modification
+     [Bug] Add nodeSelector to the reports cleanup helm hook
+[399] Pod Scheduling / - | 7. Incorrect Operations | 3. Property Modification
+     [Bug] - Helm delete kyverno - missing toleration for pre-hook-delete job
+[432] Entity Referencing / - | 3. Outage | 6. Configuration Value Changes
+     [BUG] Support bundle kit should respect node selector & taint toleration
+[592] Data Fields / Incorrect Data Types | 3. Outage | 6. Configuration Value Changes
+     Scheduler fails to read TracingConfig.Ratio on startup
+[617] Conditional / - | 9. Configuration Inexecutability | 9. Directive Fix
+     User Supplied "podAntiAffinity" is overwritten by "reloader-podAntiAffinity" set in deployment in 1.0.54
+[619] Orphanism / - | 8. Performance | 9. Directive Fix
+     Disable a PDB for daemonset scheduler
+[661] Custom Resource / - | 3. Outage | 9. Directive Fix
+     Invalid value for enable_pod_antiaffinity in default CRD configuration
+[703] Unsatisfied Dependency / - | 7. Incorrect Operations | 6. Configuration Value Changes
+     add accessmodes option to helm grafana chart (#8416) * fix(grafana): make pvc readwritemany so multiple nodes 
+
+Saved data/external/scheduling_candidates.csv

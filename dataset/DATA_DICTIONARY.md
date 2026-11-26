@@ -17,7 +17,7 @@ Evidence a diagnoser may read: `scheduled`, `pod_states`, `podgroup_phase`, `run
 | pod_states | text | pod phases seen, joined with `|` |
 | podgroup_phase | text | Volcano PodGroup phase (empty for the default scheduler) |
 | run_error | text | non-empty if the run itself failed (infrastructure error) |
-| audit_note | text | set when a scenario was later found to be infeasible; see docs/v2_label_audit.md |
+| audit_note | text | set when a scenario was later found to be infeasible; see docs/audits/v2_label_audit.md |
 
 ## messages.csv (scheduler messages; part of the evidence a diagnoser may read)
 | column | meaning |

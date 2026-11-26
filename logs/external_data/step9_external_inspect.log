@@ -1,0 +1,60 @@
+======================================================================
+Categories.xlsx
+-- sheet 'Sheet1': 719 rows x 5 cols
+   columns: ['Link', 'Title', 'Pull Links', 'Defect Category', 'Sub-category']
+   sample: ['https://github.com/acryldata/datahub-helm/issues/3', 'Helm Templating Failing for datahub-cleanup-job-te', 'https://github.com/acryldata/datahub-helm/pull/328', 'Data Fields', 'Syntax ']
+   sample: ['https://github.com/acryldata/datahub-helm/issues/3', 'Install of 0.2.181 does not work', 'https://github.com/acryldata/datahub-helm/pull/358', 'Unsatisfied Dependency', '']
+   rows mentioning 'schedul': 17
+   rows mentioning 'nodeselector': 4
+   rows mentioning 'affinity': 5
+   rows mentioning 'taint': 3
+   rows mentioning 'toleration': 6
+   rows mentioning 'resource': 87
+   rows mentioning 'request': 9
+   rows mentioning 'limit': 5
+   rows mentioning 'cpu': 3
+   rows mentioning 'memory': 4
+-- sheet 'Sheet2': 0 rows x 0 cols
+   columns: []
+-- sheet 'Sheet3': 0 rows x 0 cols
+   columns: []
+======================================================================
+Consequences.xlsx
+-- sheet 'Sheet1': 719 rows x 4 cols
+   columns: ['Link', 'Title', 'Pull Links', 'Consequence Category']
+   sample: ['https://github.com/acryldata/datahub-helm/issues/3', 'Helm Templating Failing for datahub-cleanup-job-te', 'https://github.com/acryldata/datahub-helm/pull/328', '1. Crash']
+   sample: ['https://github.com/acryldata/datahub-helm/issues/3', 'Install of 0.2.181 does not work', 'https://github.com/acryldata/datahub-helm/pull/358', '1. Crash']
+   rows mentioning 'schedul': 8
+   rows mentioning 'nodeselector': 4
+   rows mentioning 'affinity': 5
+   rows mentioning 'taint': 3
+   rows mentioning 'toleration': 6
+   rows mentioning 'resource': 38
+   rows mentioning 'request': 9
+   rows mentioning 'limit': 5
+   rows mentioning 'cpu': 3
+   rows mentioning 'memory': 4
+-- sheet 'Sheet2': 0 rows x 0 cols
+   columns: []
+-- sheet 'Sheet3': 0 rows x 0 cols
+   columns: []
+======================================================================
+Fixes.xlsx
+-- sheet 'Sheet1': 719 rows x 4 cols
+   columns: ['Link', 'Title', 'Pull Links', 'Fix Pattern Category']
+   sample: ['https://github.com/acryldata/datahub-helm/issues/3', 'Helm Templating Failing for datahub-cleanup-job-te', 'https://github.com/acryldata/datahub-helm/pull/328', '7. Syntax Fix']
+   sample: ['https://github.com/acryldata/datahub-helm/issues/3', 'Install of 0.2.181 does not work', 'https://github.com/acryldata/datahub-helm/pull/358', '6. Configuration Value Changes']
+   rows mentioning 'schedul': 8
+   rows mentioning 'nodeselector': 4
+   rows mentioning 'affinity': 5
+   rows mentioning 'taint': 3
+   rows mentioning 'toleration': 6
+   rows mentioning 'resource': 38
+   rows mentioning 'request': 9
+   rows mentioning 'limit': 5
+   rows mentioning 'cpu': 3
+   rows mentioning 'memory': 4
+-- sheet 'Sheet2': 0 rows x 0 cols
+   columns: []
+-- sheet 'Sheet3': 0 rows x 0 cols
+   columns: []

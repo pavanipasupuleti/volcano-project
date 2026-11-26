@@ -1,5 +1,37 @@
 # Volcano-based Detection, Diagnosis and Recovery of Kubernetes Scheduling Problems
 
+## Run with Make
+
+Run these commands from the project root. Python is selected from `.venv/bin/python`; no activation is required.
+
+```bash
+make help      # list commands
+make dashboard # open the live-demo dashboard at http://localhost:8599
+make test      # unit tests, no cluster
+make evaluate  # reproduce saved dataset results, no cluster
+make demo      # four live scenarios and diagnosis
+make           # tests + all seven v1 scenarios once + validation and scoring
+```
+
+For individual steps, run these commands in order (each command finishes before the next):
+
+```bash
+make check
+make test
+make prepare
+make run
+make validate
+make baseline
+make diagnose
+make score
+```
+
+`make prepare` remembers a fresh `outputs/steps.*` folder so later commands use the same data, even in a new terminal. Run it again to start a new experiment. `make run` refuses to append a second experiment to that folder. Processing commands reject incomplete or failed seven-scenario runs. Each step saves its own log. Automatic `make`, `make demo`, and `make evaluate` use separate folders and do not change the selected step-by-step folder.
+
+Live commands require Docker running and the existing `kind-volcano-project` context with Volcano and KWOK ready. They temporarily create workloads; the full run also injects and removes node taints. Run only on the dedicated test cluster, without another manual experiment running. New evidence, scores and a workflow log are saved under a unique `outputs/` subdirectory; existing research datasets are preserved. A failed command stops the workflow. A live-run lock prevents concurrent Make workflows.
+
+`make` runs the implemented prototype, not automatic recovery or the full historical 399-run study. The dashboard is optional. For another interpreter use `make test PYTHON=/path/to/python`.
+
 ## 1. What is this project?
 
 Kubernetes decides on which machine (node) every pod will run. This decision is
@@ -22,16 +54,16 @@ true cause as the answer key.
 
 | Step | Work done | Where |
 |------|-----------|-------|
-| 1 | Project set-up and repository | `README.md`, `cluster/` |
-| 2 | Created a local Kubernetes cluster with Kind and observed the default scheduler | `cluster/kind-volcano.yaml`, `experiments/01_default_scheduler/` |
-| 3 | Installed Volcano and compared gang scheduling with default scheduling | `experiments/02_gang_scheduling/` |
-| 4 | Added simulated (fake) nodes with KWOK so we can test large clusters on a laptop | `cluster/kwok-nodes.yaml`, `experiments/03_simulated_nodes/` |
-| 5 | Built the scenario runner that measures one experiment | `framework/run_scenario.py` |
+| 1 | Project set-up and repository | `README.md`, `deploy/` |
+| 2 | Created a local Kubernetes cluster with Kind and observed the default scheduler | `deploy/kind-volcano.yaml`, `examples/default-scheduler/` |
+| 3 | Installed Volcano and compared gang scheduling with default scheduling | `examples/gang-scheduling/` |
+| 4 | Added simulated (fake) nodes with KWOK so we can test large clusters on a laptop | `deploy/kwok-nodes.yaml`, `examples/simulated-nodes/` |
+| 5 | Built the scenario runner that measures one experiment | `src/run_scenario.py` |
 | 6 | Defined 7 scenarios (1 healthy + 6 faults) and ran a small test batch | `scenarios/` |
 | 7 | Ran the full batch: 7 scenarios x 30 repetitions = **210 runs**, with timing fixes | `data/raw/`, `data/processed/runs.csv` |
-| 8 | Built a **baseline detector** (reads the message text only) and scored it | `framework/baseline_detector.py`, `results/` |
+| 8 | Built a **baseline detector** (reads the message text only) and scored it | `src/baseline_detector.py`, `results/` |
 | 9 | Code clean-up: one scenario catalog, no hard-coded paths, systematic folders, unit tests | whole repository, `tests/` |
-| 10 | Data validation, stale-event cleaning, and a fresh end-to-end test (14 runs, 0 failures) | `framework/preprocess_dataset.py`, `docs/` |
+| 10 | Data validation, stale-event cleaning, and a fresh end-to-end test (14 runs, 0 failures) | `src/preprocess_dataset.py`, `docs/` |
 
 ### Baseline result (Step 8)
 
@@ -55,7 +87,7 @@ files the `events` list also contains scheduling events from *earlier* runs
 (8,730 stale events). The summary columns in `runs.csv` are not affected, but
 **use `data/processed/run_events.csv` (not the raw `events` lists) whenever
 individual events are needed**, for example in the dashboard. That file is
-produced by `framework/preprocess_dataset.py`, which keeps only events of the
+produced by `src/preprocess_dataset.py`, which keeps only events of the
 run's own pods (540 clean events). The raw files are never modified. New runs
 no longer contain stale events (matched by pod UID).
 
@@ -65,7 +97,7 @@ The cluster used for all scenarios: 2 real nodes (Kind) and 3 simulated KWOK
 nodes (`kwok-node-0..2`, each **4 CPU, 8Gi memory, 110 pods**). Each scenario uses a Volcano Job with a tiny `pause` container. Most target
 the KWOK nodes; the selector-mismatch scenario requests an absent label.
 The full list with descriptions is in
-[`scenarios/scenario_catalog.csv`](scenarios/scenario_catalog.csv).
+[`scenarios/v1/scenario_catalog.csv`](scenarios/v1/scenario_catalog.csv).
 
 | # | Scenario | Injected cause (answer key) | What we give to the scheduler | Expected result |
 |---|----------|-----------------------------|-------------------------------|-----------------|
@@ -84,39 +116,38 @@ Scenario 6 has two helper scripts: `taint-01.setup.sh` (adds the taint) and
 
 ```
 volcano-project/
-├── README.md                    This file
-├── cluster/                     Cluster definitions
-│   ├── kind-volcano.yaml          Kind cluster (control plane + 1 worker)
-│   └── kwok-nodes.yaml            3 simulated KWOK nodes
-├── scenarios/                   Fault-injection scenarios
-│   ├── scenario_catalog.csv       Single list of all scenarios and their true cause
-│   ├── <scenario>.yaml            One Volcano Job per scenario
-│   └── taint-01.setup.sh / .teardown.sh
-├── framework/                   Source code
-│   ├── config.py                  Paths, settings, catalog loader (no hard-coding elsewhere)
-│   ├── kube.py                    kubectl wrapper
-│   ├── run_scenario.py            Run ONE scenario and record the result
-│   ├── run_batch.py               Run ALL scenarios for N rounds
-│   ├── preprocess_dataset.py      Validate dataset, build clean events table
-│   └── baseline_detector.py       Message-text baseline and its scoring
-├── tests/test_framework.py      11 unit tests (no cluster needed)
-├── archive/superseded_code/     Old runner version (kept for reference only)
-├── data/
-│   ├── raw/                       One JSON file per run (full evidence), 210 files
-│   ├── processed/runs.csv         Dataset: one row per run (210 rows)
-│   ├── processed/run_events.csv   Clean scheduling events (built by preprocess_dataset.py)
-│   ├── processed/node_capacity_snapshot.json   Node capacity at dataset time
-│   └── archive/prototype/         Evidence of early checks: 12Gi memory check,
-│                                  timer tests, and the excluded rows
-├── results/baseline_confusion.csv   Baseline confusion matrix
-├── experiments/                 Early exploration steps
-│   ├── 01_default_scheduler/
-│   ├── 02_gang_scheduling/
-│   └── 03_simulated_nodes/
-├── logs/
-│   ├── development/               Logs of set-up steps 2-8
-│   └── batch_runs/                Created automatically when a batch runs
-└── docs/                        Naming conventions and review results
+├── README.md                      Project overview (this file)
+├── deploy/                        Cluster definitions (infrastructure)
+│   ├── kind-volcano.yaml            Kind cluster (control plane + worker)
+│   └── kwok-nodes.yaml              3 simulated KWOK nodes
+├── scenarios/                     Fault-injection scenarios
+│   ├── v1/                          7 development scenarios + scenario_catalog.csv + taint scripts
+│   └── v2/                          27 held-out test scenarios + taint setup/teardown scripts
+├── src/                           Source code
+│   ├── config.py, kube.py           Paths/settings and kubectl wrapper
+│   ├── run_scenario.py              Run ONE scenario and record the evidence
+│   ├── run_batch.py                 v1: all scenarios for N rounds
+│   ├── run_v2.py                    v2: run the test plan
+│   ├── run_default.py               Same scenarios on the default Kubernetes scheduler
+│   ├── baseline_detector.py         Message-text baseline
+│   ├── diagnoser.py                 Frozen rule-based diagnoser
+│   ├── score_diagnoser.py           Scoring (only place the answer key is read)
+│   └── preprocess_dataset.py, enrich_v1.py, make_v2.py, v2_gate.py,
+│       extract_pod_scheduling.py, build_dataset.py, build_workbook.py   Data preparation
+├── dashboard/                     Streamlit app (app.py, pages/1_Live_demo.py)
+├── tests/                         Unit tests (no cluster needed)
+├── examples/                      Early exploration manifests (default-scheduler, gang-scheduling, simulated-nodes)
+├── data/                          Evidence and tables
+│   ├── raw/                         v1: 210 raw JSON runs
+│   ├── processed/                   v1: runs.csv, v1_evidence/truth, run_events, node snapshot
+│   ├── v2/                          v2: raw/ (120), default_raw/ (69), runs/truth/plan CSVs
+│   ├── live/                        Dashboard demo runs
+│   └── external/                    Public Kubernetes defect dataset (git-ignored)
+├── dataset/                       Packaged combined dataset (399 runs) + volcano_datasets.xlsx
+├── results/                       Diagnoser outputs and score tables
+├── docs/                          PROJECT_COMPLETE_GUIDE.md, plus design/, audits/, integrity/
+├── logs/                          development/ (steps 2-8), batch_runs/, external_data/
+└── archive/                       Superseded code, prototype data, pre-rerun backup (kept, unused)
 ```
 
 ## 5. How to run
@@ -127,22 +158,22 @@ standard library (nothing to `pip install`).
 
 ```bash
 # 1. Create the cluster (once)
-kind create cluster --config cluster/kind-volcano.yaml
+kind create cluster --config deploy/kind-volcano.yaml
 # Install Volcano and the KWOK controller before applying simulated nodes.
 # Their installation manifests are not included in this repository.
-kubectl apply -f cluster/kwok-nodes.yaml
+kubectl apply -f deploy/kwok-nodes.yaml
 
 # 2. Run one scenario
-python3 framework/run_scenario.py cpu-shortage-01 --run-id cpu-shortage-01_r1
+python3 src/run_scenario.py cpu-shortage-01 --run-id cpu-shortage-01_r1
 
 # 3. Run all 7 scenarios, 30 rounds (210 runs)
-python3 framework/run_batch.py --rounds 30
+python3 src/run_batch.py --rounds 30
 
 # 4. Validate the dataset and build the clean events table
-python3 framework/preprocess_dataset.py
+python3 src/preprocess_dataset.py
 
 # 5. Score the baseline detector
-python3 framework/baseline_detector.py
+python3 src/baseline_detector.py
 
 # 6. Run the unit tests (no cluster needed)
 python3 -m unittest discover -s tests -v
@@ -187,10 +218,10 @@ Kubernetes resources and scenario manifests use lowercase hyphenated names.
 Each active scenario name matches its manifest stem and Job `metadata.name`.
 Historical experiment filenames are descriptive and need not match resource names.
 
-The dashboard is deferred; no dashboard implementation or dependencies are present.
+Run `make dashboard` to launch the review and live-demo dashboard at http://localhost:8599. Select **Live demo**, choose a class and scenario, and click **Run selected scenario**. Docker and the project cluster must be running for live experiments. Each new dashboard demo replaces only the previous results in `outputs/dashboard_demo/`; historical datasets are preserved. **Recorded results** displays saved research results without running experiments. Stop the dashboard with Ctrl+C.
 Historical data is retained for reproducibility. The superseded runner is kept in
 `archive/superseded_code/` for reference; the maintained implementation is
-`framework/run_scenario.py`. Redundant files (the 18-run smoke test and one-off
+`src/run_scenario.py`. Redundant files (the 18-run smoke test and one-off
 test files in `data/archive/`, and 298 per-run logs that duplicate the raw JSON)
 were removed; they remain available in the git history.
 New generated run IDs use UTC timestamps including the year and microseconds.
@@ -198,4 +229,4 @@ Existing dataset IDs remain unchanged. Run experiments serially against a dedica
 test cluster: the taint scenario modifies nodes, and runners reuse scenario Job names.
 Both single and batch commands run the scenario's setup and teardown scripts.
 
-See `docs/review_report.md` for the review findings and validation limits.
+See `docs/audits/review_report.md` for the review findings and validation limits.

@@ -26,8 +26,8 @@ Status: detection and diagnosis are built and scored. Recovery and the paper (`p
 
 | Part | Detail |
 |---|---|
-| Kind cluster | 1 control-plane + 1 worker (real, `cluster/kind-volcano.yaml`) |
-| KWOK nodes | 3 simulated nodes `kwok-node-0..2`, each 4 CPU / 8Gi / 110 pods, label `type=kwok`, taint `kwok.x-k8s.io/node=fake:NoSchedule` (`cluster/kwok-nodes.yaml`) |
+| Kind cluster | 1 control-plane + 1 worker (real, `deploy/kind-volcano.yaml`) |
+| KWOK nodes | 3 simulated nodes `kwok-node-0..2`, each 4 CPU / 8Gi / 110 pods, label `type=kwok`, taint `kwok.x-k8s.io/node=fake:NoSchedule` (`deploy/kwok-nodes.yaml`) |
 | Schedulers | Volcano (`schedulerName: volcano`, main experiments) and the Kubernetes default scheduler (comparison) |
 | Workload | Tiny `registry.k8s.io/pause:3.10` container, so only scheduling is tested |
 
@@ -39,14 +39,14 @@ Because `kindnet` and `kube-proxy` request 100m CPU per node, each KWOK node has
 
 | Step | Commit | Work |
 |---|---|---|
-| 2 | Kind cluster | Created cluster, observed default scheduler (`experiments/01_default_scheduler`) |
-| 3 | Volcano install | Gang vs default comparison (`experiments/02_gang_scheduling`) |
-| 4 | KWOK | Simulated nodes so Volcano schedules onto "large" nodes on a laptop (`experiments/03_simulated_nodes`) |
+| 2 | Kind cluster | Created cluster, observed default scheduler (`examples/default-scheduler`) |
+| 3 | Volcano install | Gang vs default comparison (`examples/gang-scheduling`) |
+| 4 | KWOK | Simulated nodes so Volcano schedules onto "large" nodes on a laptop (`examples/simulated-nodes`) |
 | 5 | Runner | `run_scenario.py`, first two dataset rows |
 | 6 | Scenarios | 6 faults + healthy; memory split into `insufficient_memory` (12Gi) and `exceeds_cluster_capacity` (64Gi) |
 | 7 | Full batch | 7 scenarios x 30 rounds = **210 runs** (v1), timing fixes |
 | 8 | Baseline | Message-text detector, 150/210 = 0.714 |
-| 9 | Refactor | One scenario catalog, UID-scoped events, tests, review (`docs/review_report.md`) |
+| 9 | Refactor | One scenario catalog, UID-scoped events, tests, review (`docs/audits/review_report.md`) |
 | - | Freeze v1 | Evidence/truth split, hash of `runs.csv`, dashboard + live demo |
 | - | External data | Extracted the 12 "Pod Scheduling" defects from a published Kubernetes defect dataset |
 | - | v2 design | Feasibility tests, matrix, generator, gate, plan (before running) |
@@ -90,9 +90,9 @@ Because `kindnet` and `kube-proxy` request 100m CPU per node, each KWOK node has
 | taint-01 | untolerated_taint | all nodes tainted `injected/fault=true:NoSchedule` |
 | gang-unsat-01 | gang_min_available | 8 pods x 3 CPU, `minAvailable: 8` |
 
-### 4.3 v2 scenarios (27 scenarios, `data/v2/scenarios/`)
+### 4.3 v2 scenarios (27 scenarios, `scenarios/v2/`)
 
-Designed so each class has at least 3 different parameter settings (checked by `framework/v2_gate.py`).
+Designed so each class has at least 3 different parameter settings (checked by `src/v2_gate.py`).
 
 | Class | Scenarios |
 |---|---|
@@ -122,10 +122,10 @@ when you need events. Raw files were never rewritten.
 ## 5. How the system works
 
 ### 5.1 Experiment runner
-- `framework/run_scenario.py`: runs ONE scenario: setup script, `kubectl apply`, poll, capture job/pods/events (matched by pod UID), cleanup, teardown in `finally`. Stops on cleanup failure so a broken cluster never produces wrong data.
-- `framework/run_batch.py`: all scenarios for N rounds. `framework/run_v2.py`: the v2 plan with the same runner (resumable, refuses to touch v1 CSV).
-- `framework/run_default.py`: converts the Volcano job into plain Pods with no `schedulerName` and runs them on the default scheduler (3 runs per scenario; skips gang and the flawed 4-pod healthy scenario).
-- `framework/config.py`, `kube.py`: paths/settings and a kubectl wrapper.
+- `src/run_scenario.py`: runs ONE scenario: setup script, `kubectl apply`, poll, capture job/pods/events (matched by pod UID), cleanup, teardown in `finally`. Stops on cleanup failure so a broken cluster never produces wrong data.
+- `src/run_batch.py`: all scenarios for N rounds, serially within one invocation: nested round/scenario loops call `run_one(...)` synchronously. `src/run_v2.py`: the v2 plan with the same runner (resumable, refuses to touch v1 CSV).
+- `src/run_default.py`: converts the Volcano job into plain Pods with no `schedulerName` and runs them on the default scheduler (3 runs per scenario; skips gang and the flawed 4-pod healthy scenario).
+- `src/config.py`, `kube.py`: paths/settings and a kubectl wrapper.
 
 ### 5.2 Detectors
 - **Baseline** (`baseline_detector.py`): looks for fixed phrases ("Insufficient cpu", "untolerated taint", ...) in the message text. Cannot handle a missing message or gang messages.
@@ -134,16 +134,16 @@ when you need events. Raw files were never rewritten.
   - PodGroup `Pending`, no pods, no message -> `exceeds_cluster_capacity`;
   - `minAvailable > 1` -> `gang_min_available`;
   - otherwise parses `0/N nodes ...: k <reason>` counts. A selector mismatch counts only if it covers **all** nodes, a taint only if more than one node reports it (the 2 real Kind nodes and the control plane create "setup noise").
-- Output: primary cause plus list of all causes found.
+- Output: one primary cause and an explanation. Mixed-cause diagnosis remains a known limitation.
 
 ### 5.3 Scoring (`score_diagnoser.py`)
 The answer key is read only here. Reports per-class *any-correct* (names at least one injected cause), *all-correct* (names every injected cause), confusion matrix, precision and recall.
 
 ### 5.4 Other pieces
-- `framework/build_dataset.py`: builds `dataset/` from existing results (re-runs nothing).
-- `framework/enrich_v1.py`: splits v1 into evidence/truth files; `preprocess_dataset.py`: validation and clean events table.
-- `framework/make_v2.py`, `v2_gate.py`: generate and sanity-check the v2 design without a cluster.
-- `framework/extract_pod_scheduling.py`: pulls the 12 "Pod Scheduling" records out of the external defect dataset.
+- `src/build_dataset.py`: builds `dataset/` from existing results (re-runs nothing).
+- `src/enrich_v1.py`: splits v1 into evidence/truth files; `preprocess_dataset.py`: validation and clean events table.
+- `src/make_v2.py`, `v2_gate.py`: generate and sanity-check the v2 design without a cluster.
+- `src/extract_pod_scheduling.py`: pulls the 12 "Pod Scheduling" records out of the external defect dataset.
 - `dashboard/` (Streamlit): `app.py` (Overview, Dataset, Workflow, Base model, Status & limits) and `pages/1_Live_demo.py` (runs a scenario live and shows the baseline prediction). The README still says the dashboard is deferred; that is out of date.
 - `tests/test_framework.py`: 11 unit tests, no cluster needed.
 
@@ -172,7 +172,7 @@ what was seen, not how well they generalise. In v1 each class produced one singl
 | **Total** | 120 | **96% (115/120)** | **83% (100/120)** |
 
 - The 5 "healthy" misses are all the infeasible 4-pod scenario (section 6.4).
-- **Mixed causes:** the diagnoser always names exactly one of the two causes (5/5/5 across the three pairs) and never both. Volcano's message shows only the first failing reason, so the second cause is invisible in the text. Finding it needs a second step (checking the job spec against node labels, taints and capacity), which `docs/primary_cause_rule.md` proposes but is not built.
+- **Mixed causes:** the diagnoser always names exactly one of the two causes (5/5/5 across the three pairs) and never both. Volcano's message shows only the first failing reason, so the second cause is invisible in the text. Finding it needs a second step (checking the job spec against node labels, taints and capacity), which `docs/design/primary_cause_rule.md` proposes but is not built.
 
 ### 6.4 Label audit (written after scoring; scores not changed)
 `v2-healthy-4pod-2cpu` never scheduled: each KWOK node has about 3.9 CPU free, so 2-CPU pods fit once per node (3 slots for 4 pods). The design gate assumed 4 CPU.
@@ -224,7 +224,7 @@ volcano-project/
 ├── cluster/                      kind-volcano.yaml, kwok-nodes.yaml
 ├── scenarios/                    v1: 7 job YAMLs, scenario_catalog.csv, taint-01 setup/teardown
 ├── experiments/                  01_default_scheduler, 02_gang_scheduling, 03_simulated_nodes (early manifests)
-├── framework/                    config, kube, run_scenario, run_batch, run_v2, run_default,
+├── src/                    config, kube, run_scenario, run_batch, run_v2, run_default,
 │                                 baseline_detector, diagnoser, score_diagnoser, preprocess_dataset,
 │                                 enrich_v1, make_v2, v2_gate, build_dataset, extract_pod_scheduling
 ├── tests/test_framework.py       11 unit tests
@@ -252,9 +252,9 @@ volcano-project/
 
 ```bash
 python3 -m unittest discover -s tests -v                       # no cluster needed
-python3 framework/baseline_detector.py                         # v1 baseline, 150/210
-.venv/bin/python framework/score_diagnoser.py --diag results/v1_diag.csv --truth data/processed/v1_truth.csv
-.venv/bin/python framework/score_diagnoser.py --diag results/v2_diag.csv \
+python3 src/baseline_detector.py                         # v1 baseline, 150/210
+.venv/bin/python src/score_diagnoser.py --diag results/v1_diag.csv --truth data/processed/v1_truth.csv
+.venv/bin/python src/score_diagnoser.py --diag results/v2_diag.csv \
     --v2-runs data/v2/v2_runs.csv --v2-truth data/v2/v2_truth.csv
 streamlit run dashboard/app.py                                 # dashboard (needs .venv)
 # With a cluster (Kind + Volcano + KWOK): run_scenario.py / run_batch.py / run_v2.py / run_default.py
@@ -269,7 +269,7 @@ streamlit run dashboard/app.py                                 # dashboard (need
 - Recovery is not implemented; `expected_recovery_draft` values are unvalidated ideas.
 - v2 healthy-4pod label error is documented but the data still contains it (flagged in `audit_note`).
 - No licence on the dataset yet (`dataset/README.md`).
-- Working tree has uncommitted work: `dataset/`, `build_dataset.py`, `run_default.py`, `data/live/`, logs, `docs/review_report.md` edit.
+- Working tree has uncommitted work: `dataset/`, `build_dataset.py`, `run_default.py`, `data/live/`, logs, `docs/audits/review_report.md` edit.
 
 ## 11. Suggested next steps
 1. Add the second diagnosis step (spec vs node labels/taints/capacity) to name both causes in mixed runs.

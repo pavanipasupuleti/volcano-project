@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.venv/bin/python -m pytest -q tests)",
+      "Bash(.venv/bin/python -c \"import streamlit,sys;print\\(streamlit.__version__\\)\")",
+      "Bash(.venv/bin/python -m unittest discover -s tests)",
+      "Bash(kubectl config *)",
+      "Bash(.venv/bin/python -)",
+      "Bash(make -n help)",
+      "Bash(sort -t, -k2)"
+    ]
+  }
+}

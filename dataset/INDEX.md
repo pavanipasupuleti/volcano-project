@@ -31,4 +31,4 @@ Green columns are the answer key (true cause).
 | External defect data | `data/external/` |
 | Diagnoser outputs and scores | `results/` |
 
-Rebuild the workbook (refuses to overwrite): `.venv/bin/python framework/build_workbook.py`
+Rebuild the workbook (refuses to overwrite): `.venv/bin/python src/build_workbook.py`

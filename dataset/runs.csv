@@ -211,7 +211,7 @@ v1,development,gang-unsat-01_r30_10091345,volcano,gang-unsat-01,2026-10-09T10:20
 v1,development,cpu-shortage-01_r1_rerun,volcano,cpu-shortage-01,2026-10-10T06:59:36+00:00,false,Pending,Inqueue,,
 v2,test,v2-cpu-12-r4,volcano,v2-cpu-12,2026-11-04T07:36:37+00:00,false,Pending,Inqueue,,
 v2,test,v2-cpu-5-r3,volcano,v2-cpu-5,2026-11-04T07:37:23+00:00,false,Pending,Inqueue,,
-v2,test,v2-healthy-4pod-2cpu-r1,volcano,v2-healthy-4pod-2cpu,2026-11-04T07:38:09+00:00,false,Pending,Inqueue,,infeasible on this cluster (3.9 CPU free per node); see docs/v2_label_audit.md
+v2,test,v2-healthy-4pod-2cpu-r1,volcano,v2-healthy-4pod-2cpu,2026-11-04T07:38:09+00:00,false,Pending,Inqueue,,infeasible on this cluster (3.9 CPU free per node); see docs/audits/v2_label_audit.md
 v2,test,v2-gang-8x2cpu-r5,volcano,v2-gang-8x2cpu,2026-11-04T07:38:55+00:00,false,Pending,Inqueue,,
 v2,test,v2-gang-8x2cpu-r2,volcano,v2-gang-8x2cpu,2026-11-04T07:39:41+00:00,false,Pending,Inqueue,,
 v2,test,v2-taint-dedicated-r4,volcano,v2-taint-dedicated,2026-11-04T07:40:27+00:00,false,Pending,Inqueue,,
@@ -246,7 +246,7 @@ v2,test,v2-selector-disktype-r2,volcano,v2-selector-disktype,2026-11-04T08:01:15
 v2,test,v2-healthy-1pod-500m-r3,volcano,v2-healthy-1pod-500m,2026-11-04T08:01:18+00:00,true,Succeeded,,,
 v2,test,v2-mem-30gi-r3,volcano,v2-mem-30gi,2026-11-04T08:02:04+00:00,false,Pending,Inqueue,,
 v2,test,v2-selector-gpu-r3,volcano,v2-selector-gpu,2026-11-04T08:02:50+00:00,false,Pending,Inqueue,,
-v2,test,v2-healthy-4pod-2cpu-r3,volcano,v2-healthy-4pod-2cpu,2026-11-04T08:03:36+00:00,false,Pending,Inqueue,,infeasible on this cluster (3.9 CPU free per node); see docs/v2_label_audit.md
+v2,test,v2-healthy-4pod-2cpu-r3,volcano,v2-healthy-4pod-2cpu,2026-11-04T08:03:36+00:00,false,Pending,Inqueue,,infeasible on this cluster (3.9 CPU free per node); see docs/audits/v2_label_audit.md
 v2,test,v2-gang-16x1cpu-r1,volcano,v2-gang-16x1cpu,2026-11-04T08:04:22+00:00,false,Pending,Inqueue,,
 v2,test,v2-taint-fault-r3,volcano,v2-taint-fault,2026-11-04T08:05:08+00:00,false,Pending,Inqueue,,
 v2,test,v2-taint-maintenance-r5,volcano,v2-taint-maintenance,2026-11-04T08:05:55+00:00,false,Pending,Inqueue,,
@@ -271,7 +271,7 @@ v2,test,v2-mem-12gi-r2,volcano,v2-mem-12gi,2026-11-04T08:18:59+00:00,false,Pendi
 v2,test,v2-selector-disktype-r5,volcano,v2-selector-disktype,2026-11-04T08:19:45+00:00,false,Pending,Inqueue,,
 v2,test,v2-taint-dedicated-r5,volcano,v2-taint-dedicated,2026-11-04T08:20:31+00:00,false,Pending,Inqueue,,
 v2,test,v2-cpu-12-r3,volcano,v2-cpu-12,2026-11-04T08:21:18+00:00,false,Pending,Inqueue,,
-v2,test,v2-healthy-4pod-2cpu-r2,volcano,v2-healthy-4pod-2cpu,2026-11-04T08:22:04+00:00,false,Pending,Inqueue,,infeasible on this cluster (3.9 CPU free per node); see docs/v2_label_audit.md
+v2,test,v2-healthy-4pod-2cpu-r2,volcano,v2-healthy-4pod-2cpu,2026-11-04T08:22:04+00:00,false,Pending,Inqueue,,infeasible on this cluster (3.9 CPU free per node); see docs/audits/v2_label_audit.md
 v2,test,v2-capacity-48gi-r3,volcano,v2-capacity-48gi,2026-11-04T08:22:50+00:00,false,,Pending,,
 v2,test,v2-capacity-64gi-r4,volcano,v2-capacity-64gi,2026-11-04T08:23:36+00:00,false,,Pending,,
 v2,test,v2-capacity-48gi-r1,volcano,v2-capacity-48gi,2026-11-04T08:24:21+00:00,false,,Pending,,
@@ -284,7 +284,7 @@ v2,test,v2-gang-8x2cpu-r1,volcano,v2-gang-8x2cpu,2026-11-04T08:28:14+00:00,false
 v2,test,v2-mem-30gi-r2,volcano,v2-mem-30gi,2026-11-04T08:29:00+00:00,false,Pending,Inqueue,,
 v2,test,v2-selector-zone-r3,volcano,v2-selector-zone,2026-11-04T08:29:46+00:00,false,Pending,Inqueue,,
 v2,test,v2-mixed-mem-taint-r2,volcano,v2-mixed-mem-taint,2026-11-04T08:30:32+00:00,false,Pending,Inqueue,,
-v2,test,v2-healthy-4pod-2cpu-r4,volcano,v2-healthy-4pod-2cpu,2026-11-04T08:31:19+00:00,false,Pending,Inqueue,,infeasible on this cluster (3.9 CPU free per node); see docs/v2_label_audit.md
+v2,test,v2-healthy-4pod-2cpu-r4,volcano,v2-healthy-4pod-2cpu,2026-11-04T08:31:19+00:00,false,Pending,Inqueue,,infeasible on this cluster (3.9 CPU free per node); see docs/audits/v2_label_audit.md
 v2,test,v2-mem-12gi-r4,volcano,v2-mem-12gi,2026-11-04T08:32:05+00:00,false,Pending,Inqueue,,
 v2,test,v2-healthy-1pod-500m-r4,volcano,v2-healthy-1pod-500m,2026-11-04T08:32:08+00:00,true,Succeeded,,,
 v2,test,v2-mixed-selector-taint-r4,volcano,v2-mixed-selector-taint,2026-11-04T08:32:54+00:00,false,Pending,Inqueue,,
@@ -301,7 +301,7 @@ v2,test,v2-healthy-2pod-1cpu-r1,volcano,v2-healthy-2pod-1cpu,2026-11-04T08:39:53
 v2,test,v2-capacity-40gi-r4,volcano,v2-capacity-40gi,2026-11-04T08:40:39+00:00,false,,Pending,,
 v2,test,v2-healthy-1pod-500m-r5,volcano,v2-healthy-1pod-500m,2026-11-04T08:40:42+00:00,true,Succeeded,,,
 v2,test,v2-mem-20gi-r2,volcano,v2-mem-20gi,2026-11-04T08:41:28+00:00,false,Pending,Inqueue,,
-v2,test,v2-healthy-4pod-2cpu-r5,volcano,v2-healthy-4pod-2cpu,2026-11-04T08:42:14+00:00,false,Pending,Inqueue,,infeasible on this cluster (3.9 CPU free per node); see docs/v2_label_audit.md
+v2,test,v2-healthy-4pod-2cpu-r5,volcano,v2-healthy-4pod-2cpu,2026-11-04T08:42:14+00:00,false,Pending,Inqueue,,infeasible on this cluster (3.9 CPU free per node); see docs/audits/v2_label_audit.md
 v2,test,v2-healthy-2pod-1cpu-r4,volcano,v2-healthy-2pod-1cpu,2026-11-04T08:42:17+00:00,true,Succeeded,,,
 v2,test,v2-taint-fault-r2,volcano,v2-taint-fault,2026-11-04T08:43:03+00:00,false,Pending,Inqueue,,
 v2,test,v2-healthy-1pod-500m-r1,volcano,v2-healthy-1pod-500m,2026-11-04T08:43:07+00:00,true,Succeeded,,,

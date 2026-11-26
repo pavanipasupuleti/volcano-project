@@ -1,0 +1,37 @@
+REVIEW ONLY — nothing has been deleted. These are cache/OS metadata files.
+/Users/pavanipasupuleti/volcano-project/dashboard/pages/__pycache__/1_Live_demo.cpython-312.pyc
+/Users/pavanipasupuleti/volcano-project/data/external/kubernetes-config-defects/extracted/FIGSHARE-2024-09-12/FIGSHARE/.DS_Store
+/Users/pavanipasupuleti/volcano-project/data/external/kubernetes-config-defects/extracted/FIGSHARE-2024-09-12/FIGSHARE/code/.DS_Store
+/Users/pavanipasupuleti/volcano-project/data/external/kubernetes-config-defects/extracted/FIGSHARE-2024-09-12/__MACOSX/FIGSHARE/._.DS_Store
+/Users/pavanipasupuleti/volcano-project/data/external/kubernetes-config-defects/extracted/FIGSHARE-2024-09-12/__MACOSX/FIGSHARE/code/._.DS_Store
+/Users/pavanipasupuleti/volcano-project/data/external/kubernetes-config-defects/extracted/FIGSHARE-2024-09-12/__MACOSX/FIGSHARE/code/._Con-Shifu-Code.zip
+/Users/pavanipasupuleti/volcano-project/data/external/kubernetes-config-defects/extracted/FIGSHARE-2024-09-12/__MACOSX/FIGSHARE/datasets/._Categories.xlsx
+/Users/pavanipasupuleti/volcano-project/data/external/kubernetes-config-defects/extracted/FIGSHARE-2024-09-12/__MACOSX/FIGSHARE/datasets/._ConShifuEval.csv
+/Users/pavanipasupuleti/volcano-project/data/external/kubernetes-config-defects/extracted/FIGSHARE-2024-09-12/__MACOSX/FIGSHARE/datasets/._Consequences.xlsx
+/Users/pavanipasupuleti/volcano-project/data/external/kubernetes-config-defects/extracted/FIGSHARE-2024-09-12/__MACOSX/FIGSHARE/datasets/._Fixes.xlsx
+/Users/pavanipasupuleti/volcano-project/data/external/kubernetes-config-defects/extracted/FIGSHARE-2024-09-12/__MACOSX/FIGSHARE/datasets/._Tool-Evals.xlsx
+/Users/pavanipasupuleti/volcano-project/data/external/kubernetes-config-defects/extracted/FIGSHARE-2024-09-12/__MACOSX/FIGSHARE/defect-reports/._#1075-kadalu_kadalu.pdf
+/Users/pavanipasupuleti/volcano-project/data/external/kubernetes-config-defects/extracted/FIGSHARE-2024-09-12/__MACOSX/FIGSHARE/defect-reports/._#1282.apache_dubbo-admin.pdf
+/Users/pavanipasupuleti/volcano-project/data/external/kubernetes-config-defects/extracted/FIGSHARE-2024-09-12/__MACOSX/FIGSHARE/defect-reports/._#1601.User-configure-tap.docker.imagePullSecrets-not-being-respect-kubeshark_kubeshark.pdf
+/Users/pavanipasupuleti/volcano-project/data/external/kubernetes-config-defects/extracted/FIGSHARE-2024-09-12/__MACOSX/FIGSHARE/defect-reports/._#1676. k8gb-io_k8gb.pdf
+/Users/pavanipasupuleti/volcano-project/data/external/kubernetes-config-defects/extracted/FIGSHARE-2024-09-12/__MACOSX/FIGSHARE/defect-reports/._#1791.kube-logging_logging-operator.pdf
+/Users/pavanipasupuleti/volcano-project/data/external/kubernetes-config-defects/extracted/FIGSHARE-2024-09-12/__MACOSX/FIGSHARE/defect-reports/._#208.carina-io_carina.pdf
+/Users/pavanipasupuleti/volcano-project/data/external/kubernetes-config-defects/extracted/FIGSHARE-2024-09-12/__MACOSX/FIGSHARE/defect-reports/._#210.carina-io_carina.pdf
+/Users/pavanipasupuleti/volcano-project/data/external/kubernetes-config-defects/extracted/FIGSHARE-2024-09-12/__MACOSX/FIGSHARE/defect-reports/._#2101.kubernetes-sigs_aws-ebs-csi-driver.pdf
+/Users/pavanipasupuleti/volcano-project/data/external/kubernetes-config-defects/extracted/FIGSHARE-2024-09-12/__MACOSX/FIGSHARE/defect-reports/._#243.successThreshold-mspnp_microservices-reference-implementation.pdf
+/Users/pavanipasupuleti/volcano-project/data/external/kubernetes-config-defects/extracted/FIGSHARE-2024-09-12/__MACOSX/FIGSHARE/defect-reports/._#2707.replicaCount.not.being.respect-zalando_postgres-operator.pdf
+/Users/pavanipasupuleti/volcano-project/data/external/kubernetes-config-defects/extracted/FIGSHARE-2024-09-12/__MACOSX/FIGSHARE/defect-reports/._#3009.aws_amazon-vpc-cni-k8s.pdf
+/Users/pavanipasupuleti/volcano-project/data/external/kubernetes-config-defects/extracted/FIGSHARE-2024-09-12/__MACOSX/FIGSHARE/defect-reports/._#460.kube-green_kube-green.pdf
+/Users/pavanipasupuleti/volcano-project/data/external/kubernetes-config-defects/extracted/FIGSHARE-2024-09-12/__MACOSX/FIGSHARE/defect-reports/._#505.clastix_kamaji.pdf
+/Users/pavanipasupuleti/volcano-project/data/external/kubernetes-config-defects/extracted/FIGSHARE-2024-09-12/__MACOSX/FIGSHARE/defect-reports/._#648.kedacore_charts.pdf
+/Users/pavanipasupuleti/volcano-project/data/external/kubernetes-config-defects/extracted/FIGSHARE-2024-09-12/__MACOSX/FIGSHARE/defect-reports/._#675.kubernetes-sigs_prometheus-adapter.pdf
+/Users/pavanipasupuleti/volcano-project/data/external/kubernetes-config-defects/extracted/FIGSHARE-2024-09-12/__MACOSX/FIGSHARE/defect-reports/._#782.apache_openwhisk-deploy-kube.pdf
+/Users/pavanipasupuleti/volcano-project/data/external/kubernetes-config-defects/extracted/FIGSHARE-2024-09-12/__MACOSX/FIGSHARE/defect-reports/._#784.apache_openwhisk-deploy-kube.pdf
+/Users/pavanipasupuleti/volcano-project/data/external/kubernetes-config-defects/extracted/FIGSHARE-2024-09-12/__MACOSX/FIGSHARE/defect-reports/._#814.clusternet_clusternet.pdf
+/Users/pavanipasupuleti/volcano-project/src/__pycache__/baseline_detector.cpython-312.pyc
+/Users/pavanipasupuleti/volcano-project/src/__pycache__/config.cpython-312.pyc
+/Users/pavanipasupuleti/volcano-project/src/__pycache__/diagnoser.cpython-312.pyc
+/Users/pavanipasupuleti/volcano-project/src/__pycache__/kube.cpython-312.pyc
+/Users/pavanipasupuleti/volcano-project/src/__pycache__/run_batch.cpython-312.pyc
+/Users/pavanipasupuleti/volcano-project/src/__pycache__/run_scenario.cpython-312.pyc
+/Users/pavanipasupuleti/volcano-project/tests/__pycache__/test_framework.cpython-312.pyc

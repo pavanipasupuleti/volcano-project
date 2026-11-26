@@ -1,6 +1,6 @@
 # Dataset: scheduling failures in Volcano and Kubernetes (generated 2026-11-17)
 
-Built by framework/build_dataset.py from the raw result files. No run was repeated and no source file was changed.
+Built by src/build_dataset.py from the raw result files. No run was repeated and no source file was changed.
 SOURCES.txt lists each source file with its SHA-256.
 
 | dataset | split | runs |

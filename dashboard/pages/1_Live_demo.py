@@ -20,7 +20,7 @@ st.set_page_config(page_title="Live demo", layout="wide")
 
 
 def baseline(row):
-    # Same rule as framework/baseline.py. Uses only what a cluster shows, never the answer key.
+    # Same rule as src/baseline.py. Uses only what a cluster shows, never the answer key.
     if row["scheduled"] == "True":
         return "healthy"
     msg = row["pod_event_message"] or row["podgroup_message"] or ""
@@ -40,7 +40,7 @@ def run_one(name, truth):
     # The runner applies any fault setup/teardown (e.g. the taint) by itself.
     run_id = f"live_{name}_{time.strftime('%H%M%S')}"
     res = subprocess.run(
-        [sys.executable, "framework/run_scenario.py", name, "--run-id", run_id,
+        [sys.executable, "src/run_scenario.py", name, "--run-id", run_id,
          "--output-csv", str(LIVE_CSV), "--raw-dir", str(LIVE_RAW)],
         cwd=ROOT, capture_output=True, text=True, timeout=180)
     if res.returncode != 0:

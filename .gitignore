@@ -5,3 +5,7 @@ __pycache__/
 .DS_Store
 .venv/
 data/external/
+organized/
+
+# Fresh Makefile experiment outputs
+outputs/
