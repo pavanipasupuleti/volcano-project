@@ -9,3 +9,4 @@ organized/
 
 # Fresh Makefile experiment outputs
 outputs/
+.pod/settings.local.json
