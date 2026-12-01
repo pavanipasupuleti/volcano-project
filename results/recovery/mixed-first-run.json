@@ -1,0 +1,54 @@
+{
+  "experiment": "First live CPU-plus-taint scheduling recovery",
+  "date": "2026-12-01",
+  "trials": 1,
+  "scope": "KWOK simulated scheduling; capacity addition then owned-taint removal",
+  "scheduled": true,
+  "initial_baseline_blockers": [
+    "insufficient_cpu",
+    "untolerated_taint"
+  ],
+  "recovery_node_blockers_after_capacity_addition": [
+    "untolerated_taint"
+  ],
+  "blocked_after_capacity_addition": true,
+  "recovery_wall_seconds": 13.903,
+  "timing_note": "Includes deliberate blocked observation after capacity addition",
+  "taint_patch_to_assignment_seconds": 2.461,
+  "job_spec_preserved": true,
+  "same_pod_across_all_stages": true,
+  "pod_requests_preserved": true,
+  "other_recovery_node_taints_preserved": true,
+  "baseline_node_spec_preserved": true,
+  "assigned_node": "recovery-mixed-2c767d46cd7d-0",
+  "repair_actions": [
+    "add_simulated_node_with_active_taint",
+    "remove_owned_test_taint_from_added_node"
+  ],
+  "script_cleanup_errors": [],
+  "cleanup_verification": "Script reported successful deletion checks for its job, two nodes and namespace; not independently rechecked against the cluster",
+  "evidence_directory": "outputs/live-mixed-recovery-2c767d46cd7d",
+  "evidence_sha256": {
+    "addition-plan.json": "324b15f9541b998b9c7882b08ef68a7dd16dd948fe6ea2622a8b6c34458346ec",
+    "after-capacity.json": "4f3b8aca4922911495a6996e79a84efdf9701f2983578ae1b698bc71e66c433d",
+    "after.json": "64d7606061c1293ccc5ebc0478ce5eac209f8418cef85305669c084e0fb7cc9f",
+    "analysis-after-capacity.json": "9a342819d96b12093e3e0f0bffee412206bcd03eec0eafed37a960e7a82b069f",
+    "analysis-before.json": "b51a4f228fba5476018aefe218986517563fed66eefdc86cfe4f15b33c081516",
+    "before.json": "99254e0f23cc182d14b053d7dc6d534a7d61d34137b8be375c20540e7e40c318",
+    "created.json": "cd17046f6638c9976072bf9b03364cece4dbde156db6e4fea959c54b9f5bdf5a",
+    "events-after.json": "f4a70784d7cd4d74feb7b6789cceecc1d6fc4b557169158ec9a75e91234f226f",
+    "events-before.json": "ed46cb370bf70f6b5aa15a6a666e83dec7d0d798678d68068ad558e5d1684dd7",
+    "overhead.json": "2bad8d2f91ed0e649bc36632f6bf2b04ffa3c6e743c997e617e1cd53d36f810a",
+    "plan.json": "0db80830b08d7306371a9a593dd120666c1852bc622dc9bf9999ba1407dd9932",
+    "recovery-taint-ownership.json": "f2ede9333d82699fd8b35ffe1a754e2bb6c853941b40900467a5600372f36fe6",
+    "result.json": "7c22a1d1b1c0e5f385fd62e38bb68b993a4999be5c05445e4d24902bddecee83",
+    "taint-ownership.json": "da94a98fa5e1c40fe7755d15ab1bac890d0ff723a8824234801859c902e46a8c"
+  },
+  "limitations": [
+    "One trial; not a measured general success rate",
+    "Scheduling recovery with simulated capacity, not real application execution",
+    "Controlled two-action demonstration, not a general mixed-fault planner",
+    "Total time includes deliberate blocked observation and is not directly comparable with single-fault timings",
+    "Raw evidence remains outside Git under outputs/; hashes are not backups"
+  ]
+}
