@@ -1,0 +1,39 @@
+{
+  "experiment": "First live taint scheduling recovery",
+  "date": "2026-12-01",
+  "trials": 1,
+  "scope": "KWOK simulated scheduling; one owned-taint removal",
+  "scheduled": true,
+  "taint_patch_to_assignment_seconds": 2.457,
+  "job_spec_preserved": true,
+  "pod_requests_preserved": true,
+  "other_node_taints_preserved": true,
+  "node_allocatable_preserved": true,
+  "assigned_node": "baseline-taint-506f653c554d",
+  "removed_taint": {
+    "key": "injected/fault",
+    "value": "true",
+    "effect": "NoSchedule"
+  },
+  "script_cleanup_errors": [],
+  "cleanup_verification": "Script reported successful deletion checks for its job, node and namespace; not independently rechecked against the cluster",
+  "evidence_directory": "outputs/live-taint-recovery-506f653c554d",
+  "evidence_sha256": {
+    "after.json": "de12fcb3e359a7ca694d27b3f7be1518d6309154e9260ea5d907277c3ec3d6e0",
+    "analysis-before.json": "bffd7f3e830e17a9d31c548414c0e404d5727df8fb18cf640536ad9e5db0a63d",
+    "before.json": "d4d48351af0a6686d11abd6163d4daf8a748c84c6ff44377f2c3759498b4c2b6",
+    "created.json": "01d70233215f4022a4f53b1bef55a358b417804f586f93df73b731c4de05041d",
+    "events-after.json": "0509d60526ae414974b7439502bcb2f7ceda5ab5467be79cafb85a7e8a9cae4d",
+    "events-before.json": "48ccba55ec47bd03101b531cc9de301ffb8b21e046fb5ecdebf6f37e393e6ea9",
+    "plan.json": "a86e3abd36fec7687d9d3274715e015e9e816b12308571613fb8ed23cc01df5c",
+    "result.json": "023acf312691b4d857dc1b6c6348be9c3f5899f60fe5a95fe5a82d33e992d948",
+    "taint-ownership.json": "b7fe3359fda41a59347e4308a5dccf4ec5f480246a2e73235b6d4361d7debe92"
+  },
+  "limitations": [
+    "One trial; not a measured general success rate",
+    "Scheduling recovery, not real application execution",
+    "Controlled single-action demonstration, not a general recovery executor",
+    "Timing starts at taint patch; not directly comparable with CPU node-creation timing",
+    "Raw evidence remains outside Git under outputs/"
+  ]
+}
