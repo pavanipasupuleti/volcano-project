@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "context": "kind-volcano-project",
+  "mode": "plan_only",
+  "target": "all_remaining_replicas",
+  "limits": {
+    "max_added_nodes": 3,
+    "max_cpu_m_per_node": 32000,
+    "max_memory_bytes_per_node": 137438953472,
+    "max_pod_slots_per_node": 110,
+    "max_total_added_cpu_m": 96000,
+    "max_total_added_memory_bytes": 412316860416,
+    "max_repair_actions": 6,
+    "observation_timeout_seconds": 30,
+    "recovery_timeout_seconds": 300,
+    "max_candidate_plans": 100,
+    "planning_timeout_seconds": 10
+  },
+  "allowed_actions": [
+    "add_simulated_node",
+    "remove_owned_test_taint"
+  ],
+  "allowed_synthetic_labels": {
+    "type": [
+      "kwok"
+    ],
+    "disktype": [
+      "ssd"
+    ],
+    "zone": [
+      "far-away"
+    ]
+  },
+  "removable_taints": [
+    {
+      "key": "injected/fault",
+      "value": "true",
+      "effect": "NoSchedule"
+    },
+    {
+      "key": "injected/maintenance",
+      "value": "true",
+      "effect": "NoSchedule"
+    }
+  ],
+  "required_simulation_taint": {
+    "key": "kwok.x-k8s.io/node",
+    "value": "fake",
+    "effect": "NoSchedule"
+  },
+  "experiment_label_key": "recovery.volcano-project/experiment",
+  "require_recorded_taint_ownership": true,
+  "preserve_workload_spec": true,
+  "inherit_active_experiment_taints": true,
+  "require_system_pod_overhead_estimate": true
+}
