@@ -1,0 +1,381 @@
+{
+  "scope": "Controlled KWOK scheduling recovery; not application execution or arbitrary mixed-fault planning",
+  "completed_cohort": {
+    "cpu": {
+      "attempts": 5,
+      "successes": 5,
+      "failures": 0,
+      "timings": {
+        "recovery_wall_seconds": {
+          "n": 5,
+          "mean": 6.9212,
+          "median": 6.923,
+          "min": 6.911,
+          "max": 6.931
+        }
+      }
+    },
+    "taint": {
+      "attempts": 5,
+      "successes": 5,
+      "failures": 0,
+      "timings": {
+        "taint_patch_to_assignment_seconds": {
+          "n": 5,
+          "mean": 2.007,
+          "median": 2.457,
+          "min": 0.213,
+          "max": 2.459
+        }
+      }
+    },
+    "mixed": {
+      "attempts": 5,
+      "successes": 5,
+      "failures": 0,
+      "timings": {
+        "recovery_wall_seconds": {
+          "n": 5,
+          "mean": 13.89,
+          "median": 13.896,
+          "min": 13.86,
+          "max": 13.903
+        },
+        "taint_patch_to_assignment_seconds": {
+          "n": 5,
+          "mean": 2.4594,
+          "median": 2.462,
+          "min": 2.443,
+          "max": 2.468
+        }
+      }
+    }
+  },
+  "verified_trials": [
+    {
+      "scenario": "cpu",
+      "trial": 1,
+      "evidence_directory": "outputs/live-cpu-recovery.u0dds9/run-8dfde75116a6",
+      "verified": true,
+      "evidence_sha256": {
+        "after.json": "51d1c2ae88d7b3fdf190b18c9eace6a15b5adfbe60f07e060512af34b2126838",
+        "baseline-before.json": "7418f254cecacef0e3d92f0ae4cfa19d2e38ec3f671505b1dc67dc78717b4731",
+        "before.json": "1bb6a2577acb815afacd4601593fea2ad24a388423403aa9c850a0fab739aadc",
+        "created.json": "5038d27f858f33c1a47c92335bb9eaffb9f04ed6f368f8a9f119a810a9dad0c3",
+        "events-after.json": "76e245b8de1c3f7a823f7fe333d231ea9fcae6bef9908197bf5625653f4a6068",
+        "events-before.json": "951e9d3ce39652767c873caf84dafebcd95239bdf39825da4032198cd3244187",
+        "namespace-before.json": "9bfd41b15ed70168349cc3e8bd2eb0b9a5c263342ca62dbb5d3c0c097db52f03",
+        "node-before-uncordon.json": "64568f62cb900b886a697874c9bad4bf5c660c14c5a3d7714471a7cc5c3956ea",
+        "overhead.json": "2bad8d2f91ed0e649bc36632f6bf2b04ffa3c6e743c997e617e1cd53d36f810a",
+        "plan.json": "f8d754358d3f8c801b7207585c8b9724590fdca26c1986cfb7958986e6915bde",
+        "result.json": "27e920c84add4551bc816034a3c0a709dc70ec66c4f7b29371570ed20e03b0d2"
+      }
+    },
+    {
+      "scenario": "taint",
+      "trial": 1,
+      "evidence_directory": "outputs/live-taint-recovery-506f653c554d",
+      "verified": true,
+      "evidence_sha256": {
+        "after.json": "de12fcb3e359a7ca694d27b3f7be1518d6309154e9260ea5d907277c3ec3d6e0",
+        "analysis-before.json": "bffd7f3e830e17a9d31c548414c0e404d5727df8fb18cf640536ad9e5db0a63d",
+        "before.json": "d4d48351af0a6686d11abd6163d4daf8a748c84c6ff44377f2c3759498b4c2b6",
+        "created.json": "01d70233215f4022a4f53b1bef55a358b417804f586f93df73b731c4de05041d",
+        "events-after.json": "0509d60526ae414974b7439502bcb2f7ceda5ab5467be79cafb85a7e8a9cae4d",
+        "events-before.json": "48ccba55ec47bd03101b531cc9de301ffb8b21e046fb5ecdebf6f37e393e6ea9",
+        "plan.json": "a86e3abd36fec7687d9d3274715e015e9e816b12308571613fb8ed23cc01df5c",
+        "result.json": "023acf312691b4d857dc1b6c6348be9c3f5899f60fe5a95fe5a82d33e992d948",
+        "taint-ownership.json": "b7fe3359fda41a59347e4308a5dccf4ec5f480246a2e73235b6d4361d7debe92"
+      }
+    },
+    {
+      "scenario": "mixed",
+      "trial": 1,
+      "evidence_directory": "outputs/live-mixed-recovery-2c767d46cd7d",
+      "verified": true,
+      "evidence_sha256": {
+        "addition-plan.json": "324b15f9541b998b9c7882b08ef68a7dd16dd948fe6ea2622a8b6c34458346ec",
+        "after-capacity.json": "4f3b8aca4922911495a6996e79a84efdf9701f2983578ae1b698bc71e66c433d",
+        "after.json": "64d7606061c1293ccc5ebc0478ce5eac209f8418cef85305669c084e0fb7cc9f",
+        "analysis-after-capacity.json": "9a342819d96b12093e3e0f0bffee412206bcd03eec0eafed37a960e7a82b069f",
+        "analysis-before.json": "b51a4f228fba5476018aefe218986517563fed66eefdc86cfe4f15b33c081516",
+        "before.json": "99254e0f23cc182d14b053d7dc6d534a7d61d34137b8be375c20540e7e40c318",
+        "created.json": "cd17046f6638c9976072bf9b03364cece4dbde156db6e4fea959c54b9f5bdf5a",
+        "events-after.json": "f4a70784d7cd4d74feb7b6789cceecc1d6fc4b557169158ec9a75e91234f226f",
+        "events-before.json": "ed46cb370bf70f6b5aa15a6a666e83dec7d0d798678d68068ad558e5d1684dd7",
+        "overhead.json": "2bad8d2f91ed0e649bc36632f6bf2b04ffa3c6e743c997e617e1cd53d36f810a",
+        "plan.json": "0db80830b08d7306371a9a593dd120666c1852bc622dc9bf9999ba1407dd9932",
+        "recovery-taint-ownership.json": "f2ede9333d82699fd8b35ffe1a754e2bb6c853941b40900467a5600372f36fe6",
+        "result.json": "7c22a1d1b1c0e5f385fd62e38bb68b993a4999be5c05445e4d24902bddecee83",
+        "taint-ownership.json": "da94a98fa5e1c40fe7755d15ab1bac890d0ff723a8824234801859c902e46a8c"
+      }
+    },
+    {
+      "scenario": "cpu",
+      "trial": 2,
+      "evidence_directory": "outputs/recovery-evaluation-503cf4956ba4/cpu-setup-2/run-9386f5e9b2a2",
+      "verified": true,
+      "evidence_sha256": {
+        "after.json": "7f2e60fbcaa704660cfa1d472b85c533d915f1313e7a04aa7cf1d6a385da66ec",
+        "baseline-before.json": "710c1a96d735731802d7a7626ffc67623045f725ccd6ffec1bad8791b9a436ab",
+        "before.json": "8cc61c142bd6ef76abffe8d39fa3d26d6e7cdf99b8890e192bd2322b07cc50c1",
+        "created.json": "fe114bc88054abfdfa178bb980511d13bb3ec19575a4347678abc7fdb8108c95",
+        "events-after.json": "bb2b026719da0a82b0b74404f60c420231eb0457199668dea0f57748747b13a1",
+        "events-before.json": "dc8e20c96b2a6817d8a34162536de9497c653760bd925b6c121914e2c38f3ced",
+        "namespace-before.json": "108e095cbe0598f2ca3a29f2c67c730f7e8b600d3029d8b50d29ba856a1b93f5",
+        "node-before-uncordon.json": "3bc8cde0ff80df4ea2e888434ba1c291a949819f435636f63b5494a54ff98f5e",
+        "overhead.json": "2bad8d2f91ed0e649bc36632f6bf2b04ffa3c6e743c997e617e1cd53d36f810a",
+        "plan.json": "838a97e66cb03c03200064d3e6a0913dcb3286e652b36117a480326a483ae0af",
+        "result.json": "0030978647fe4a27e0bb1bb4fe06231f515920c3c18be20ddc20c2f453bc07d7"
+      }
+    },
+    {
+      "scenario": "cpu",
+      "trial": 3,
+      "evidence_directory": "outputs/recovery-evaluation-503cf4956ba4/cpu-setup-3/run-095bef96dff9",
+      "verified": true,
+      "evidence_sha256": {
+        "after.json": "986f6849208eba694dd9795ebb5110e6d2ce834de4362810449877bb723e5335",
+        "baseline-before.json": "21ee6e5c52ebfbc066195fb664d94797330b31eb31dbc992789cec947aaa8bd8",
+        "before.json": "50e57a856d7f4703b0e24753fb19405a88d87147b06f80798ad01848e9374504",
+        "created.json": "72c4bcec591ce3684c1b543161e0578490fc0fbb8cdae12a9a9d6180d6f4faa6",
+        "events-after.json": "968e7a42dc7e3d25a6cff14c457ca56a306654954fa692037f7df2b80d751e04",
+        "events-before.json": "96e6b81f063bc65b68231a2070aac1961252940abe320e25fc6d5ea90129c9d5",
+        "namespace-before.json": "2e620d61ceed572adf71036b2a1247a61655cc545bcc2b57bd35f0c17d9df0fe",
+        "node-before-uncordon.json": "c85a09aaebc2b104610b7cd01b1bc4326ad09e596ddaadab36f0366a6f8030c3",
+        "overhead.json": "2bad8d2f91ed0e649bc36632f6bf2b04ffa3c6e743c997e617e1cd53d36f810a",
+        "plan.json": "0cc6e6759434f069d3eaf640e719e7932caab27249281387d925fa1b3ce16517",
+        "result.json": "1cb325deaf9cf3ed178754f3539fd0e637ec513f781f3580f2f2f54aea77ea5d"
+      }
+    },
+    {
+      "scenario": "cpu",
+      "trial": 4,
+      "evidence_directory": "outputs/recovery-evaluation-503cf4956ba4/cpu-setup-4/run-b6e78baddff3",
+      "verified": true,
+      "evidence_sha256": {
+        "after.json": "4888dc1d7f9235a1cc8d86a237f5466de49dd54ad867057a4f7c5dfdb5061cb6",
+        "baseline-before.json": "d0ad8c07b3021284920b70c1175c7e7c65e361173e81d45d26f3b75ee42fb0ab",
+        "before.json": "b58df1fc39598725bed8f2154e2ae82a9d17ee08f3776b9c725e2d1820f40858",
+        "created.json": "aecda83a04c31760d68cce80c768962daafbcab98419b38d6e2b7f6993ad69ff",
+        "events-after.json": "719ab9286dbc53b4390213aa4a58059853bf973f50ea590d14126e8f1254f36d",
+        "events-before.json": "75303ad098aac162c83449915354e994dc8f880cb84fe9350371fa54e93de99f",
+        "namespace-before.json": "a5ec14f2ee11cbabf81e333f580019d0a22bc8e36dc18d24915200c5280e9ad7",
+        "node-before-uncordon.json": "f45910dfc1a69d6feceb6e35ae468978c279033d7700b1bdf9d69b7a184fecd6",
+        "overhead.json": "2bad8d2f91ed0e649bc36632f6bf2b04ffa3c6e743c997e617e1cd53d36f810a",
+        "plan.json": "a4c8cf019c609a1658a582b1272ba2d19727af77ab3f07c6b901a02ff158e164",
+        "result.json": "0dfc3504a8e7e982ec904660dc0be070ce7dda1e838f28ca83f727887b70828d"
+      }
+    },
+    {
+      "scenario": "cpu",
+      "trial": 5,
+      "evidence_directory": "outputs/recovery-evaluation-503cf4956ba4/cpu-setup-5/run-58ae08aca63e",
+      "verified": true,
+      "evidence_sha256": {
+        "after.json": "df1ec1d7e3c8f5fb410ff61dbebf03ce3720223db01206c80977f3b2fe730892",
+        "baseline-before.json": "6f2c81d24bb6ee06edc3172910c6d53b8e6cee00f8ab9e26a5bf0b0741d856fe",
+        "before.json": "8b5b71694d840bd782f9e5e3178a7e0ec9a059a5f871c5e2e5b6d85c17a5786c",
+        "created.json": "97489e1674b96b36d8036c09778c16c8d3aa0b8e2cbd30960f0ed71bfd6009b5",
+        "events-after.json": "10ffa37bc316bb7a587086b25d6c6133e60b7aa87e22189ba936ea6a1c2f3f80",
+        "events-before.json": "26bce4a65873d9b3b58ce59d7f1ca423f0355d8bfda39d8c75d754ed15711c26",
+        "namespace-before.json": "0d19eaefe69cf1fc66763c9269aa485b85e576d9ead460d9333b088fdce58b9a",
+        "node-before-uncordon.json": "fa851eda855e542587d1ba2142405890eb8e627ff540c0d9d1b2a27cdefa9aae",
+        "overhead.json": "2bad8d2f91ed0e649bc36632f6bf2b04ffa3c6e743c997e617e1cd53d36f810a",
+        "plan.json": "052cf707f6fd9443830969a81d662de5ab4f4a336def70d9bd204bdd1d9ef536",
+        "result.json": "3a423c7f8afcb4474ad6408c2642b72351a4d3e170f7ffeb33aa469cbec8e07a"
+      }
+    },
+    {
+      "scenario": "taint",
+      "trial": 2,
+      "evidence_directory": "outputs/live-taint-recovery-e5cec31d7067",
+      "verified": true,
+      "evidence_sha256": {
+        "after.json": "e535307929e2ca56d803661ed1554a0693cf0a735a0615c757835c48e303aef9",
+        "analysis-before.json": "ad561733b7116ccc6c43b225ff9d84df1aaf2a1f94878e4a1ff582166c89580b",
+        "before.json": "9798fc7225c40b9e73962357a72647feca59373279591a775b1563b402e379b2",
+        "created.json": "42769a7d07b9f4ddf5cb89aa383d64e399f7d0055959ba2bc5d12ce1d6d7a269",
+        "events-after.json": "433201bd5beb79925080b794eaeb728469e2e8de29c2750786822178f9643b0a",
+        "events-before.json": "06ed62c44b4846d7cee2d078f09c7cda3bef961069db26a0768713cfd9a92943",
+        "plan.json": "269722936a8bdd82c2857a9401d9c049f29acb52f4cf28968646216608a8b9f3",
+        "result.json": "f30d970dc0d79d5a89c8a88ef2be08edcc2306aa85fa22472a34315ab56f6669",
+        "taint-ownership.json": "b82b9a02886033b11efe93c47c9a2a6e50b9e9f4697cfa44be08061101748be0"
+      }
+    },
+    {
+      "scenario": "taint",
+      "trial": 3,
+      "evidence_directory": "outputs/live-taint-recovery-1d5e33c9a58e",
+      "verified": true,
+      "evidence_sha256": {
+        "after.json": "31b3c7441724dfa1c339d5304c0e8751c243584a3f696f88e0b005bdb263e495",
+        "analysis-before.json": "e93d7c5b0a9b328f66ece9de743ff478f4725dd833baf785934b0e1aed95fec6",
+        "before.json": "6cb45ae4f92c253de983ccbd529c0fc9c3cba617be3b68bfc51d88a64bfd727c",
+        "created.json": "8a296e4cf35e6296b87e2b5214656fe41128fcc44e15ee7bef5c83b030d180a9",
+        "events-after.json": "ed53c44339620cdeda0a5db13f8ed70347609dbb0494bb29a649a7379b608eb0",
+        "events-before.json": "3bd8c3efc5c9eaba2afc45e539f1519cb7157b381e035256fbd99b5927abef5b",
+        "plan.json": "774677aa3c3b036aa948eb1a7e5c13dcb7f15e7497876bcacab6fb87e3c6b506",
+        "result.json": "fd854154b81faba6bf3dcb1bbd44eaf186f5d843d8ce2d5ad64df15cacb8b31b",
+        "taint-ownership.json": "0c5288db2decc76e94f49c9edc8a02fb9f3f53e21665858312841433af15e0ae"
+      }
+    },
+    {
+      "scenario": "taint",
+      "trial": 4,
+      "evidence_directory": "outputs/live-taint-recovery-b7eae5266652",
+      "verified": true,
+      "evidence_sha256": {
+        "after.json": "1dbf77bee0a7f0a22b696ee97644f2aba34132e456912f3fd4ce8eaa97d04a7b",
+        "analysis-before.json": "e0c012c092595d2a5692df5dea58e958b0ebcf81a2e24139c2a9160097c84412",
+        "before.json": "fbadfb8fc34e86380db32a1b82ba54b1c4afa8316d055dfdc70c27b311a1a673",
+        "created.json": "3bb3883dc0ff2a8f6be699fc4969e4d66e554a946e675a048bba85d830691ce3",
+        "events-after.json": "702fcdbb949a869b1a2783264cbc23721c5f2abf8423bc0e6c85a927e10d19f9",
+        "events-before.json": "b2de5a694e15f2dd1a6bc7eefb56653c0e8b21f074440499b6603564108a2a80",
+        "plan.json": "73d7d95a180c26ed6c05a98558bb3fd989d90ba2d643ec16ecf7054ae813bcb6",
+        "result.json": "c8aa016c8f054427bc60e3eaaad27711c66c9c03247c194d11acf32d1f056a7b",
+        "taint-ownership.json": "33f538b8e9aaa0662b6457ce379ebad22e0a94c9bea9195acfcf7e65646c0274"
+      }
+    },
+    {
+      "scenario": "taint",
+      "trial": 5,
+      "evidence_directory": "outputs/live-taint-recovery-5d1f8c9ea4ce",
+      "verified": true,
+      "evidence_sha256": {
+        "after.json": "687f89b4eb3dc92be16f5b4a406e2ec92ad6401381db32aec7bdc2ca0a4c6cce",
+        "analysis-before.json": "0dbb7b9bea17bc92f828c67e05e846f25a1a78c09842231360ba58501b7e986a",
+        "before.json": "a9272b63b24e13065c49b31fae4854afc211efde27cc027fec720b0872d62e6e",
+        "created.json": "f6c4cf5da328f693eac7b960802af1b7309ec00c3bd00557175cbbf8e7c1383d",
+        "events-after.json": "3a42fde00e48113a2b62d4bc8752a5701a23028df255378be0d8ffd6318aa807",
+        "events-before.json": "fe471bed169c57dd33f1ebd681e29e61de2aca2c2313c2f203488a017f706ba9",
+        "plan.json": "b86626419b0ee0341209052cf63138b89b0b31b2775feac16a34bfc1ea70f122",
+        "result.json": "34ef7aa3e233eb9fc74f19f154206611b749e90ed066b2029779e13b2726c754",
+        "taint-ownership.json": "99a93ed8aab13af6026b3bf04f54f04e589559b2e76dd1be506dcabdaa239946"
+      }
+    },
+    {
+      "scenario": "mixed",
+      "trial": 2,
+      "evidence_directory": "outputs/live-mixed-recovery-b8954d4ce086",
+      "verified": true,
+      "evidence_sha256": {
+        "addition-plan.json": "53484291ccb328cf454695759ba44983f07a32d8cfc25d9561432c771bb87424",
+        "after-capacity.json": "69240a49e75149557793e663c38a05508ee91793e610e123adf44167b453c6fa",
+        "after.json": "9d1e4d1dec27172ee44916965e3e6c5d6d081955dc705861a43f1a95bf2e9719",
+        "analysis-after-capacity.json": "d8952c21812277b145b3f5d5f02231933bba757400d6a8ac00f0c0db4fd9ebbf",
+        "analysis-before.json": "3fc44c29cda190d3fcb1557a611683945d42e451c17c5a5b786f8c1348d749e1",
+        "before.json": "0b51f1b0f2e31520f1fb81a91b9723d4dddcf481a0beb8b1dc6985b39d2658ec",
+        "created.json": "09f25793b01cc9aabe318cc8616ebed2c37cd6d157a7bd4b21ba086754039c36",
+        "events-after.json": "7e9582b463caaeaaf3b7783b18f564c99b45aab25c80b614a75efc0de8ad3f93",
+        "events-before.json": "d6724fb5ba6ed3d2999bcc30448bfc5425d7c123751e992e6c6f57d9e6a7f018",
+        "overhead.json": "2bad8d2f91ed0e649bc36632f6bf2b04ffa3c6e743c997e617e1cd53d36f810a",
+        "plan.json": "23943c1fc46a65ed9c8200b26c86e622c4eec3e5e1233be68f246605f9756306",
+        "recovery-taint-ownership.json": "e48f30a8d01baa0feb4c2580e41cc26d4dceeabe66dbd015ac4304c1fafa11fc",
+        "result.json": "e18971d735b80dae74d31cdb6a55e2ad1dceef9e9f482075919e7fcea6605dec",
+        "taint-ownership.json": "65851727e621791cb7ec27f001717379dc46fa205a390d328e748e3fbc23ac07"
+      }
+    },
+    {
+      "scenario": "mixed",
+      "trial": 3,
+      "evidence_directory": "outputs/live-mixed-recovery-13a59f590536",
+      "verified": true,
+      "evidence_sha256": {
+        "addition-plan.json": "d8c47000296f4e451a0ec8ea45d57111055b84d90ab1771568373aa81c9bcdba",
+        "after-capacity.json": "5a70943e7e9c534c9455b0156cf3fba5e326e73b27be156da49aac1cd85810fc",
+        "after.json": "2a577a5d208394a40e60c6e22e5e2d0d6ebb95762196426238b545eb6d33f98c",
+        "analysis-after-capacity.json": "b053229805cf0d8e21d4e8f2e31af5fa64ac808c1905a67fa9b3bbab4f889b15",
+        "analysis-before.json": "2bdda939c553f60e3dfaaa6b7b0b2b130233d974cefbb50a6157ce9016134e38",
+        "before.json": "55e76f59e6a78cf1957426da80102cce1d4675356ffd4c876c85d99f80c87c10",
+        "created.json": "5395fada267a9f813b7af0707c8a257b46ec31b3d26e0d4bf727bd4b2345bdf6",
+        "events-after.json": "28c8b43101b250286c859dcaac492e9c2d8b0a1029f89679bc8f29c06f848f9f",
+        "events-before.json": "e9dfe9c2c3add540ea3d7ffaa7da25ac25351a4f1de449c60115c0306d87bbb6",
+        "overhead.json": "2bad8d2f91ed0e649bc36632f6bf2b04ffa3c6e743c997e617e1cd53d36f810a",
+        "plan.json": "0cdb995f053855a0c14b1ca92a9882c97743822fbce0e06d77b5729a210060c0",
+        "recovery-taint-ownership.json": "95c6b637fff9b56a59b278f41711f901ef8d333b4e75ecec2816fc96603cc67a",
+        "result.json": "0ae578845e8ddcd9879a3728cb5388a454dec59e0f5d78b62c2cc2166c7a85cd",
+        "taint-ownership.json": "13ffd558d60af4e63d4f13f3bcb45e6bcf5033d66992bd41a1600d9297f96f95"
+      }
+    },
+    {
+      "scenario": "mixed",
+      "trial": 4,
+      "evidence_directory": "outputs/live-mixed-recovery-1612cfbfac17",
+      "verified": true,
+      "evidence_sha256": {
+        "addition-plan.json": "ad2e5e357e279581aebe38f88a395da2aba936297a1dcdf9be57101b05aaf847",
+        "after-capacity.json": "af9166d68f0b54aebb0ed92048da9f2b89573c35c95c9e8c9412df78fab83664",
+        "after.json": "79ca1396061496cd90e291abdd03493e0bdc69f2d96d831e61bb77a1ba066521",
+        "analysis-after-capacity.json": "3565527bb012edc161eb9af7e30d9c111c7121e811b533b656190140f5daa6ca",
+        "analysis-before.json": "aadda250667f3794c73e6411064d4cab86a59b92f5a3f2dc2a4b748ce77c2766",
+        "before.json": "69283f45026135410c3d6cb84144c0cab2b6fd982e4f88bdda54fd509c65a4c1",
+        "created.json": "762d8009e147092e4834b316fcb121806b3f4dceae22984ff540a46fa63d3298",
+        "events-after.json": "49f909816bc31519f755ebfee57f43482431925ce46b3d40682cbf79a4f02677",
+        "events-before.json": "3ef740f94f7c6fa5bf9d978ab241a4726c193e65970aff884ecac3e5ad604c26",
+        "overhead.json": "2bad8d2f91ed0e649bc36632f6bf2b04ffa3c6e743c997e617e1cd53d36f810a",
+        "plan.json": "2aacf8f6aad7d44a91722ac8e7b33a271ee6aa4bfe14a07889e75351062ef722",
+        "recovery-taint-ownership.json": "eab57b9e2371bc930e3d7b9157f49bba9eeed0381ebd5c77847449de943445f1",
+        "result.json": "3fec541cd2876855f35a0cc0db76c291ec382b6e8d3bf8643fd3a19f7cff2f3b",
+        "taint-ownership.json": "8fa4738bfaca5321c2c2a162e720671590654c974842ecb4239610545d801a04"
+      }
+    },
+    {
+      "scenario": "mixed",
+      "trial": 5,
+      "evidence_directory": "outputs/live-mixed-recovery-bded7ed1953c",
+      "verified": true,
+      "evidence_sha256": {
+        "addition-plan.json": "58430306e54071a017c595791c85dcd70b1d4dd3920869b2698689885d788994",
+        "after-capacity.json": "129fe67e3edfb5c4d234d29ea41f07437866c5f7d211f8ba48787dd5680f7239",
+        "after.json": "480991026c794fe2ce53aa0f59df46fcca8d29c0ee3c1b59cc81a492bb04509f",
+        "analysis-after-capacity.json": "2ad7766e77cff2e243b89846d5583503dbdb59ddf0c1f460cf1f376514e231eb",
+        "analysis-before.json": "847f34c4c332682d383a6bac3b645eb6be80837e81f0d99699a51cf269f9a3d3",
+        "before.json": "c48d4beade980212bb542519f9fb841b5dc8fa515e645dc8b556a596193a24b4",
+        "created.json": "df694a657e3656c3899080565901f570f9a8b685769b4834fb1edaa2541032aa",
+        "events-after.json": "4629167eb374f66a63862b6a27e6d22d7ee30d7499d187d5bbe63da5145123ec",
+        "events-before.json": "7b9ff0fc41cc2ce3c45432dc66b42d3a399fa235d0650cdbc740f6940bbf51b3",
+        "overhead.json": "2bad8d2f91ed0e649bc36632f6bf2b04ffa3c6e743c997e617e1cd53d36f810a",
+        "plan.json": "a7c7ed565efabfef248f1d3dd6ab863c84b45c47e9bf8810ae54e7953133bce1",
+        "recovery-taint-ownership.json": "24015bdd1c28709262627764a6eb907e2ee0197eb1fdd1881790f706431a7b8c",
+        "result.json": "d30e387bb7912703147b22268551702dae4fb1ec70275a98ceac979e1e0da3f1",
+        "taint-ownership.json": "bbe5a92da18655d431b97d81628a746f73b50f165296e628562a3918eb2839eb"
+      }
+    }
+  ],
+  "earlier_unsuccessful_attempts": [
+    {
+      "report": "outputs/recovery-evaluation-95a1a7c315b3/evaluation.json",
+      "report_sha256": "94d424e6ddc38c6c98ea1d68d1b1c353791bd2cf916c6cc18d68e63ae9322ce5",
+      "classification": "Setup preflight failure: unexpected baseline taints; no workload created",
+      "error": "RuntimeError: Demo returned no unique evidence path; inspect log before cleanup",
+      "included_in_completed_cohort": false
+    },
+    {
+      "report": "outputs/recovery-evaluation-aa3eb8cf8783/evaluation.json",
+      "report_sha256": "78fbf0026338df5c16075cb07059da45fa3707e2ff6e5eaa22203f66249c3514",
+      "classification": "Evidence consistency failure: system pods still referenced a deleted baseline node",
+      "error": "ValueError: Assigned node missing from snapshot: baseline-cpu-3279548791",
+      "included_in_completed_cohort": false
+    }
+  ],
+  "unique_attempt_history": {
+    "successful": 15,
+    "unsuccessful": 2,
+    "total": 17,
+    "note": "Three historical successes counted once; earlier unsuccessful attempts retained separately from completed cohort"
+  },
+  "source_report": "outputs/recovery-evaluation-503cf4956ba4/evaluation.json",
+  "source_report_sha256": "c787e48e0bea9daaf23a4e84396e074c4eb625a1787d0f79cc9fd5e626bdbe66",
+  "limitations": [
+    "Small controlled KWOK scheduling sample; not production or general-fault success rates",
+    "Timings differ by scenario; mixed total includes deliberate observation delay",
+    "CPU setup recreated each trial; original first trial used manually created setup",
+    "Historical trials counted once after evidence hash verification",
+    "Mixed recovery uses a prescribed add-capacity then remove-owned-taint sequence",
+    "Only CPU-plus-taint mixed faults were evaluated live",
+    "Observed assignment timing includes polling and API overhead; mixed total includes deliberate waiting",
+    "Cleanup success comes from saved script records, not an independent current-cluster audit",
+    "Raw evidence remains under ignored outputs/; hashes do not replace backups"
+  ]
+}
