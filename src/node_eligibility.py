@@ -7,6 +7,9 @@ from resource_accounting import pod_requests
 
 
 def tolerates(taint, toleration):
+    # Recovery requires stable placement, not temporary eviction tolerance.
+    if toleration.get("tolerationSeconds") is not None:
+        return False
     operator = toleration.get("operator", "Equal")
     if operator not in ("Equal", "Exists"):
         raise ValueError(f"Unsupported toleration operator: {operator}")
@@ -25,11 +28,25 @@ def tolerates(taint, toleration):
 def validate_supported_spec(spec):
     unsupported = (
         "affinity", "topologySpreadConstraints", "schedulingGates",
-        "resourceClaims", "volumes", "hostNetwork",
+        "resourceClaims", "hostNetwork",
     )
     for field in unsupported:
         if spec.get(field):
             raise ValueError(f"Unsupported placement setting: {field}")
+    for volume in spec.get("volumes", []):
+        if set(volume) - {"name", "projected"} or "projected" not in volume:
+            raise ValueError("Only supported projected volumes are allowed")
+        projected = volume["projected"]
+        if set(projected) - {"sources", "defaultMode"}:
+            raise ValueError("Unsupported projected volume setting")
+        sources = projected.get("sources", [])
+        if not sources:
+            raise ValueError("Projected volume has no sources")
+        allowed = {"serviceAccountToken", "configMap", "secret", "downwardAPI"}
+        for source in sources:
+            if len(source) != 1 or not set(source) <= allowed:
+                raise ValueError("Unsupported projected volume source")
+
     if spec.get("nodeName"):
         raise ValueError("Checker requires an unassigned pod or job template")
     if spec.get("runtimeClassName"):
@@ -54,7 +71,18 @@ def validate_supported_spec(spec):
         ):
             raise ValueError("Unsupported toleration effect")
         if item.get("tolerationSeconds") is not None:
-            raise ValueError("Time-limited tolerations are not supported yet")
+            standard = (
+                item.get("key") in (
+                    "node.kubernetes.io/not-ready",
+                    "node.kubernetes.io/unreachable",
+                )
+                and operator == "Exists"
+                and item.get("effect") == "NoExecute"
+                and type(item["tolerationSeconds"]) is int
+                and item["tolerationSeconds"] == 300
+            )
+            if not standard:
+                raise ValueError("Unsupported time-limited toleration")
 
 
 def check_node(pod, node, available):
