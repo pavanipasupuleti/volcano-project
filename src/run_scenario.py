@@ -12,6 +12,7 @@ API, deletes the Job again, and saves:
 """
 
 import argparse
+from experiment_session import current, launch
 import csv
 import datetime as dt
 import json
@@ -23,7 +24,22 @@ from typing import Dict, List, Optional
 
 import config
 from config import Scenario
-from kube import kubectl, kubectl_json, list_pods_of_job
+import kube
+import yaml
+
+def kubectl(*args, **kwargs):
+    return current().command(*args, **kwargs)
+
+def kubectl_json(*args, **kwargs):
+    return json.loads(kubectl(*args, "-o", "json", **kwargs))
+
+def list_pods_of_job(name):
+    session = current()
+    record = next((r for r in session.records if r["resource"] == "jobs.batch.volcano.sh" and r["name"] == name), None)
+    if record is None or not record["uid"]:
+        raise RuntimeError("Cannot observe pods without a recorded Job UID")
+    return [pod for pod in kube.list_pods_of_job(name, scope=session.scope)
+            if any(owner.get("uid") == record["uid"] for owner in pod.get("metadata", {}).get("ownerReferences", []))]
 
 
 def parse_timestamp(value: Optional[str]) -> Optional[dt.datetime]:
@@ -41,17 +57,10 @@ def default_run_id(scenario: str) -> str:
 # --------------------------------------------------------------------------
 
 def remove_leftovers(job_name: str) -> None:
-    """Delete a Job (and its pods) left behind by an earlier run."""
-    kubectl(
-        "delete", "job.batch.volcano.sh", job_name,
-        "--ignore-not-found=true", "--cascade=foreground", "--wait=true",
-        timeout=config.CLEANUP_TIMEOUT_SECONDS,
-    )
-    kubectl(
-        "delete", "pods", "-l", f"volcano.sh/job-name={job_name}",
-        "--ignore-not-found=true", "--wait=true",
-        timeout=config.CLEANUP_TIMEOUT_SECONDS,
-    )
+    """Delete only this session's recorded Job; never remove foreign leftovers."""
+    session = current()
+    if any(r["resource"] == "jobs.batch.volcano.sh" and r["name"] == job_name for r in session.records):
+        session.delete("jobs.batch.volcano.sh", job_name)
 
 
 def expected_pod_count(job: dict) -> int:
@@ -75,12 +84,10 @@ def apply_and_wait(scenario: Scenario, wait_seconds: int, raw: dict) -> dict:
     starts immediately before `kubectl apply`.
     """
     job_name = scenario.name
-    remove_leftovers(job_name)
 
     started = time.monotonic()
-    kubectl("apply", "-f", scenario.manifest)
-
-    job = kubectl_json("get", "job.batch.volcano.sh", job_name)
+    with open(scenario.manifest) as stream:
+        job = current().create(yaml.safe_load(stream))
     raw["job"] = job
     outcome = {
         "scheduled": False,
@@ -332,4 +339,4 @@ def main(argv: Optional[List[str]] = None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(launch(main))

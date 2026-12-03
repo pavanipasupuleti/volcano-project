@@ -1,6 +1,7 @@
 """Latest-only live demo. Historical datasets are never output destinations."""
 import csv
 import json
+import os
 import subprocess
 import sys
 import uuid
@@ -27,19 +28,19 @@ def catalog(dataset):
 
 
 def execute(dataset, scenario, count):
+    if (ROOT / "LIVE_EXPERIMENTS_PAUSED").exists():
+        raise RuntimeError("Live experiments are paused pending safety review")
     allowed = {r["scenario"] for r in catalog(dataset)}
     if scenario not in allowed or count not in range(1, 6):
         raise ValueError("Invalid demo selection")
-    context = subprocess.run(["kubectl", "config", "current-context"], capture_output=True, text=True, check=True).stdout.strip()
-    if context != "kind-volcano-project":
-        raise RuntimeError("Select the dedicated kind-volcano-project cluster first.")
-    subprocess.run(["kubectl", "get", "nodes", "--request-timeout=10s"], capture_output=True, text=True, check=True)
+    from execution_scope import ExecutionScope
+    from experiment_lock import experiment_lock
+    scope = ExecutionScope(os.environ.get("VOLCANO_CONTEXT"), os.environ.get("VOLCANO_NAMESPACE"))
+    subprocess.run(scope.command("get", "nodes", "--request-timeout=10s", cluster_scoped=True), capture_output=True, text=True, check=True)
     (ROOT / "outputs").mkdir(exist_ok=True)
-    lock = ROOT / "outputs/.live-lock"
-    try:
-        lock.mkdir()
-    except FileExistsError:
-        raise RuntimeError("Another live experiment is active. Wait for it to finish.")
+    # This lock protects dashboard files only. Child runners take the live lock.
+    dashboard_lock = experiment_lock(ROOT / "outputs" / "dashboard-files.lock")
+    dashboard_lock.__enter__()
     try:
         if OUT.is_symlink():
             raise RuntimeError("Demo folder must not be a symbolic link")
@@ -58,7 +59,7 @@ def execute(dataset, scenario, count):
         marker.write_text("Disposable dashboard demo results only\n")
         (OUT / "selection.json").write_text(json.dumps(dict(dataset=dataset, scenario=scenario, count=count)))
         py = str(ROOT / ".venv/bin/python")
-        common = ["--output-csv", str(OUT / "latest.csv"), "--raw-dir", str(OUT / "raw"), "--wait", "20"]
+        common = ["--context", scope.context, "--namespace", scope.namespace, "--output-csv", str(OUT / "latest.csv"), "--raw-dir", str(OUT / "raw"), "--wait", "20"]
         if dataset == "default":
             commands = [[py, "src/run_default.py", "--only", scenario, "--per-scenario", str(count), *common]]
         elif dataset == "v2":
@@ -75,7 +76,7 @@ def execute(dataset, scenario, count):
                 if p.returncode:
                     raise RuntimeError("Experiment runner failed. See the run log below.")
     finally:
-        lock.rmdir()
+        dashboard_lock.__exit__(None, None, None)
 
 
 def render():

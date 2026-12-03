@@ -5,13 +5,16 @@ PYTHON="${PYTHON:-.venv/bin/python}"
 export PYTHONDONTWRITEBYTECODE=1
 STEP="${1:?Step required}"
 case "$STEP" in prepare|run|validate|baseline|diagnose|score) ;; *) echo 'Use make help.' >&2; exit 2 ;; esac
+if [[ -f LIVE_EXPERIMENTS_PAUSED ]]; then
+  case "${MODE:-${STEP:-}}" in all|demo|check|run)
+    echo 'Live experiments are paused pending safety review.' >&2; exit 1 ;;
+  esac
+fi
 mkdir -p outputs
 if ! mkdir outputs/.steps-lock 2>/dev/null; then
   echo 'Another step is running. Wait for it to finish.' >&2; exit 1
 fi
-LIVE_LOCK=0
 cleanup() {
-  if [[ "$LIVE_LOCK" == 1 ]]; then rmdir outputs/.live-lock; fi
   rmdir outputs/.steps-lock
 }
 trap cleanup EXIT
@@ -34,11 +37,7 @@ if [[ "$STEP" == run ]]; then
     echo 'This folder already contains an experiment. Run make prepare for a new run.' >&2; exit 1
   fi
   bash scripts/project.sh check
-  if ! mkdir outputs/.live-lock 2>/dev/null; then
-    echo 'Another live workflow is running.' >&2; exit 1
-  fi
-  LIVE_LOCK=1
-  "$PYTHON" src/run_batch.py --rounds 1 --wait 20 --max-failures 1 --output-csv "$OUT/runs.csv" --raw-dir "$OUT/raw"
+  "$PYTHON" src/run_batch.py --context "$VOLCANO_CONTEXT" --namespace "$VOLCANO_NAMESPACE" --rounds 1 --wait 20 --max-failures 1 --output-csv "$OUT/runs.csv" --raw-dir "$OUT/raw"
 else
   [[ -f "$OUT/runs.csv" ]] || { echo 'Run make run first.' >&2; exit 1; }
   # Refuse incomplete/failed experiments before reporting any scores.

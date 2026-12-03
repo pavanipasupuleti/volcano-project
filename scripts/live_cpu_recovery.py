@@ -34,6 +34,9 @@ def require(condition, message):
 
 
 def command(*args, body=None):
+    from experiment_session import current
+    from recovery_session import RECOVERY_SCOPE
+    require(current().scope == RECOVERY_SCOPE, "An active recovery session is required")
     result = subprocess.run(
         ["kubectl", "--context", CONTEXT, "--request-timeout=20s", *args],
         input=json.dumps(body) if body is not None else None,
@@ -79,6 +82,8 @@ def ready(node):
 
 
 def main():
+    if (Path(__file__).resolve().parents[1] / "LIVE_EXPERIMENTS_PAUSED").exists():
+        raise RuntimeError("Live experiments are paused pending safety review")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--experiment-dir", type=Path, required=True)
     parser.add_argument("--execute", action="store_true")
@@ -302,4 +307,5 @@ def main():
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    from recovery_session import recovery_launch
+    raise SystemExit(recovery_launch(main))

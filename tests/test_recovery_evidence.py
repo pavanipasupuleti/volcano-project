@@ -33,12 +33,15 @@ class RecoveryEvidenceTests(unittest.TestCase):
         self.assertEqual(result["pods"], self.pods)
         self.assertEqual(api.call_count, 2)
         for call in api.call_args_list:
+            self.assertEqual(call.args[0], "get")
+            self.assertIn("--request-timeout=20s", call.args)
             self.assertEqual(
-                call.args[:4],
-                ("--context", "kind-volcano-project",
-                 "--request-timeout=20s", "get"),
-            )
-        self.assertIn("--all-namespaces", api.call_args_list[1].args)
+                call.kwargs["scope"].context, "kind-volcano-project")
+            self.assertEqual(call.kwargs["scope"].namespace, "default")
+        self.assertTrue(api.call_args_list[0].kwargs["cluster_scoped"])
+        self.assertFalse(api.call_args_list[0].kwargs["all_namespaces"])
+        self.assertTrue(api.call_args_list[1].kwargs["all_namespaces"])
+        self.assertFalse(api.call_args_list[1].kwargs["cluster_scoped"])
 
     def test_job_read_uses_requested_namespace(self):
         with patch.object(
@@ -49,11 +52,17 @@ class RecoveryEvidenceTests(unittest.TestCase):
 
         self.assertEqual(result["job"], self.job)
         for index in (0, 3):
+            call = api.call_args_list[index]
             self.assertEqual(
-                api.call_args_list[index].args[4:],
-                ("jobs.batch.volcano.sh", "sample-job",
-                 "-n", "recovery-test"),
+                call.args,
+                ("get", "jobs.batch.volcano.sh", "sample-job",
+                 "--request-timeout=20s"),
             )
+            self.assertEqual(call.kwargs["scope"].namespace, "recovery-test")
+            self.assertEqual(
+                call.kwargs["scope"].context, "kind-volcano-project")
+            self.assertFalse(call.kwargs["cluster_scoped"])
+            self.assertFalse(call.kwargs["all_namespaces"])
 
     def test_changed_or_recreated_job_is_rejected(self):
         for change in ("uid", "generation", "spec"):

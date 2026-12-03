@@ -6,6 +6,7 @@ Same resources / nodeSelector / tolerations / taint scripts as the Volcano runs.
   python src/run_default.py                                           # full set (3 runs per scenario)
 Safe to stop and restart: finished run_ids are skipped."""
 import argparse
+from experiment_session import current, launch
 import csv
 import json
 import random
@@ -15,6 +16,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import yaml
+from runner_history import completed_run_ids
 
 V2 = Path("data/v2")
 V2_SCENARIOS = Path("scenarios/v2")
@@ -26,14 +28,20 @@ FIELDS = ["run_id", "time_utc", "scheduler", "scenario", "injected_cause", "sche
 
 
 def kubectl(*args, stdin=None, timeout=60):
-    p = subprocess.run(["kubectl", *args], input=stdin, capture_output=True, text=True, timeout=timeout)
-    if p.returncode != 0:
-        raise RuntimeError(f"kubectl {' '.join(args[:3])} failed: {p.stderr.strip()[:300]}")
-    return p.stdout
+    session = current()
+    if args[0] == "create":
+        for manifest in json.loads(stdin)["items"]:
+            session.create(manifest)
+        return ""
+    if args[0] == "delete":
+        session.cleanup_resources()
+        return ""
+    return session.command(*args, stdin=stdin, timeout=timeout)
 
 
 def pods_for(scenario_name, run_id):
-    job = yaml.safe_load(open(SCEN / f"{scenario_name}.yaml"))
+    with open(SCEN / f"{scenario_name}.yaml") as manifest_file:
+        job = yaml.safe_load(manifest_file)
     task = job["spec"]["tasks"][0]
     pods = []
     for i in range(task["replicas"]):
@@ -47,7 +55,7 @@ def pods_for(scenario_name, run_id):
 
 def run_script(name):
     if name:
-        subprocess.run(["bash", str(SCEN / name)], check=True)
+        current().fault_script(SCEN / name)
 
 
 def observe(run_id, wait):
@@ -81,15 +89,15 @@ def main():
     if Path(a.output_csv).name in {"runs.csv", "v2_runs.csv"}:
         raise SystemExit("Refusing to write to a Volcano results file.")
 
-    cat = [r for r in csv.DictReader(open(a.catalog))
-           if r["injected_cause"] not in SKIP_CLASSES and r["scenario"] not in SKIP_SCENARIOS
-           and a.only in r["scenario"]]
+    with open(a.catalog, newline="") as catalog_file:
+        cat = [r for r in csv.DictReader(catalog_file)
+               if r["injected_cause"] not in SKIP_CLASSES
+               and r["scenario"] not in SKIP_SCENARIOS
+               and a.only in r["scenario"]]
     plan = [(r, f"{r['scenario']}-d{k}") for r in cat for k in range(1, a.per_scenario + 1)]
     random.Random(2026).shuffle(plan)
 
-    done = set()
-    if Path(a.output_csv).exists():
-        done = {r["run_id"] for r in csv.DictReader(open(a.output_csv))}
+    done = completed_run_ids(a.output_csv)
     todo = [p for p in plan if p[1] not in done]
     if a.limit:
         todo = todo[:a.limit]
@@ -116,7 +124,8 @@ def main():
                 kubectl("create", "-f", "-", stdin=json.dumps({"apiVersion": "v1", "kind": "List",
                                                               "items": pods_for(r["scenario"], run_id)}))
                 items = observe(run_id, a.wait)
-                json.dump(items, open(Path(a.raw_dir) / f"{run_id}.json", "w"), indent=2)
+                with open(Path(a.raw_dir) / f"{run_id}.json", "w") as raw_file:
+                    json.dump(items, raw_file, indent=2)
                 row["scheduled"] = str(bool(items) and all(p["spec"].get("nodeName") for p in items))
                 row["pod_states"] = "|".join(sorted({p["status"].get("phase", "") for p in items}))
                 msgs = [c.get("message", "") for p in items for c in p["status"].get("conditions", [])
@@ -135,8 +144,13 @@ def main():
                     row["cleanup_error"] = (row["cleanup_error"] + f" teardown: {e}")[:300]
             w.writerow(row)
             f.flush()
+            if row["run_error"] or row["cleanup_error"]:
+                raise RuntimeError(
+                    f"Stopping after {run_id}: "
+                    f"run_error={row['run_error']}; "
+                    f"cleanup_error={row['cleanup_error']}")
     print("done ->", a.output_csv)
 
 
 if __name__ == "__main__":
-    main()
+    launch(main)

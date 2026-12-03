@@ -6,6 +6,7 @@ Example (3 rounds, all 7 scenarios -> 21 runs):
 """
 
 import argparse
+from experiment_session import current, launch
 import datetime as dt
 import json
 import subprocess
@@ -20,10 +21,8 @@ from config import Scenario
 
 def run_script(script, log_path) -> bool:
     """Run a setup/teardown shell script, logging output. True on success."""
-    with open(log_path, "w") as log:
-        result = subprocess.run(["bash", str(script)], stdout=log,
-                                stderr=subprocess.STDOUT, check=False)
-    return result.returncode == 0
+    current().fault_script(script)
+    return True
 
 
 def run_one(scenario: Scenario, run_id: str, args: argparse.Namespace) -> int:
@@ -103,4 +102,4 @@ def main(argv: Optional[List[str]] = None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(launch(main))

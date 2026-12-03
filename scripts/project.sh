@@ -12,28 +12,28 @@ fi
 if [[ "$MODE" == test ]]; then
   exec "$PYTHON" -m unittest discover -s tests -v
 fi
+if [[ -f LIVE_EXPERIMENTS_PAUSED ]]; then
+  case "${MODE:-${STEP:-}}" in all|demo|check|run)
+    echo 'Live experiments are paused pending safety review.' >&2; exit 1 ;;
+  esac
+fi
 mkdir -p outputs
 if [[ "$MODE" == all || "$MODE" == demo || "$MODE" == check ]]; then
   for tool in docker kubectl; do
     command -v "$tool" >/dev/null || { echo "Required command missing: $tool" >&2; exit 1; }
   done
-  if [[ "$(kubectl config current-context)" != kind-volcano-project ]]; then
-    echo 'Select the dedicated project cluster: kubectl config use-context kind-volcano-project' >&2
-    exit 1
-  fi
-  # One live workflow at a time, including separate make processes.
-  if ! mkdir outputs/.live-lock 2>/dev/null; then
-    echo 'Another live workflow may be running. If it was killed, confirm no experiment is active before removing outputs/.live-lock.' >&2
-    exit 1
-  fi
-  trap 'rmdir outputs/.live-lock' EXIT
+  : "${VOLCANO_CONTEXT:?Set VOLCANO_CONTEXT explicitly}"
+  : "${VOLCANO_NAMESPACE:?Set VOLCANO_NAMESPACE explicitly}"
+  "$PYTHON" -c 'import sys; sys.path.insert(0,"src"); from execution_scope import ExecutionScope; import os; ExecutionScope(os.environ["VOLCANO_CONTEXT"], os.environ["VOLCANO_NAMESPACE"])'
+  # Each runner owns the shared session lock for its full experiment lifecycle.
+  # Do not acquire it here: the child must acquire it without a nested deadlock.
   docker info --format '{{.ServerVersion}}'
-  kubectl get nodes --request-timeout=10s
-  kubectl wait --for=condition=Ready nodes --all --timeout=20s --request-timeout=10s
+  kubectl --context "$VOLCANO_CONTEXT" get nodes --request-timeout=10s
+  kubectl --context "$VOLCANO_CONTEXT" wait --for=condition=Ready nodes --all --timeout=20s --request-timeout=10s
   for component in volcano-admission volcano-controllers volcano-scheduler; do
-    kubectl rollout status "deployment/$component" -n volcano-system --timeout=20s --request-timeout=10s
+    kubectl --context "$VOLCANO_CONTEXT" rollout status "deployment/$component" -n volcano-system --timeout=20s --request-timeout=10s
   done
-  kubectl rollout status deployment/kwok-controller -n kube-system --timeout=20s --request-timeout=10s
+  kubectl --context "$VOLCANO_CONTEXT" rollout status deployment/kwok-controller -n kube-system --timeout=20s --request-timeout=10s
 fi
 if [[ "$MODE" == check ]]; then
   echo "Cluster prerequisites passed."
@@ -55,10 +55,10 @@ if [[ "$MODE" == evaluate ]]; then
 else
   if [[ "$MODE" == all ]]; then
     "$PYTHON" -m unittest discover -s tests -v
-    "$PYTHON" src/run_batch.py --rounds 1 --wait 20 --max-failures 1 --output-csv "$OUT/runs.csv" --raw-dir "$OUT/raw"
+    "$PYTHON" src/run_batch.py --context "$VOLCANO_CONTEXT" --namespace "$VOLCANO_NAMESPACE" --rounds 1 --wait 20 --max-failures 1 --output-csv "$OUT/runs.csv" --raw-dir "$OUT/raw"
   else
     for scenario in healthy-01 cpu-shortage-01 cluster-capacity-01 gang-unsat-01; do
-      "$PYTHON" src/run_scenario.py "$scenario" --wait 20 --output-csv "$OUT/runs.csv" --raw-dir "$OUT/raw"
+      "$PYTHON" src/run_scenario.py --context "$VOLCANO_CONTEXT" --namespace "$VOLCANO_NAMESPACE" "$scenario" --wait 20 --output-csv "$OUT/runs.csv" --raw-dir "$OUT/raw"
     done
   fi
   "$PYTHON" src/preprocess_dataset.py --runs-csv "$OUT/runs.csv" --raw-dir "$OUT/raw" --output "$OUT/clean_events.csv"

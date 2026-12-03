@@ -4,7 +4,10 @@
   python src/run_v2.py                                                                 # all 120
 Safe to stop and restart: finished run_ids are skipped."""
 import argparse
+from experiment_session import current, launch
 import csv
+import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -12,6 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import config  # noqa: E402
 import run_scenario as rs  # noqa: E402
+from runner_history import completed_run_ids
 
 V2 = Path("data/v2")
 V2_SCENARIOS = Path("scenarios/v2")
@@ -29,15 +33,11 @@ def point_runner_at_v2():
 
 def script(path):
     if path:
-        subprocess.run(["bash", str(path)], check=True)
+        current().fault_script(path)
 
 
 def done_ids(csv_path):
-    p = Path(csv_path)
-    if not p.exists():
-        return set()
-    with p.open() as f:
-        return {r.get("run_id") for r in csv.DictReader(f)}
+    return completed_run_ids(csv_path)
 
 
 def main():
@@ -54,7 +54,8 @@ def main():
         raise SystemExit("Refusing to write to the frozen v1 runs.csv.")
     scen_dir = point_runner_at_v2()
     scenarios = config.catalog_by_name(a.catalog)
-    plan = list(csv.DictReader(open(a.plan)))
+    with open(a.plan, newline="") as plan_file:
+        plan = list(csv.DictReader(plan_file))
     seen = done_ids(a.output_csv)
     todo = [p for p in plan if p["run_id"] not in seen]
     if a.limit:
@@ -67,17 +68,47 @@ def main():
         setup = getattr(s, "setup_script", "") or ""
         teardown = getattr(s, "teardown_script", "") or ""
         print(f"[{i}/{len(todo)}] {p['run_id']}")
+        prior_error = ""
         try:
             script(scen_dir / setup if setup else None)
-            rs.run_scenario(s, p["run_id"], a.wait, Path(a.output_csv), Path(a.raw_dir))
+            row = rs.run_scenario(
+                s, p["run_id"], a.wait,
+                Path(a.output_csv), Path(a.raw_dir))
+            failures = [
+                f"{key}: {row[key]}"
+                for key in ("run_error", "cleanup_error")
+                if row.get(key)
+            ]
+            if failures:
+                raise RuntimeError(
+                    f"Stopping after {p['run_id']}: "
+                    + " | ".join(failures))
+        except BaseException as exc:
+            prior_error = f"{type(exc).__name__}: {exc}"
+            raise
         finally:
             if teardown:
                 try:
                     script(scen_dir / teardown)
-                except subprocess.CalledProcessError as e:
-                    print("  WARNING: teardown failed:", e)
+                except Exception as exc:
+                    marker = Path(str(a.output_csv) + ".blocked.json")
+                    marker.parent.mkdir(parents=True, exist_ok=True)
+                    evidence = {
+                        "run_id": p["run_id"],
+                        "scenario": p["scenario"],
+                        "run_error": prior_error,
+                        "teardown_error": f"{type(exc).__name__}: {exc}",
+                    }
+                    with marker.open("x") as marker_file:
+                        json.dump(evidence, marker_file, indent=2)
+                        marker_file.flush()
+                        os.fsync(marker_file.fileno())
+                    raise RuntimeError(
+                        f"Teardown failed for {p['run_id']}; "
+                        f"restart blocked by {marker}"
+                    ) from exc
     print("done ->", a.output_csv)
 
 
 if __name__ == "__main__":
-    main()
+    launch(main)

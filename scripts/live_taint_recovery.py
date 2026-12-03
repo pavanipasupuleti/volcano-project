@@ -41,7 +41,16 @@ def removal_patch(node, uid, experiment, run, pool_key, fault):
     ]
 
 
-def main():
+def main(*, smoke_session=None):
+    # A supervised single smoke run may retain the global pause. It must use
+    # the actual active recovery session, never a boolean/environment bypass.
+    if smoke_session is not None:
+        from experiment_session import current
+        from recovery_session import RECOVERY_SCOPE
+        require(current() is smoke_session and smoke_session.scope == RECOVERY_SCOPE,
+                "Smoke test requires the active recovery session")
+    if smoke_session is None and (Path(__file__).resolve().parents[1] / "LIVE_EXPERIMENTS_PAUSED").exists():
+        raise RuntimeError("Live experiments are paused pending safety review")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--execute", action="store_true")
     args = parser.parse_args()
@@ -206,4 +215,5 @@ def main():
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    from recovery_session import recovery_launch
+    raise SystemExit(recovery_launch(main))

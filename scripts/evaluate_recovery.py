@@ -122,6 +122,8 @@ def aggregate(rows):
 
 
 def main():
+    if (Path(__file__).resolve().parents[1] / "LIVE_EXPERIMENTS_PAUSED").exists():
+        raise RuntimeError("Live experiments are paused pending safety review")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--execute', action='store_true')
     parser.add_argument('--additional-trials', type=int, default=4)
@@ -172,8 +174,9 @@ def main():
                 rows.append(row)
                 checkpoint()
                 def invoke(extra):
-                    proc = subprocess.run([sys.executable, str(ROOT / f'scripts/live_{scenario}_recovery.py'),
-                                           *extra, '--execute'], cwd=ROOT, capture_output=True, text=True)
+                    from recovery_session import run_nested_demo
+                    proc = run_nested_demo(ROOT / f'scripts/live_{scenario}_recovery.py',
+                                           [*extra, '--execute'])
                     (folder / f'{scenario}-{trial}.log').write_text(proc.stdout + '\n' + proc.stderr)
                     paths = [line[len('Evidence: '):] for line in proc.stdout.splitlines() if line.startswith('Evidence: ')]
                     require(len(paths) == 1, 'Demo returned no unique evidence path; inspect log before cleanup')
@@ -215,4 +218,5 @@ def main():
 
 
 if __name__ == '__main__':
-    raise SystemExit(main())
+    from recovery_session import recovery_launch
+    raise SystemExit(recovery_launch(main))

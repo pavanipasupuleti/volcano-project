@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from kube import kubectl_json
+from execution_scope import ExecutionScope
 
 PROJECT_CONTEXT = "kind-volcano-project"
 
@@ -17,20 +18,24 @@ def collect(namespace="default", job_name=None):
     """Collect sequential observations, not an atomic cluster snapshot."""
     started = timestamp()
 
-    def read(*args):
+    scope = ExecutionScope(PROJECT_CONTEXT, namespace)
+
+    def read(*args, cluster_scoped=False, all_namespaces=False):
         return kubectl_json(
-            "--context", PROJECT_CONTEXT,
-            "--request-timeout=20s", "get", *args
+            "get", *args, "--request-timeout=20s",
+            scope=scope,
+            cluster_scoped=cluster_scoped,
+            all_namespaces=all_namespaces,
         )
 
     job_before = None
     if job_name:
         job_before = read(
-            "jobs.batch.volcano.sh", job_name, "-n", namespace
+            "jobs.batch.volcano.sh", job_name
         )
 
-    nodes = read("nodes")
-    pods = read("pods", "--all-namespaces")
+    nodes = read("nodes", cluster_scoped=True)
+    pods = read("pods", all_namespaces=True)
 
     if not isinstance(nodes.get("items"), list):
         raise ValueError("Node response is missing its items list")
@@ -39,7 +44,7 @@ def collect(namespace="default", job_name=None):
 
     job = None
     if job_name:
-        job = read("jobs.batch.volcano.sh", job_name, "-n", namespace)
+        job = read("jobs.batch.volcano.sh", job_name)
         before = job_before["metadata"]
         after = job["metadata"]
         if (

@@ -45,6 +45,8 @@ def removal_patch(node, uid, experiment, run, pool_key, fault):
 
 
 def main():
+    if (Path(__file__).resolve().parents[1] / "LIVE_EXPERIMENTS_PAUSED").exists():
+        raise RuntimeError("Live experiments are paused pending safety review")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--execute", action="store_true")
     args = parser.parse_args()
@@ -279,4 +281,5 @@ def main():
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    from recovery_session import recovery_launch
+    raise SystemExit(recovery_launch(main))
