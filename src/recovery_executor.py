@@ -76,8 +76,13 @@ class RecoveryExecutor:
     def patch(self, node, operations, deadline, status=False, version_guard=True):
         meta = node['metadata']
         self.check_owned(node, meta['uid'])
-        patch = [{'op':'test','path':'/metadata/uid','value':meta['uid']},
-                 {'op':'test','path':'/metadata/labels','value':meta['labels']}]
+        patch = [{'op':'test','path':'/metadata/uid','value':meta['uid']}]
+        # Controllers may add their own labels between GET and PATCH. Guard
+        # only this experiment's ownership labels so benign controller changes
+        # do not make a safe, unrelated node transition fail.
+        for key, value in self.labels.items():
+            escaped_key = key.replace('~', '~0').replace('/', '~1')
+            patch.append({'op':'test','path':f'/metadata/labels/{escaped_key}','value':value})
         if version_guard:
             patch.append({'op':'test','path':'/metadata/resourceVersion','value':meta['resourceVersion']})
         patch += operations

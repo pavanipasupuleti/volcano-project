@@ -137,6 +137,29 @@ def cpu_capacity_frame(nodes):
     return pd.DataFrame(rows).set_index('Node') if rows else pd.DataFrame()
 
 
+def recovery_failure_explanation(result, folder):
+    reason = str(result.get('reason', ''))
+    if 'patch node' in reason and '/metadata/labels' in reason:
+        observations = sorted((Path(folder) / 'patch-observations').glob('*.json'))
+        for path in reversed(observations):
+            try:
+                evidence = api.read_json(path)
+                before = evidence.get('before', {}).get('metadata', {}).get('labels', {})
+                after = evidence.get('after_failure', {}).get('metadata', {}).get('labels', {})
+                added = sorted(set(after) - set(before))
+            except (OSError, ValueError, TypeError):
+                continue
+            if added:
+                return (f"Repair stopped while activating the simulated node: KWOK added the controller label "
+                        f"`{added[0]}` after the node was inspected. The old safety check compared the entire label map, "
+                        "so it refused the uncordon patch. The pod was not assigned.")
+        return ('Repair stopped while activating the simulated node because its labels changed between inspection '
+                'and the guarded uncordon patch. The pod was not assigned.')
+    if 'connection refused' in reason.lower() or 'operation not permitted' in reason.lower():
+        return 'The Kubernetes API could not be reached during this run. The failure evidence was retained.'
+    return reason if len(reason) < 240 else reason[:237] + '…'
+
+
 def show_run(run):
     st.caption('Recorded run · ' + run['id'])
     metrics([('Outcome',human(run['status'])),('Actions',run.get('action_count','—')),
@@ -332,14 +355,14 @@ elif page=='Recovery':
                     result=folders[0]/'result.json'
                     if result.exists():
                         r=api.read_json(result)
-                        metrics([('Outcome',human(r['status'])),('Cleanup',human(r.get('cleanup','unknown'))),('Actions',r.get('action_count','—'))])
-                        reason=r.get('reason','')
-                        if 'connection refused' in reason.lower() or 'operation not permitted' in reason.lower():
-                            st.error('The Kubernetes API became unreachable during this run. The failure evidence was retained.')
-                        elif reason:
-                            st.caption(reason if len(reason)<240 else reason[:237]+'…')
+                        record=next((x for x in api.recovery_runs() if x['id']==folders[0].name),{})
+                        cleanup=record.get('cleanup',r.get('cleanup','unknown'))
+                        metrics([('Outcome',human(r['status'])),('Cleanup',human(cleanup)),('Actions',r.get('action_count','—'))])
+                        explanation=recovery_failure_explanation(r,folders[0])
+                        if explanation:
+                            st.error(explanation) if r['status'] in ('execution_failure','cleanup_failure') else st.caption(explanation)
                         if api.journal_paths():
-                            st.warning('An unresolved safety journal blocks another experiment. Inspect it after restoring cluster connectivity.')
+                            st.warning('A safety journal is unresolved. Do not start another recovery until its resources are independently checked and the journal is resolved.')
                     elif process['status']=='running':
                         st.info('Execution or cleanup is in progress. Cleanup may continue after assignment.')
                 except json.JSONDecodeError:

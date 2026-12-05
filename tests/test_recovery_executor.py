@@ -69,8 +69,9 @@ class ExecutorTests(unittest.TestCase):
         self.assertEqual(result['recovery_status'], 'successful_repair')
         self.assertIn('API failure', result['cleanup'])
 
-    def test_uncordon_guards_relevant_fields_without_heartbeat_version(self):
-        node = {'metadata':{'name':'node','uid':'uid','resourceVersion':'old', 'labels':self.executor.labels},
+    def test_uncordon_allows_controller_labels_and_guards_owned_fields(self):
+        labels={**self.executor.labels,'beta.kubernetes.io/os':'linux'}
+        node = {'metadata':{'name':'node','uid':'uid','resourceVersion':'old', 'labels':labels},
                 'status':{'allocatable':{'cpu':'4'}},'spec':{'unschedulable':True}}
         self.executor.command = Mock()
         self.executor.get = Mock(return_value={**node, 'spec':{'unschedulable':False}})
@@ -80,7 +81,10 @@ class ExecutorTests(unittest.TestCase):
         operations = json.loads(args[args.index('-p')+1])
         tests = {op['path']:op['value'] for op in operations if op['op']=='test'}
         self.assertEqual(tests['/metadata/uid'], 'uid')
-        self.assertEqual(tests['/metadata/labels'], self.executor.labels)
+        for key,value in self.executor.labels.items():
+            escaped=key.replace('~','~0').replace('/','~1')
+            self.assertEqual(tests[f'/metadata/labels/{escaped}'],value)
+        self.assertNotIn('/metadata/labels',tests)
         self.assertNotIn('/status/allocatable', tests)
         self.assertIs(tests['/spec/unschedulable'], True)
         self.assertNotIn('/metadata/resourceVersion', tests)
