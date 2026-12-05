@@ -21,7 +21,7 @@ def main():
     parser.add_argument('--repeats',type=int,default=3)
     parser.add_argument('--execute',action='store_true')
     args=parser.parse_args()
-    if not 1<=args.repeats<=5:parser.error('Use 1–5 repetitions per declared campaign')
+    if not 1<=args.repeats<=20:parser.error('Use 1–20 repetitions per declared campaign')
     if not args.execute:
         print(f'Review: {args.repeats} sequential {args.case} runs; stop on failure; verify owned cleanup after each. No cluster calls.')
         return 0

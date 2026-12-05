@@ -65,12 +65,30 @@ every owned pod. It is a polling observation, not the exact scheduler-binding
 timestamp. The KWOK workload model does not execute the application container, so
 application readiness and completion are not measured.
 
-The current live campaign has three consecutive mixed-fault runs; a separate CPU
-smoke run is also shown in the dashboard. Timing summaries include observed counts,
-median, range, standard deviation, and descriptive quartiles/p90. Three campaign
-repetitions are preliminary evidence, not a general latency guarantee or a strong
-population-level uncertainty estimate. Refusals, cleanup outcomes, action count, and
-added simulated capacity are reported separately.
+The latest saved mixed-fault campaign contains 20 sequential runs on one local
+KWOK cluster. All 20 reported successful repair, observed assignment and verified
+cleanup. Median workflow time was 2.779 seconds (range 1.525–3.022; sample standard
+deviation 0.465); median cleanup time was 113.110 seconds (range 107.668–114.858;
+sample standard deviation 1.450). The Performance dashboard reads this report and
+the matching captured environment. A separate CPU smoke run is also shown.
+
+The campaign runner permits up to 20 sequential repetitions and stops on the first
+failed run or cleanup. Summaries include observed counts, median, range, sample
+standard deviation, and descriptive quartiles/p90. These remain results from one
+local KWOK cluster; they are not a general latency guarantee or a precise
+population-level uncertainty estimate. Refusals, cleanup outcomes, action count,
+and added simulated capacity are reported separately.
+
+To repeat a campaign and summarize its results:
+
+```sh
+CAMPAIGN="outputs/priority4-mixed-20-$(date +%Y%m%d_%H%M%S)"
+.venv/bin/python scripts/run_timing_campaign.py \
+  --case mixed --repeats 20 --output "$CAMPAIGN" --execute
+SUMMARY="results/priority4_mixed_timing/summary-$(date +%Y%m%d_%H%M%S)"
+.venv/bin/python scripts/summarize_recovery_timings.py \
+  --campaign "$CAMPAIGN" --output "$SUMMARY"
+```
 
 ## Cluster bootstrap
 

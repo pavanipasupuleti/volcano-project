@@ -1,0 +1,272 @@
+{
+  "python": "3.12.10 (v3.12.10:0cc81280367, Apr  8 2025, 08:46:59) [Clang 13.0.0 (clang-1300.0.29.30)]",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "packages": [
+    {
+      "name": "altair",
+      "version": "6.3.0"
+    },
+    {
+      "name": "anyio",
+      "version": "4.15.1"
+    },
+    {
+      "name": "attrs",
+      "version": "26.1.0"
+    },
+    {
+      "name": "certifi",
+      "version": "2026.7.22"
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.5.2"
+    },
+    {
+      "name": "click",
+      "version": "8.5.0"
+    },
+    {
+      "name": "et_xmlfile",
+      "version": "2.0.0"
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0"
+    },
+    {
+      "name": "httptools",
+      "version": "0.9.0"
+    },
+    {
+      "name": "idna",
+      "version": "3.20"
+    },
+    {
+      "name": "itsdangerous",
+      "version": "2.2.0"
+    },
+    {
+      "name": "Jinja2",
+      "version": "3.1.6"
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.26.0"
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1"
+    },
+    {
+      "name": "MarkupSafe",
+      "version": "3.0.4"
+    },
+    {
+      "name": "narwhals",
+      "version": "2.27.1"
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.4"
+    },
+    {
+      "name": "openpyxl",
+      "version": "3.1.5"
+    },
+    {
+      "name": "packaging",
+      "version": "26.3"
+    },
+    {
+      "name": "pandas",
+      "version": "3.0.6"
+    },
+    {
+      "name": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "name": "pip",
+      "version": "25.0.1"
+    },
+    {
+      "name": "protobuf",
+      "version": "7.36.2"
+    },
+    {
+      "name": "pyarrow",
+      "version": "25.0.1"
+    },
+    {
+      "name": "pydeck",
+      "version": "0.9.3"
+    },
+    {
+      "name": "python-dateutil",
+      "version": "2.9.0.post0"
+    },
+    {
+      "name": "python-multipart",
+      "version": "0.0.32"
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.3"
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0"
+    },
+    {
+      "name": "requests",
+      "version": "2.34.2"
+    },
+    {
+      "name": "rpds-py",
+      "version": "2026.9.1"
+    },
+    {
+      "name": "six",
+      "version": "1.17.0"
+    },
+    {
+      "name": "starlette",
+      "version": "1.8.0"
+    },
+    {
+      "name": "streamlit",
+      "version": "1.65.0"
+    },
+    {
+      "name": "toml",
+      "version": "0.10.2"
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0"
+    },
+    {
+      "name": "urllib3",
+      "version": "2.8.0"
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.54.0"
+    },
+    {
+      "name": "websockets",
+      "version": "17.2"
+    }
+  ],
+  "commands": [
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "returncode": 0,
+      "stdout": "eaa5be57d072f3f12b2abd1f3e4074d967e92a13\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "kubectl",
+        "--context",
+        "kind-volcano-project",
+        "version",
+        "-o",
+        "json"
+      ],
+      "returncode": 0,
+      "stdout": "{\n  \"clientVersion\": {\n    \"major\": \"1\",\n    \"minor\": \"34\",\n    \"gitVersion\": \"v1.34.1\",\n    \"gitCommit\": \"93248f9ae092f571eb870b7664c534bfc7d00f03\",\n    \"gitTreeState\": \"clean\",\n    \"buildDate\": \"2025-09-09T19:44:50Z\",\n    \"goVersion\": \"go1.24.6\",\n    \"compiler\": \"gc\",\n    \"platform\": \"darwin/arm64\"\n  },\n  \"kustomizeVersion\": \"v5.7.1\",\n  \"serverVersion\": {\n    \"major\": \"1\",\n    \"minor\": \"34\",\n    \"emulationMajor\": \"1\",\n    \"emulationMinor\": \"34\",\n    \"minCompatibilityMajor\": \"1\",\n    \"minCompatibilityMinor\": \"33\",\n    \"gitVersion\": \"v1.34.11\",\n    \"gitCommit\": \"3a634765b787dd069f7f714fa77d767cb7d43795\",\n    \"gitTreeState\": \"clean\",\n    \"buildDate\": \"2026-08-20T15:15:37Z\",\n    \"goVersion\": \"go1.26.5\",\n    \"compiler\": \"gc\",\n    \"platform\": \"linux/arm64\"\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "kind",
+        "version"
+      ],
+      "returncode": 0,
+      "stdout": "kind v0.33.0 go1.27.1 darwin/arm64\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "version",
+        "--format",
+        "{{json .}}"
+      ],
+      "returncode": 0,
+      "stdout": "{\"Client\":{\"Version\":\"28.5.1\",\"ApiVersion\":\"1.51\",\"DefaultAPIVersion\":\"1.51\",\"GitCommit\":\"e180ab8\",\"GoVersion\":\"go1.24.8\",\"Os\":\"darwin\",\"Arch\":\"arm64\",\"BuildTime\":\"Wed Oct  8 12:16:17 2025\",\"Context\":\"desktop-linux\"},\"Server\":{\"Platform\":{\"Name\":\"Docker Desktop 4.49.0 (208700)\"},\"Components\":[{\"Name\":\"Engine\",\"Version\":\"28.5.1\",\"Details\":{\"ApiVersion\":\"1.51\",\"Arch\":\"arm64\",\"BuildTime\":\"Wed Oct  8 12:18:25 2025\",\"Experimental\":\"false\",\"GitCommit\":\"f8215cc\",\"GoVersion\":\"go1.24.8\",\"KernelVersion\":\"6.10.14-linuxkit\",\"MinAPIVersion\":\"1.24\",\"Os\":\"linux\"}},{\"Name\":\"containerd\",\"Version\":\"1.7.27\",\"Details\":{\"GitCommit\":\"05044ec0a9a75232cad458027ca83437aae3f4da\"}},{\"Name\":\"runc\",\"Version\":\"1.2.5\",\"Details\":{\"GitCommit\":\"v1.2.5-0-g59923ef\"}},{\"Name\":\"docker-init\",\"Version\":\"0.19.0\",\"Details\":{\"GitCommit\":\"de40ad0\"}}],\"Version\":\"28.5.1\",\"ApiVersion\":\"1.51\",\"MinAPIVersion\":\"1.24\",\"GitCommit\":\"f8215cc\",\"GoVersion\":\"go1.24.8\",\"Os\":\"linux\",\"Arch\":\"arm64\",\"KernelVersion\":\"6.10.14-linuxkit\",\"BuildTime\":\"2025-10-08T12:18:25.000000000+00:00\"}}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "helm",
+        "version",
+        "--short"
+      ],
+      "returncode": 0,
+      "stdout": "v4.3.0+gbec5b06\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "helm",
+        "list",
+        "--namespace",
+        "volcano-system",
+        "--output",
+        "json"
+      ],
+      "returncode": 0,
+      "stdout": "[{\"name\":\"volcano\",\"namespace\":\"volcano-system\",\"revision\":\"1\",\"updated\":\"2026-10-08 19:46:27.158739 +0530 IST\",\"status\":\"deployed\",\"chart\":\"volcano-1.15.3\",\"app_version\":\"1.15.3\"}]\n",
+      "stderr": ""
+    }
+  ],
+  "volcano-scheduler": {
+    "images": [
+      "docker.io/volcanosh/vc-scheduler:v1.15.3"
+    ],
+    "arguments": [
+      [
+        "--logtostderr",
+        "--scheduler-conf=/volcano.scheduler/volcano-scheduler.conf",
+        "--enable-healthz=true",
+        "--enable-metrics=true",
+        "--leader-elect=false",
+        "--kube-api-qps=2000",
+        "--kube-api-burst=2000",
+        "--schedule-period=1s",
+        "--node-worker-threads=20",
+        "-v=3",
+        "2>&1"
+      ]
+    ],
+    "configmaps": {
+      "volcano-scheduler-configmap": {
+        "volcano-scheduler.conf": "actions: \"enqueue, allocate, backfill\"\ntiers:\n- plugins:\n  - name: priority\n  - name: gang\n    enablePreemptable: false\n  - name: conformance\n- plugins:\n  - name: overcommit\n  - name: drf\n    enablePreemptable: false\n  - name: predicates\n  - name: proportion\n  - name: nodeorder\n  - name: binpack\n"
+      }
+    }
+  },
+  "kwok-controller": {
+    "images": [
+      "registry.k8s.io/kwok/kwok:v0.7.0"
+    ],
+    "arguments": [
+      [
+        "--config=/root/.kwok/kwok.yaml",
+        "--node-ip=$(POD_IP)"
+      ]
+    ],
+    "configmaps": {
+      "kwok": {
+        "kwok.yaml": "apiVersion: config.kwok.x-k8s.io/v1alpha1\nkind: KwokConfiguration\noptions:\n  enableProfilingHandler: false\n  enableContentionProfiling: false\n  enablePodsOnNodeSyncListPager: false\n  enablePodsOnNodeSyncStreamWatch: true\n  nodeLeaseParallelism: 4\n  podPlayStageParallelism: 4\n  nodePlayStageParallelism: 4\n  nodePort: 10247\n  cidr: 10.0.0.1/24\n  manageAllNodes: false\n  manageNodesWithAnnotationSelector: 'kwok.x-k8s.io/node=fake'\n  manageNodesWithLabelSelector: ''\n  manageSingleNode: ''\n  nodeLeaseDurationSeconds: 40\n  enableCRDs:\n  - Stage\n  - Metric\n  - Attach\n  - ClusterAttach\n  - Exec\n  - ClusterExec\n  - Logs\n  - ClusterLogs\n  - PortForward\n  - ClusterPortForward\n  - ResourceUsage\n  - ClusterResourceUsage\n"
+      }
+    }
+  }
+}

@@ -47,11 +47,11 @@ Keep `LIVE_EXPERIMENTS_PAUSED` in place. Legacy live runners remain paused; supe
 | --- | --- | --- |
 | Historical v1/v2 and default-scheduler records | Earlier experimental datasets, retained separately | `data/processed/`, `data/v2/`, `dataset/` |
 | v3 preliminary snapshot evaluation | 36 synthetic snapshots; 28 cause-scored; 24 modeled recovery comparisons | `data/v3_preliminary/`, `results/v3_preliminary/` |
-| Live mixed-fault timing campaign | Three consecutive isolated KWOK scheduling experiments | `results/priority4_mixed_timing/` |
+| Live mixed-fault timing campaign | Twenty isolated KWOK scheduling experiments; 20 repairs, assignments and cleanups verified | `results/priority4_mixed_timing/summary-20run-20261206/` |
 
 The preliminary structural diagnosis achieved exact cause sets on 28/28 scored snapshots; the message baseline achieved 12/28. Modeled evidence-driven repair made placement feasible on 19/24 cases with five retained refusals. These are not live repair rates or production accuracy.
 
-All three recorded mixed-fault live runs reported successful repair and verified cleanup. Median workflow time was 2.81 seconds, with setup and cleanup measured separately. This is a small single-environment campaign, not a general latency guarantee.
+All 20 recorded mixed-fault runs reported successful repair, observed assignment and verified cleanup. Median workflow time was 2.78 seconds (range 1.52–3.02 seconds); median cleanup time was 113.11 seconds. This is a repeated single-environment KWOK campaign, not a general latency guarantee or evidence of real application readiness.
 
 Environment versions and dashboard/timing reproduction steps are documented in [Priority 4 reproducibility](docs/PRIORITY4_REPRODUCIBILITY.md). `make v5-artifacts` turns the saved held-out diagnosis and modeled recovery prediction tables into an Excel workbook with charts. `make timing-summary` writes timing CSV/JSON tables and SVG figures from the recorded campaign.
 
