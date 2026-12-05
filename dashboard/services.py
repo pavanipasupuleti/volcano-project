@@ -81,12 +81,25 @@ def recovery_runs():
     directories += list((ROOT / cfg['campaign']).glob('runs/*/connected-smoke-*'))
     directories += list((ROOT / cfg['jobs']).glob('*/runs/connected-smoke-*'))
     result = []
+    unresolved = []
+    for journal in journal_paths():
+        try:
+            namespace = read_json(journal).get('namespace', '')
+            if namespace:
+                unresolved.append(namespace.rsplit('-', 1)[-1])
+        except (ValueError, OSError):
+            unresolved.append('')
     for folder in set(directories):
         path = folder / 'result.json'
         if path.is_file():
             try:
                 row = read_json(path)
-                result.append({'id': folder.name, 'folder': folder, 'modified': path.stat().st_mtime, **row})
+                item = {'id': folder.name, 'folder': folder, 'modified': path.stat().st_mtime, **row}
+                token = folder.name.rsplit('-', 1)[-1]
+                if token and token in unresolved:
+                    item['cleanup'] = 'unverified_safety_journal'
+                    item['cleanup_reason'] = 'An active session journal remains; cleanup could not be confirmed.'
+                result.append(item)
             except (ValueError, OSError):
                 result.append({'id': folder.name, 'folder': folder, 'modified': path.stat().st_mtime,
                                'case': 'unknown', 'status': 'unreadable_result', 'cleanup': 'unknown'})

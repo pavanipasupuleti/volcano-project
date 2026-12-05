@@ -141,6 +141,8 @@ def show_run(run):
     st.caption('Recorded run · ' + run['id'])
     metrics([('Outcome',human(run['status'])),('Actions',run.get('action_count','—')),
              ('Workflow',sec(run.get('elapsed_seconds'))),('Cleanup',human(run.get('cleanup','unknown')))])
+    if run.get('cleanup_reason'):
+        st.warning(run['cleanup_reason'])
     frames=api.recovery_frames(run['folder'])
     if not frames:
         st.info('No workflow observations were written for this run.')
@@ -356,12 +358,19 @@ elif page=='Recovery':
 elif page=='Experiments':
     study=st.selectbox('Experiment',['Diagnosis benchmark','Repair policy comparison','Recovery timing'])
     m,t=api.experiments()
-    labels={'message_baseline':'Message rules','structural':'Structural diagnosis','without_reservations':'Without reservation accounting','without_selectors_taints':'Without eligibility checks'}
+    labels={'message_baseline':'Message-only baseline','structural':'Structural diagnosis','without_reservations':'Without resource reservations','without_selectors_taints':'Without selector and taint checks'}
     if study=='Diagnosis benchmark':
-        st.caption('Snapshot v3 · exact-set scoring')
-        rows=[{'Method':labels.get(k,human(k)),'Correct':v['total']['exact_correct'],'Cases':v['total']['runs'],'Exact-set accuracy':v['total']['exact_accuracy'],
-               'Precision':v['multilabel']['micro']['precision'],'Recall':v['multilabel']['micro']['recall'],'F1':v['multilabel']['micro']['f1']} for k,v in m['diagnosis'].items()]
-        df=pd.DataFrame(rows); st.bar_chart(df.set_index('Method')['Exact-set accuracy'],color='#3778f6',horizontal=True); st.dataframe(df,hide_index=True,width='stretch')
+        st.caption('All methods are scored on the same held-out snapshots with known causes. Exact-set accuracy means every predicted cause must match the full answer set.')
+        rows=[{'Method':labels.get(k,human(k)),'Exact matches':v['total']['exact_correct'],'Scored cases':v['total']['runs'],
+               'Exact-set accuracy (%)':round(100*v['total']['exact_accuracy'],1),
+               'Cause precision (%)':round(100*v['multilabel']['micro']['precision'],1),
+               'Cause recall (%)':round(100*v['multilabel']['micro']['recall'],1),
+               'Cause F1 (%)':round(100*v['multilabel']['micro']['f1'],1)} for k,v in m['diagnosis'].items()]
+        df=pd.DataFrame(rows)
+        st.bar_chart(df.set_index('Method')['Exact-set accuracy (%)'],color='#111827',horizontal=True)
+        st.dataframe(df,hide_index=True,width='stretch')
+        with st.expander('What do the method names mean?'):
+            st.markdown('- **Message-only baseline:** predicts from scheduler message text.\n- **Structural diagnosis:** uses the collected scheduling evidence and supported checks.\n- **Without resource reservations:** removes occupied-capacity accounting.\n- **Without selector and taint checks:** removes node eligibility checks for selectors and taints.')
     elif study=='Repair policy comparison':
         st.caption('Snapshot v3 · modeled placement outcomes')
         labels={'no_action':'Untreated workloads','fixed_one_node':'Single-node policy','evidence_driven':'Constraint-aware policy'}

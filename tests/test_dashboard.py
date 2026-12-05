@@ -32,6 +32,23 @@ class DashboardTests(unittest.TestCase):
             with self.assertRaises(ValueError): api.start_recovery('mixed; anything')
             process.assert_not_called()
 
+    def test_active_journal_overrides_recorded_cleanup_success(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            run=root/'outputs'/'connected-smoke-f9181da58c16'
+            run.mkdir(parents=True)
+            (run/'result.json').write_text(json.dumps({
+                'case':'cpu','status':'execution_failure','cleanup':'verified'}))
+            safety=root/'outputs'/'experiment-safety'
+            safety.mkdir()
+            (safety/'owner.active.json').write_text(json.dumps({
+                'namespace':'recovery-smoke-f9181da58c16'}))
+            with patch.object(api,'ROOT',root),patch.object(api,'settings',return_value={
+                'campaign':'outputs/campaign','jobs':'outputs/dashboard-runs'}):
+                row=api.recovery_runs()[0]
+            self.assertEqual(row['cleanup'],'unverified_safety_journal')
+            self.assertIn('could not be confirmed',row['cleanup_reason'])
+
     def test_blocking_journal_prevents_launch(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);(root/'LIVE_EXPERIMENTS_PAUSED').touch()
