@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "enabled": false,
+  "context": "kind-volcano-project",
+  "allowed_action": "remove_owned_test_taint",
+  "max_actions": 1
+}

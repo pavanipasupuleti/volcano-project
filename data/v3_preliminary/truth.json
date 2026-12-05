@@ -1,0 +1,582 @@
+[
+  {
+    "run_id": "v3-7d81bb08d0dc",
+    "family": "cpu",
+    "variant": 0,
+    "causes": [
+      "insufficient_cpu"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 2,
+    "reserved_cpu_m_per_node": 400,
+    "reserved_memory_bytes_per_node": 268435456,
+    "concurrent_tenant": false,
+    "message_treatment": "provided",
+    "oracle": "Construction constraints and independent occupied-capacity arithmetic; not diagnoser output"
+  },
+  {
+    "run_id": "v3-5a48020173e0",
+    "family": "cpu",
+    "variant": 1,
+    "causes": [
+      "insufficient_cpu"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 3,
+    "reserved_cpu_m_per_node": 900,
+    "reserved_memory_bytes_per_node": 536870912,
+    "concurrent_tenant": false,
+    "message_treatment": "provided",
+    "oracle": "Construction constraints and independent occupied-capacity arithmetic; not diagnoser output"
+  },
+  {
+    "run_id": "v3-34401534f73a",
+    "family": "cpu",
+    "variant": 2,
+    "causes": [
+      "insufficient_cpu"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 2,
+    "reserved_cpu_m_per_node": 400,
+    "reserved_memory_bytes_per_node": 268435456,
+    "concurrent_tenant": false,
+    "message_treatment": "withheld",
+    "oracle": "Construction constraints and independent occupied-capacity arithmetic; not diagnoser output"
+  },
+  {
+    "run_id": "v3-2c21c51a1990",
+    "family": "cpu",
+    "variant": 3,
+    "causes": [
+      "insufficient_cpu"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 3,
+    "reserved_cpu_m_per_node": 900,
+    "reserved_memory_bytes_per_node": 536870912,
+    "concurrent_tenant": true,
+    "message_treatment": "withheld",
+    "oracle": "Construction constraints and independent occupied-capacity arithmetic; not diagnoser output"
+  },
+  {
+    "run_id": "v3-fd9c19a06ba0",
+    "family": "memory",
+    "variant": 0,
+    "causes": [
+      "insufficient_memory"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 2,
+    "reserved_cpu_m_per_node": 400,
+    "reserved_memory_bytes_per_node": 268435456,
+    "concurrent_tenant": false,
+    "message_treatment": "provided",
+    "oracle": "Construction constraints and independent occupied-capacity arithmetic; not diagnoser output"
+  },
+  {
+    "run_id": "v3-d57b87280717",
+    "family": "memory",
+    "variant": 1,
+    "causes": [
+      "insufficient_memory"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 3,
+    "reserved_cpu_m_per_node": 900,
+    "reserved_memory_bytes_per_node": 536870912,
+    "concurrent_tenant": false,
+    "message_treatment": "provided",
+    "oracle": "Construction constraints and independent occupied-capacity arithmetic; not diagnoser output"
+  },
+  {
+    "run_id": "v3-34268f6d470d",
+    "family": "memory",
+    "variant": 2,
+    "causes": [
+      "insufficient_memory"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 2,
+    "reserved_cpu_m_per_node": 400,
+    "reserved_memory_bytes_per_node": 268435456,
+    "concurrent_tenant": false,
+    "message_treatment": "withheld",
+    "oracle": "Construction constraints and independent occupied-capacity arithmetic; not diagnoser output"
+  },
+  {
+    "run_id": "v3-2d075f3f9a0c",
+    "family": "memory",
+    "variant": 3,
+    "causes": [
+      "insufficient_memory"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 3,
+    "reserved_cpu_m_per_node": 900,
+    "reserved_memory_bytes_per_node": 536870912,
+    "concurrent_tenant": true,
+    "message_treatment": "withheld",
+    "oracle": "Construction constraints and independent occupied-capacity arithmetic; not diagnoser output"
+  },
+  {
+    "run_id": "v3-a4848d2ab540",
+    "family": "selector",
+    "variant": 0,
+    "causes": [
+      "node_selector_mismatch"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 2,
+    "reserved_cpu_m_per_node": 400,
+    "reserved_memory_bytes_per_node": 268435456,
+    "concurrent_tenant": false,
+    "message_treatment": "provided",
+    "oracle": "Construction constraints and independent occupied-capacity arithmetic; not diagnoser output"
+  },
+  {
+    "run_id": "v3-e15d55dc1ef1",
+    "family": "selector",
+    "variant": 1,
+    "causes": [
+      "node_selector_mismatch"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 3,
+    "reserved_cpu_m_per_node": 900,
+    "reserved_memory_bytes_per_node": 536870912,
+    "concurrent_tenant": false,
+    "message_treatment": "provided",
+    "oracle": "Construction constraints and independent occupied-capacity arithmetic; not diagnoser output"
+  },
+  {
+    "run_id": "v3-5f270563b46b",
+    "family": "selector",
+    "variant": 2,
+    "causes": [
+      "node_selector_mismatch"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 2,
+    "reserved_cpu_m_per_node": 400,
+    "reserved_memory_bytes_per_node": 268435456,
+    "concurrent_tenant": false,
+    "message_treatment": "withheld",
+    "oracle": "Construction constraints and independent occupied-capacity arithmetic; not diagnoser output"
+  },
+  {
+    "run_id": "v3-1376a0aa0120",
+    "family": "selector",
+    "variant": 3,
+    "causes": [
+      "node_selector_mismatch"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 3,
+    "reserved_cpu_m_per_node": 900,
+    "reserved_memory_bytes_per_node": 536870912,
+    "concurrent_tenant": true,
+    "message_treatment": "withheld",
+    "oracle": "Construction constraints and independent occupied-capacity arithmetic; not diagnoser output"
+  },
+  {
+    "run_id": "v3-97cfe49ba9ed",
+    "family": "taint",
+    "variant": 0,
+    "causes": [
+      "untolerated_taint"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 2,
+    "reserved_cpu_m_per_node": 400,
+    "reserved_memory_bytes_per_node": 268435456,
+    "concurrent_tenant": false,
+    "message_treatment": "provided",
+    "oracle": "Construction constraints and independent occupied-capacity arithmetic; not diagnoser output"
+  },
+  {
+    "run_id": "v3-5f3df8a8802f",
+    "family": "taint",
+    "variant": 1,
+    "causes": [
+      "untolerated_taint"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 3,
+    "reserved_cpu_m_per_node": 900,
+    "reserved_memory_bytes_per_node": 536870912,
+    "concurrent_tenant": false,
+    "message_treatment": "provided",
+    "oracle": "Construction constraints and independent occupied-capacity arithmetic; not diagnoser output"
+  },
+  {
+    "run_id": "v3-e4ff2e606442",
+    "family": "taint",
+    "variant": 2,
+    "causes": [
+      "untolerated_taint"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 2,
+    "reserved_cpu_m_per_node": 400,
+    "reserved_memory_bytes_per_node": 268435456,
+    "concurrent_tenant": false,
+    "message_treatment": "withheld",
+    "oracle": "Construction constraints and independent occupied-capacity arithmetic; not diagnoser output"
+  },
+  {
+    "run_id": "v3-f028b0ecd31f",
+    "family": "taint",
+    "variant": 3,
+    "causes": [
+      "untolerated_taint"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 3,
+    "reserved_cpu_m_per_node": 900,
+    "reserved_memory_bytes_per_node": 536870912,
+    "concurrent_tenant": true,
+    "message_treatment": "withheld",
+    "oracle": "Construction constraints and independent occupied-capacity arithmetic; not diagnoser output"
+  },
+  {
+    "run_id": "v3-96f660890d93",
+    "family": "gang",
+    "variant": 0,
+    "causes": [
+      "gang_min_available"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 2,
+    "reserved_cpu_m_per_node": 500,
+    "reserved_memory_bytes_per_node": 268435456,
+    "concurrent_tenant": false,
+    "message_treatment": "provided",
+    "oracle": "Construction constraints and independent occupied-capacity arithmetic; not diagnoser output"
+  },
+  {
+    "run_id": "v3-77a3021be31f",
+    "family": "gang",
+    "variant": 1,
+    "causes": [
+      "gang_min_available"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 3,
+    "reserved_cpu_m_per_node": 500,
+    "reserved_memory_bytes_per_node": 536870912,
+    "concurrent_tenant": false,
+    "message_treatment": "provided",
+    "oracle": "Construction constraints and independent occupied-capacity arithmetic; not diagnoser output"
+  },
+  {
+    "run_id": "v3-8d43802afab2",
+    "family": "gang",
+    "variant": 2,
+    "causes": [
+      "gang_min_available"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 2,
+    "reserved_cpu_m_per_node": 500,
+    "reserved_memory_bytes_per_node": 268435456,
+    "concurrent_tenant": false,
+    "message_treatment": "withheld",
+    "oracle": "Construction constraints and independent occupied-capacity arithmetic; not diagnoser output"
+  },
+  {
+    "run_id": "v3-6625f578d8ed",
+    "family": "gang",
+    "variant": 3,
+    "causes": [
+      "gang_min_available"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 3,
+    "reserved_cpu_m_per_node": 500,
+    "reserved_memory_bytes_per_node": 536870912,
+    "concurrent_tenant": true,
+    "message_treatment": "withheld",
+    "oracle": "Construction constraints and independent occupied-capacity arithmetic; not diagnoser output"
+  },
+  {
+    "run_id": "v3-00a1323b0ef9",
+    "family": "mixed",
+    "variant": 0,
+    "causes": [
+      "insufficient_cpu",
+      "untolerated_taint"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 2,
+    "reserved_cpu_m_per_node": 400,
+    "reserved_memory_bytes_per_node": 268435456,
+    "concurrent_tenant": false,
+    "message_treatment": "provided",
+    "oracle": "Construction constraints and independent occupied-capacity arithmetic; not diagnoser output"
+  },
+  {
+    "run_id": "v3-4bfa90acc7a9",
+    "family": "mixed",
+    "variant": 1,
+    "causes": [
+      "insufficient_cpu",
+      "untolerated_taint"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 3,
+    "reserved_cpu_m_per_node": 900,
+    "reserved_memory_bytes_per_node": 536870912,
+    "concurrent_tenant": false,
+    "message_treatment": "provided",
+    "oracle": "Construction constraints and independent occupied-capacity arithmetic; not diagnoser output"
+  },
+  {
+    "run_id": "v3-449ce47be022",
+    "family": "mixed",
+    "variant": 2,
+    "causes": [
+      "insufficient_cpu",
+      "untolerated_taint"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 2,
+    "reserved_cpu_m_per_node": 400,
+    "reserved_memory_bytes_per_node": 268435456,
+    "concurrent_tenant": false,
+    "message_treatment": "withheld",
+    "oracle": "Construction constraints and independent occupied-capacity arithmetic; not diagnoser output"
+  },
+  {
+    "run_id": "v3-29aac8f1b0e4",
+    "family": "mixed",
+    "variant": 3,
+    "causes": [
+      "insufficient_cpu",
+      "untolerated_taint"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 3,
+    "reserved_cpu_m_per_node": 900,
+    "reserved_memory_bytes_per_node": 536870912,
+    "concurrent_tenant": true,
+    "message_treatment": "withheld",
+    "oracle": "Construction constraints and independent occupied-capacity arithmetic; not diagnoser output"
+  },
+  {
+    "run_id": "v3-0b867fc5fb8e",
+    "family": "healthy",
+    "variant": 0,
+    "causes": [
+      "healthy"
+    ],
+    "expected_state": "healthy",
+    "score_causes": true,
+    "recovery_eligible": false,
+    "nodes": 2,
+    "reserved_cpu_m_per_node": 400,
+    "reserved_memory_bytes_per_node": 268435456,
+    "concurrent_tenant": false,
+    "message_treatment": "provided",
+    "oracle": "Construction constraints and independent occupied-capacity arithmetic; not diagnoser output"
+  },
+  {
+    "run_id": "v3-b57592b043d3",
+    "family": "healthy",
+    "variant": 1,
+    "causes": [
+      "healthy"
+    ],
+    "expected_state": "healthy",
+    "score_causes": true,
+    "recovery_eligible": false,
+    "nodes": 3,
+    "reserved_cpu_m_per_node": 900,
+    "reserved_memory_bytes_per_node": 536870912,
+    "concurrent_tenant": false,
+    "message_treatment": "provided",
+    "oracle": "Construction constraints and independent occupied-capacity arithmetic; not diagnoser output"
+  },
+  {
+    "run_id": "v3-1405332b333c",
+    "family": "healthy",
+    "variant": 2,
+    "causes": [
+      "healthy"
+    ],
+    "expected_state": "healthy",
+    "score_causes": true,
+    "recovery_eligible": false,
+    "nodes": 2,
+    "reserved_cpu_m_per_node": 400,
+    "reserved_memory_bytes_per_node": 268435456,
+    "concurrent_tenant": false,
+    "message_treatment": "withheld",
+    "oracle": "Construction constraints and independent occupied-capacity arithmetic; not diagnoser output"
+  },
+  {
+    "run_id": "v3-0463fc6ae0e5",
+    "family": "healthy",
+    "variant": 3,
+    "causes": [
+      "healthy"
+    ],
+    "expected_state": "healthy",
+    "score_causes": true,
+    "recovery_eligible": false,
+    "nodes": 3,
+    "reserved_cpu_m_per_node": 900,
+    "reserved_memory_bytes_per_node": 536870912,
+    "concurrent_tenant": true,
+    "message_treatment": "withheld",
+    "oracle": "Construction constraints and independent occupied-capacity arithmetic; not diagnoser output"
+  },
+  {
+    "run_id": "v3-d960eed966b0",
+    "family": "unsupported",
+    "variant": 0,
+    "causes": [],
+    "expected_state": "refused",
+    "score_causes": false,
+    "recovery_eligible": false,
+    "nodes": 2,
+    "reserved_cpu_m_per_node": 400,
+    "reserved_memory_bytes_per_node": 268435456,
+    "concurrent_tenant": false,
+    "message_treatment": "provided",
+    "oracle": "Construction constraints and independent occupied-capacity arithmetic; not diagnoser output"
+  },
+  {
+    "run_id": "v3-fc13f52b1617",
+    "family": "unsupported",
+    "variant": 1,
+    "causes": [],
+    "expected_state": "refused",
+    "score_causes": false,
+    "recovery_eligible": false,
+    "nodes": 3,
+    "reserved_cpu_m_per_node": 900,
+    "reserved_memory_bytes_per_node": 536870912,
+    "concurrent_tenant": false,
+    "message_treatment": "provided",
+    "oracle": "Construction constraints and independent occupied-capacity arithmetic; not diagnoser output"
+  },
+  {
+    "run_id": "v3-935e435354c1",
+    "family": "unsupported",
+    "variant": 2,
+    "causes": [],
+    "expected_state": "refused",
+    "score_causes": false,
+    "recovery_eligible": false,
+    "nodes": 2,
+    "reserved_cpu_m_per_node": 400,
+    "reserved_memory_bytes_per_node": 268435456,
+    "concurrent_tenant": false,
+    "message_treatment": "withheld",
+    "oracle": "Construction constraints and independent occupied-capacity arithmetic; not diagnoser output"
+  },
+  {
+    "run_id": "v3-300596f26acb",
+    "family": "unsupported",
+    "variant": 3,
+    "causes": [],
+    "expected_state": "refused",
+    "score_causes": false,
+    "recovery_eligible": false,
+    "nodes": 3,
+    "reserved_cpu_m_per_node": 900,
+    "reserved_memory_bytes_per_node": 536870912,
+    "concurrent_tenant": true,
+    "message_treatment": "withheld",
+    "oracle": "Construction constraints and independent occupied-capacity arithmetic; not diagnoser output"
+  },
+  {
+    "run_id": "v3-33ce63141804",
+    "family": "stale",
+    "causes": [],
+    "expected_state": "refused",
+    "score_causes": false,
+    "recovery_eligible": false,
+    "message_treatment": "withheld",
+    "oracle": "Explicit synthetic observation-failure or transient-state construction"
+  },
+  {
+    "run_id": "v3-8ac69b6f2b16",
+    "family": "api_failure",
+    "causes": [],
+    "expected_state": "refused",
+    "score_causes": false,
+    "recovery_eligible": false,
+    "message_treatment": "withheld",
+    "oracle": "Explicit synthetic observation-failure or transient-state construction"
+  },
+  {
+    "run_id": "v3-c5a6fa50595d",
+    "family": "delayed_assignment",
+    "causes": [],
+    "expected_state": "waiting",
+    "score_causes": false,
+    "recovery_eligible": false,
+    "message_treatment": "withheld",
+    "oracle": "Explicit synthetic observation-failure or transient-state construction"
+  },
+  {
+    "run_id": "v3-21ed388b6bc5",
+    "family": "node_not_ready",
+    "causes": [],
+    "expected_state": "waiting",
+    "score_causes": false,
+    "recovery_eligible": false,
+    "message_treatment": "withheld",
+    "oracle": "Explicit synthetic observation-failure or transient-state construction"
+  }
+]

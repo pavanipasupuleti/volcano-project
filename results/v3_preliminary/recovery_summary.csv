@@ -1,0 +1,4 @@
+method,blocked_cases,modeled_feasible,modeled_infeasible,refused,budget_exhausted,modeled_feasibility_rate
+no_action,24,0,24,0,0,0.0
+fixed_one_node,24,11,13,0,0,0.4583333333333333
+evidence_driven,24,19,0,5,0,0.7916666666666666

@@ -1,0 +1,4 @@
+# Direct dependencies for the unified dashboard; validated with Python 3.12.
+streamlit==1.65.0
+pandas==3.0.6
+PyYAML==6.0.3

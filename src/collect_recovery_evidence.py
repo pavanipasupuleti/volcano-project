@@ -3,6 +3,7 @@ import argparse
 import datetime as dt
 import json
 from pathlib import Path
+from time import monotonic
 
 from kube import kubectl_json
 from execution_scope import ExecutionScope
@@ -14,18 +15,27 @@ def timestamp():
     return dt.datetime.now(dt.timezone.utc).isoformat()
 
 
-def collect(namespace="default", job_name=None):
+def collect(namespace="default", job_name=None, *, deadline=None):
     """Collect sequential observations, not an atomic cluster snapshot."""
     started = timestamp()
 
     scope = ExecutionScope(PROJECT_CONTEXT, namespace)
 
     def read(*args, cluster_scoped=False, all_namespaces=False):
+        options = {}
+        request_timeout = "20s"
+        if deadline is not None:
+            remaining = deadline - monotonic()
+            if remaining <= 0:
+                raise TimeoutError("Evidence collection budget exhausted")
+            options["timeout"] = min(20, remaining)
+            request_timeout = f"{options['timeout']:.3f}s"
         return kubectl_json(
-            "get", *args, "--request-timeout=20s",
+            "get", *args, "--request-timeout=" + request_timeout,
             scope=scope,
             cluster_scoped=cluster_scoped,
             all_namespaces=all_namespaces,
+            **options,
         )
 
     job_before = None

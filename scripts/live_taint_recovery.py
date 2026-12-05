@@ -41,7 +41,7 @@ def removal_patch(node, uid, experiment, run, pool_key, fault):
     ]
 
 
-def main(*, smoke_session=None):
+def main(*, smoke_session=None, use_workflow=False):
     # A supervised single smoke run may retain the global pause. It must use
     # the actual active recovery session, never a boolean/environment bypass.
     if smoke_session is not None:
@@ -51,6 +51,8 @@ def main(*, smoke_session=None):
                 "Smoke test requires the active recovery session")
     if smoke_session is None and (Path(__file__).resolve().parents[1] / "LIVE_EXPERIMENTS_PAUSED").exists():
         raise RuntimeError("Live experiments are paused pending safety review")
+    require(not use_workflow or smoke_session is not None,
+            "Workflow smoke requires an explicit active smoke session")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--execute", action="store_true")
     args = parser.parse_args()
@@ -141,25 +143,47 @@ def main(*, smoke_session=None):
         save(output, "analysis-before.json", analysis)
         require(analysis["all_remaining"]["status"] == "infeasible", "Blockage not established")
 
-        model = deepcopy(before)
-        target = next(n for n in model["nodes"]["items"] if n["metadata"]["name"] == node_name)
-        patch = removal_patch(target, node_uid, experiment, run, pool_key, fault)
-        index = int(patch[-1]["path"].split("/")[-1])
-        target["spec"]["taints"].pop(index)
-        predicted = analyze_job(model)
-        require(predicted["all_remaining"]["status"] == "feasible",
-                "Removing the owned taint alone does not enable placement")
-        save(output, "plan.json", {"action": "remove_owned_test_taint", "node_uid": node_uid,
-             "taint": fault, "predicted_analysis": predicted})
-        # Recheck current job spec and node before the UID/RV-guarded mutation.
-        fresh_job = get("jobs.batch.volcano.sh", job_name, namespace)
-        require(fresh_job["metadata"]["uid"] == job["metadata"]["uid"]
-                and fresh_job["spec"] == before["job"]["spec"], "Job changed")
-        current = get("nodes", node_name)
-        patch = removal_patch(current, node_uid, experiment, run, pool_key, fault)
         started = time.monotonic()
-        command("patch", "node", node_name, "--type=json", "-p", json.dumps(patch))
+        if use_workflow:
+            from recover_owned_taint import workflow
+            ownership = json.loads((output / "taint-ownership.json").read_text())
 
+            def apply_selected(action, patch, deadline):
+                remaining = deadline - time.monotonic()
+                require(remaining > 0, "Action budget exhausted")
+                return smoke_session.command(
+                    "patch", "node", action["node"], "--type=json",
+                    "-p", json.dumps(patch), cluster_scoped=True,
+                    timeout=min(20, remaining),
+                )
+
+            result = workflow(
+                lambda deadline: collect(namespace, job_name, deadline=deadline),
+                apply_selected, ownership, policy, output / "workflow", execute=True,
+            )
+            summary["workflow"] = result
+            require(result["status"] == "successful_repair"
+                    and result["action_count"] == 1,
+                    "Workflow did not verify one successful repair; inspect workflow evidence")
+        else:
+            model = deepcopy(before)
+            target = next(n for n in model["nodes"]["items"] if n["metadata"]["name"] == node_name)
+            patch = removal_patch(target, node_uid, experiment, run, pool_key, fault)
+            index = int(patch[-1]["path"].split("/")[-1])
+            target["spec"]["taints"].pop(index)
+            predicted = analyze_job(model)
+            require(predicted["all_remaining"]["status"] == "feasible",
+                    "Removing the owned taint alone does not enable placement")
+            save(output, "plan.json", {"action": "remove_owned_test_taint", "node_uid": node_uid,
+                 "taint": fault, "predicted_analysis": predicted})
+            # Recheck current job spec and node before the UID/RV-guarded mutation.
+            fresh_job = get("jobs.batch.volcano.sh", job_name, namespace)
+            require(fresh_job["metadata"]["uid"] == job["metadata"]["uid"]
+                    and fresh_job["spec"] == before["job"]["spec"], "Job changed")
+            current = get("nodes", node_name)
+            patch = removal_patch(current, node_uid, experiment, run, pool_key, fault)
+            started = time.monotonic()
+            command("patch", "node", node_name, "--type=json", "-p", json.dumps(patch))
         def scheduled():
             after = collect(namespace, job_name)
             save(output, "after.json", after)
@@ -178,7 +202,8 @@ def main(*, smoke_session=None):
 
         wait_for(scheduled, 30, "No assignment observed within 30 seconds")
         summary["scheduled"] = True
-        summary["taint_patch_to_assignment_seconds"] = round(time.monotonic() - started, 3)
+        summary["workflow_to_assignment_verification_seconds" if use_workflow
+                else "taint_patch_to_assignment_seconds"] = round(time.monotonic() - started, 3)
         save(output, "events-after.json", json.loads(command("get", "events", "-n", namespace, "-o", "json")))
     except (Exception, KeyboardInterrupt) as error:
         summary["error"] = f"{type(error).__name__}: {error}"

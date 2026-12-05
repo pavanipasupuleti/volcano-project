@@ -1,0 +1,22 @@
+[
+  {
+    "node": "node-0",
+    "uid": "v3-e4ff2e606442-node-0",
+    "taint": {
+      "key": "injected/fault",
+      "value": "true",
+      "effect": "NoSchedule"
+    },
+    "added_by": "owner-v3-e4ff2e606442"
+  },
+  {
+    "node": "node-1",
+    "uid": "v3-e4ff2e606442-node-1",
+    "taint": {
+      "key": "injected/fault",
+      "value": "true",
+      "effect": "NoSchedule"
+    },
+    "added_by": "owner-v3-e4ff2e606442"
+  }
+]

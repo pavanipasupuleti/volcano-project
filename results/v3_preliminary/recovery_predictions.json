@@ -1,0 +1,2017 @@
+{
+  "no_action": {
+    "v3-7d81bb08d0dc": {
+      "status": "modeled_infeasible",
+      "actions": [],
+      "live_execution": false
+    },
+    "v3-5a48020173e0": {
+      "status": "modeled_infeasible",
+      "actions": [],
+      "live_execution": false
+    },
+    "v3-34401534f73a": {
+      "status": "modeled_infeasible",
+      "actions": [],
+      "live_execution": false
+    },
+    "v3-2c21c51a1990": {
+      "status": "modeled_infeasible",
+      "actions": [],
+      "live_execution": false
+    },
+    "v3-fd9c19a06ba0": {
+      "status": "modeled_infeasible",
+      "actions": [],
+      "live_execution": false
+    },
+    "v3-d57b87280717": {
+      "status": "modeled_infeasible",
+      "actions": [],
+      "live_execution": false
+    },
+    "v3-34268f6d470d": {
+      "status": "modeled_infeasible",
+      "actions": [],
+      "live_execution": false
+    },
+    "v3-2d075f3f9a0c": {
+      "status": "modeled_infeasible",
+      "actions": [],
+      "live_execution": false
+    },
+    "v3-a4848d2ab540": {
+      "status": "modeled_infeasible",
+      "actions": [],
+      "live_execution": false
+    },
+    "v3-e15d55dc1ef1": {
+      "status": "modeled_infeasible",
+      "actions": [],
+      "live_execution": false
+    },
+    "v3-5f270563b46b": {
+      "status": "modeled_infeasible",
+      "actions": [],
+      "live_execution": false
+    },
+    "v3-1376a0aa0120": {
+      "status": "modeled_infeasible",
+      "actions": [],
+      "live_execution": false
+    },
+    "v3-97cfe49ba9ed": {
+      "status": "modeled_infeasible",
+      "actions": [],
+      "live_execution": false
+    },
+    "v3-5f3df8a8802f": {
+      "status": "modeled_infeasible",
+      "actions": [],
+      "live_execution": false
+    },
+    "v3-e4ff2e606442": {
+      "status": "modeled_infeasible",
+      "actions": [],
+      "live_execution": false
+    },
+    "v3-f028b0ecd31f": {
+      "status": "modeled_infeasible",
+      "actions": [],
+      "live_execution": false
+    },
+    "v3-96f660890d93": {
+      "status": "modeled_infeasible",
+      "actions": [],
+      "live_execution": false
+    },
+    "v3-77a3021be31f": {
+      "status": "modeled_infeasible",
+      "actions": [],
+      "live_execution": false
+    },
+    "v3-8d43802afab2": {
+      "status": "modeled_infeasible",
+      "actions": [],
+      "live_execution": false
+    },
+    "v3-6625f578d8ed": {
+      "status": "modeled_infeasible",
+      "actions": [],
+      "live_execution": false
+    },
+    "v3-00a1323b0ef9": {
+      "status": "modeled_infeasible",
+      "actions": [],
+      "live_execution": false
+    },
+    "v3-4bfa90acc7a9": {
+      "status": "modeled_infeasible",
+      "actions": [],
+      "live_execution": false
+    },
+    "v3-449ce47be022": {
+      "status": "modeled_infeasible",
+      "actions": [],
+      "live_execution": false
+    },
+    "v3-29aac8f1b0e4": {
+      "status": "modeled_infeasible",
+      "actions": [],
+      "live_execution": false
+    },
+    "v3-0b867fc5fb8e": {
+      "status": "modeled_feasible",
+      "actions": [],
+      "live_execution": false,
+      "initially_feasible": true
+    },
+    "v3-b57592b043d3": {
+      "status": "modeled_feasible",
+      "actions": [],
+      "live_execution": false,
+      "initially_feasible": true
+    },
+    "v3-1405332b333c": {
+      "status": "modeled_feasible",
+      "actions": [],
+      "live_execution": false,
+      "initially_feasible": true
+    },
+    "v3-0463fc6ae0e5": {
+      "status": "modeled_feasible",
+      "actions": [],
+      "live_execution": false,
+      "initially_feasible": true
+    },
+    "v3-d960eed966b0": {
+      "status": "modeled_infeasible",
+      "actions": [],
+      "live_execution": false
+    },
+    "v3-fc13f52b1617": {
+      "status": "modeled_infeasible",
+      "actions": [],
+      "live_execution": false
+    },
+    "v3-935e435354c1": {
+      "status": "modeled_infeasible",
+      "actions": [],
+      "live_execution": false
+    },
+    "v3-300596f26acb": {
+      "status": "modeled_infeasible",
+      "actions": [],
+      "live_execution": false
+    },
+    "v3-33ce63141804": {
+      "status": "modeled_feasible",
+      "actions": [],
+      "live_execution": false,
+      "initially_feasible": true
+    },
+    "v3-8ac69b6f2b16": {
+      "status": "modeled_feasible",
+      "actions": [],
+      "live_execution": false,
+      "initially_feasible": true
+    },
+    "v3-c5a6fa50595d": {
+      "status": "modeled_feasible",
+      "actions": [],
+      "live_execution": false,
+      "initially_feasible": true
+    },
+    "v3-21ed388b6bc5": {
+      "status": "modeled_infeasible",
+      "actions": [],
+      "live_execution": false
+    }
+  },
+  "fixed_one_node": {
+    "v3-7d81bb08d0dc": {
+      "status": "modeled_feasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "configuration": "fixed_4CPU_8Gi"
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-5a48020173e0": {
+      "status": "modeled_infeasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "configuration": "fixed_4CPU_8Gi"
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-34401534f73a": {
+      "status": "modeled_feasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "configuration": "fixed_4CPU_8Gi"
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-2c21c51a1990": {
+      "status": "modeled_feasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "configuration": "fixed_4CPU_8Gi"
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-fd9c19a06ba0": {
+      "status": "modeled_feasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "configuration": "fixed_4CPU_8Gi"
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-d57b87280717": {
+      "status": "modeled_feasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "configuration": "fixed_4CPU_8Gi"
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-34268f6d470d": {
+      "status": "modeled_feasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "configuration": "fixed_4CPU_8Gi"
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-2d075f3f9a0c": {
+      "status": "modeled_feasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "configuration": "fixed_4CPU_8Gi"
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-a4848d2ab540": {
+      "status": "modeled_infeasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "configuration": "fixed_4CPU_8Gi"
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-e15d55dc1ef1": {
+      "status": "modeled_infeasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "configuration": "fixed_4CPU_8Gi"
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-5f270563b46b": {
+      "status": "modeled_infeasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "configuration": "fixed_4CPU_8Gi"
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-1376a0aa0120": {
+      "status": "modeled_infeasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "configuration": "fixed_4CPU_8Gi"
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-97cfe49ba9ed": {
+      "status": "modeled_infeasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "configuration": "fixed_4CPU_8Gi"
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-5f3df8a8802f": {
+      "status": "modeled_infeasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "configuration": "fixed_4CPU_8Gi"
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-e4ff2e606442": {
+      "status": "modeled_infeasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "configuration": "fixed_4CPU_8Gi"
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-f028b0ecd31f": {
+      "status": "modeled_infeasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "configuration": "fixed_4CPU_8Gi"
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-96f660890d93": {
+      "status": "modeled_feasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "configuration": "fixed_4CPU_8Gi"
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-77a3021be31f": {
+      "status": "modeled_feasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "configuration": "fixed_4CPU_8Gi"
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-8d43802afab2": {
+      "status": "modeled_feasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "configuration": "fixed_4CPU_8Gi"
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-6625f578d8ed": {
+      "status": "modeled_feasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "configuration": "fixed_4CPU_8Gi"
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-00a1323b0ef9": {
+      "status": "modeled_infeasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "configuration": "fixed_4CPU_8Gi"
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-4bfa90acc7a9": {
+      "status": "modeled_infeasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "configuration": "fixed_4CPU_8Gi"
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-449ce47be022": {
+      "status": "modeled_infeasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "configuration": "fixed_4CPU_8Gi"
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-29aac8f1b0e4": {
+      "status": "modeled_infeasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "configuration": "fixed_4CPU_8Gi"
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-0b867fc5fb8e": {
+      "status": "modeled_feasible",
+      "actions": [],
+      "live_execution": false,
+      "initially_feasible": true
+    },
+    "v3-b57592b043d3": {
+      "status": "modeled_feasible",
+      "actions": [],
+      "live_execution": false,
+      "initially_feasible": true
+    },
+    "v3-1405332b333c": {
+      "status": "modeled_feasible",
+      "actions": [],
+      "live_execution": false,
+      "initially_feasible": true
+    },
+    "v3-0463fc6ae0e5": {
+      "status": "modeled_feasible",
+      "actions": [],
+      "live_execution": false,
+      "initially_feasible": true
+    },
+    "v3-d960eed966b0": {
+      "status": "refused",
+      "actions": [],
+      "live_execution": false,
+      "reason": "ValueError: Unsupported placement setting: affinity"
+    },
+    "v3-fc13f52b1617": {
+      "status": "refused",
+      "actions": [],
+      "live_execution": false,
+      "reason": "ValueError: Unsupported placement setting: affinity"
+    },
+    "v3-935e435354c1": {
+      "status": "refused",
+      "actions": [],
+      "live_execution": false,
+      "reason": "ValueError: Unsupported placement setting: affinity"
+    },
+    "v3-300596f26acb": {
+      "status": "refused",
+      "actions": [],
+      "live_execution": false,
+      "reason": "ValueError: Unsupported placement setting: affinity"
+    },
+    "v3-33ce63141804": {
+      "status": "modeled_feasible",
+      "actions": [],
+      "live_execution": false,
+      "initially_feasible": true
+    },
+    "v3-8ac69b6f2b16": {
+      "status": "modeled_feasible",
+      "actions": [],
+      "live_execution": false,
+      "initially_feasible": true
+    },
+    "v3-c5a6fa50595d": {
+      "status": "modeled_feasible",
+      "actions": [],
+      "live_execution": false,
+      "initially_feasible": true
+    },
+    "v3-21ed388b6bc5": {
+      "status": "modeled_feasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "configuration": "fixed_4CPU_8Gi"
+        }
+      ],
+      "live_execution": false
+    }
+  },
+  "evidence_driven": {
+    "v3-7d81bb08d0dc": {
+      "status": "modeled_feasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "experiment": "evaluation",
+          "hypothetical_node": {
+            "apiVersion": "v1",
+            "kind": "Node",
+            "metadata": {
+              "name": "recovery-evaluation-0",
+              "labels": {
+                "type": "kwok",
+                "kubernetes.io/hostname": "recovery-evaluation-0",
+                "kubernetes.io/os": "linux",
+                "recovery.volcano-project/experiment": "evaluation"
+              },
+              "annotations": {
+                "kwok.x-k8s.io/node": "fake"
+              }
+            },
+            "spec": {
+              "taints": [
+                {
+                  "key": "kwok.x-k8s.io/node",
+                  "value": "fake",
+                  "effect": "NoSchedule"
+                }
+              ]
+            },
+            "status": {
+              "capacity": {
+                "cpu": "2200m",
+                "memory": "301989888",
+                "pods": "2"
+              },
+              "allocatable": {
+                "cpu": "2200m",
+                "memory": "301989888",
+                "pods": "2"
+              },
+              "addresses": [
+                {
+                  "type": "Hostname",
+                  "address": "recovery-evaluation-0"
+                }
+              ],
+              "conditions": [
+                {
+                  "type": "Ready",
+                  "status": "True"
+                }
+              ]
+            }
+          },
+          "system_overhead": {
+            "cpu_m": 400,
+            "memory_bytes": 268435456,
+            "pods": 1
+          },
+          "expected_workload_capacity": {
+            "cpu_m": 1800,
+            "memory_bytes": 33554432,
+            "pods": 1
+          },
+          "assumptions": [
+            "Node readiness is assumed for simulation and must be observed later",
+            "System overhead estimate must be verified for this node configuration"
+          ],
+          "overhead_profile": {
+            "resources": {
+              "cpu_m": 400,
+              "memory_bytes": 268435456,
+              "pods": 1
+            },
+            "daemon_uids": [
+              "daemon-uid"
+            ]
+          }
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-5a48020173e0": {
+      "status": "modeled_feasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "experiment": "evaluation",
+          "hypothetical_node": {
+            "apiVersion": "v1",
+            "kind": "Node",
+            "metadata": {
+              "name": "recovery-evaluation-0",
+              "labels": {
+                "type": "kwok",
+                "kubernetes.io/hostname": "recovery-evaluation-0",
+                "kubernetes.io/os": "linux",
+                "recovery.volcano-project/experiment": "evaluation"
+              },
+              "annotations": {
+                "kwok.x-k8s.io/node": "fake"
+              }
+            },
+            "spec": {
+              "taints": [
+                {
+                  "key": "kwok.x-k8s.io/node",
+                  "value": "fake",
+                  "effect": "NoSchedule"
+                }
+              ]
+            },
+            "status": {
+              "capacity": {
+                "cpu": "4200m",
+                "memory": "570425344",
+                "pods": "2"
+              },
+              "allocatable": {
+                "cpu": "4200m",
+                "memory": "570425344",
+                "pods": "2"
+              },
+              "addresses": [
+                {
+                  "type": "Hostname",
+                  "address": "recovery-evaluation-0"
+                }
+              ],
+              "conditions": [
+                {
+                  "type": "Ready",
+                  "status": "True"
+                }
+              ]
+            }
+          },
+          "system_overhead": {
+            "cpu_m": 900,
+            "memory_bytes": 536870912,
+            "pods": 1
+          },
+          "expected_workload_capacity": {
+            "cpu_m": 3300,
+            "memory_bytes": 33554432,
+            "pods": 1
+          },
+          "assumptions": [
+            "Node readiness is assumed for simulation and must be observed later",
+            "System overhead estimate must be verified for this node configuration"
+          ],
+          "overhead_profile": {
+            "resources": {
+              "cpu_m": 900,
+              "memory_bytes": 536870912,
+              "pods": 1
+            },
+            "daemon_uids": [
+              "daemon-uid"
+            ]
+          }
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-34401534f73a": {
+      "status": "modeled_feasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "experiment": "evaluation",
+          "hypothetical_node": {
+            "apiVersion": "v1",
+            "kind": "Node",
+            "metadata": {
+              "name": "recovery-evaluation-0",
+              "labels": {
+                "type": "kwok",
+                "kubernetes.io/hostname": "recovery-evaluation-0",
+                "kubernetes.io/os": "linux",
+                "recovery.volcano-project/experiment": "evaluation"
+              },
+              "annotations": {
+                "kwok.x-k8s.io/node": "fake"
+              }
+            },
+            "spec": {
+              "taints": [
+                {
+                  "key": "kwok.x-k8s.io/node",
+                  "value": "fake",
+                  "effect": "NoSchedule"
+                }
+              ]
+            },
+            "status": {
+              "capacity": {
+                "cpu": "2200m",
+                "memory": "301989888",
+                "pods": "2"
+              },
+              "allocatable": {
+                "cpu": "2200m",
+                "memory": "301989888",
+                "pods": "2"
+              },
+              "addresses": [
+                {
+                  "type": "Hostname",
+                  "address": "recovery-evaluation-0"
+                }
+              ],
+              "conditions": [
+                {
+                  "type": "Ready",
+                  "status": "True"
+                }
+              ]
+            }
+          },
+          "system_overhead": {
+            "cpu_m": 400,
+            "memory_bytes": 268435456,
+            "pods": 1
+          },
+          "expected_workload_capacity": {
+            "cpu_m": 1800,
+            "memory_bytes": 33554432,
+            "pods": 1
+          },
+          "assumptions": [
+            "Node readiness is assumed for simulation and must be observed later",
+            "System overhead estimate must be verified for this node configuration"
+          ],
+          "overhead_profile": {
+            "resources": {
+              "cpu_m": 400,
+              "memory_bytes": 268435456,
+              "pods": 1
+            },
+            "daemon_uids": [
+              "daemon-uid"
+            ]
+          }
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-2c21c51a1990": {
+      "status": "refused",
+      "actions": [],
+      "live_execution": false,
+      "reason": "ValueError: Overhead reference contains non-DaemonSet reservations"
+    },
+    "v3-fd9c19a06ba0": {
+      "status": "modeled_feasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "experiment": "evaluation",
+          "hypothetical_node": {
+            "apiVersion": "v1",
+            "kind": "Node",
+            "metadata": {
+              "name": "recovery-evaluation-0",
+              "labels": {
+                "type": "kwok",
+                "kubernetes.io/hostname": "recovery-evaluation-0",
+                "kubernetes.io/os": "linux",
+                "recovery.volcano-project/experiment": "evaluation"
+              },
+              "annotations": {
+                "kwok.x-k8s.io/node": "fake"
+              }
+            },
+            "spec": {
+              "taints": [
+                {
+                  "key": "kwok.x-k8s.io/node",
+                  "value": "fake",
+                  "effect": "NoSchedule"
+                }
+              ]
+            },
+            "status": {
+              "capacity": {
+                "cpu": "1400m",
+                "memory": "2281701376",
+                "pods": "2"
+              },
+              "allocatable": {
+                "cpu": "1400m",
+                "memory": "2281701376",
+                "pods": "2"
+              },
+              "addresses": [
+                {
+                  "type": "Hostname",
+                  "address": "recovery-evaluation-0"
+                }
+              ],
+              "conditions": [
+                {
+                  "type": "Ready",
+                  "status": "True"
+                }
+              ]
+            }
+          },
+          "system_overhead": {
+            "cpu_m": 400,
+            "memory_bytes": 268435456,
+            "pods": 1
+          },
+          "expected_workload_capacity": {
+            "cpu_m": 1000,
+            "memory_bytes": 2013265920,
+            "pods": 1
+          },
+          "assumptions": [
+            "Node readiness is assumed for simulation and must be observed later",
+            "System overhead estimate must be verified for this node configuration"
+          ],
+          "overhead_profile": {
+            "resources": {
+              "cpu_m": 400,
+              "memory_bytes": 268435456,
+              "pods": 1
+            },
+            "daemon_uids": [
+              "daemon-uid"
+            ]
+          }
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-d57b87280717": {
+      "status": "modeled_feasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "experiment": "evaluation",
+          "hypothetical_node": {
+            "apiVersion": "v1",
+            "kind": "Node",
+            "metadata": {
+              "name": "recovery-evaluation-0",
+              "labels": {
+                "type": "kwok",
+                "kubernetes.io/hostname": "recovery-evaluation-0",
+                "kubernetes.io/os": "linux",
+                "recovery.volcano-project/experiment": "evaluation"
+              },
+              "annotations": {
+                "kwok.x-k8s.io/node": "fake"
+              }
+            },
+            "spec": {
+              "taints": [
+                {
+                  "key": "kwok.x-k8s.io/node",
+                  "value": "fake",
+                  "effect": "NoSchedule"
+                }
+              ]
+            },
+            "status": {
+              "capacity": {
+                "cpu": "1900m",
+                "memory": "4429185024",
+                "pods": "2"
+              },
+              "allocatable": {
+                "cpu": "1900m",
+                "memory": "4429185024",
+                "pods": "2"
+              },
+              "addresses": [
+                {
+                  "type": "Hostname",
+                  "address": "recovery-evaluation-0"
+                }
+              ],
+              "conditions": [
+                {
+                  "type": "Ready",
+                  "status": "True"
+                }
+              ]
+            }
+          },
+          "system_overhead": {
+            "cpu_m": 900,
+            "memory_bytes": 536870912,
+            "pods": 1
+          },
+          "expected_workload_capacity": {
+            "cpu_m": 1000,
+            "memory_bytes": 3892314112,
+            "pods": 1
+          },
+          "assumptions": [
+            "Node readiness is assumed for simulation and must be observed later",
+            "System overhead estimate must be verified for this node configuration"
+          ],
+          "overhead_profile": {
+            "resources": {
+              "cpu_m": 900,
+              "memory_bytes": 536870912,
+              "pods": 1
+            },
+            "daemon_uids": [
+              "daemon-uid"
+            ]
+          }
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-34268f6d470d": {
+      "status": "modeled_feasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "experiment": "evaluation",
+          "hypothetical_node": {
+            "apiVersion": "v1",
+            "kind": "Node",
+            "metadata": {
+              "name": "recovery-evaluation-0",
+              "labels": {
+                "type": "kwok",
+                "kubernetes.io/hostname": "recovery-evaluation-0",
+                "kubernetes.io/os": "linux",
+                "recovery.volcano-project/experiment": "evaluation"
+              },
+              "annotations": {
+                "kwok.x-k8s.io/node": "fake"
+              }
+            },
+            "spec": {
+              "taints": [
+                {
+                  "key": "kwok.x-k8s.io/node",
+                  "value": "fake",
+                  "effect": "NoSchedule"
+                }
+              ]
+            },
+            "status": {
+              "capacity": {
+                "cpu": "1400m",
+                "memory": "2281701376",
+                "pods": "2"
+              },
+              "allocatable": {
+                "cpu": "1400m",
+                "memory": "2281701376",
+                "pods": "2"
+              },
+              "addresses": [
+                {
+                  "type": "Hostname",
+                  "address": "recovery-evaluation-0"
+                }
+              ],
+              "conditions": [
+                {
+                  "type": "Ready",
+                  "status": "True"
+                }
+              ]
+            }
+          },
+          "system_overhead": {
+            "cpu_m": 400,
+            "memory_bytes": 268435456,
+            "pods": 1
+          },
+          "expected_workload_capacity": {
+            "cpu_m": 1000,
+            "memory_bytes": 2013265920,
+            "pods": 1
+          },
+          "assumptions": [
+            "Node readiness is assumed for simulation and must be observed later",
+            "System overhead estimate must be verified for this node configuration"
+          ],
+          "overhead_profile": {
+            "resources": {
+              "cpu_m": 400,
+              "memory_bytes": 268435456,
+              "pods": 1
+            },
+            "daemon_uids": [
+              "daemon-uid"
+            ]
+          }
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-2d075f3f9a0c": {
+      "status": "refused",
+      "actions": [],
+      "live_execution": false,
+      "reason": "ValueError: Overhead reference contains non-DaemonSet reservations"
+    },
+    "v3-a4848d2ab540": {
+      "status": "modeled_feasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "experiment": "evaluation",
+          "hypothetical_node": {
+            "apiVersion": "v1",
+            "kind": "Node",
+            "metadata": {
+              "name": "recovery-evaluation-0",
+              "labels": {
+                "type": "kwok",
+                "kubernetes.io/hostname": "recovery-evaluation-0",
+                "kubernetes.io/os": "linux",
+                "recovery.volcano-project/experiment": "evaluation",
+                "zone": "far-away"
+              },
+              "annotations": {
+                "kwok.x-k8s.io/node": "fake"
+              }
+            },
+            "spec": {
+              "taints": [
+                {
+                  "key": "kwok.x-k8s.io/node",
+                  "value": "fake",
+                  "effect": "NoSchedule"
+                }
+              ]
+            },
+            "status": {
+              "capacity": {
+                "cpu": "1400m",
+                "memory": "301989888",
+                "pods": "2"
+              },
+              "allocatable": {
+                "cpu": "1400m",
+                "memory": "301989888",
+                "pods": "2"
+              },
+              "addresses": [
+                {
+                  "type": "Hostname",
+                  "address": "recovery-evaluation-0"
+                }
+              ],
+              "conditions": [
+                {
+                  "type": "Ready",
+                  "status": "True"
+                }
+              ]
+            }
+          },
+          "system_overhead": {
+            "cpu_m": 400,
+            "memory_bytes": 268435456,
+            "pods": 1
+          },
+          "expected_workload_capacity": {
+            "cpu_m": 1000,
+            "memory_bytes": 33554432,
+            "pods": 1
+          },
+          "assumptions": [
+            "Node readiness is assumed for simulation and must be observed later",
+            "System overhead estimate must be verified for this node configuration"
+          ],
+          "overhead_profile": {
+            "resources": {
+              "cpu_m": 400,
+              "memory_bytes": 268435456,
+              "pods": 1
+            },
+            "daemon_uids": [
+              "daemon-uid"
+            ]
+          }
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-e15d55dc1ef1": {
+      "status": "modeled_feasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "experiment": "evaluation",
+          "hypothetical_node": {
+            "apiVersion": "v1",
+            "kind": "Node",
+            "metadata": {
+              "name": "recovery-evaluation-0",
+              "labels": {
+                "type": "kwok",
+                "kubernetes.io/hostname": "recovery-evaluation-0",
+                "kubernetes.io/os": "linux",
+                "recovery.volcano-project/experiment": "evaluation",
+                "zone": "far-away"
+              },
+              "annotations": {
+                "kwok.x-k8s.io/node": "fake"
+              }
+            },
+            "spec": {
+              "taints": [
+                {
+                  "key": "kwok.x-k8s.io/node",
+                  "value": "fake",
+                  "effect": "NoSchedule"
+                }
+              ]
+            },
+            "status": {
+              "capacity": {
+                "cpu": "1900m",
+                "memory": "570425344",
+                "pods": "2"
+              },
+              "allocatable": {
+                "cpu": "1900m",
+                "memory": "570425344",
+                "pods": "2"
+              },
+              "addresses": [
+                {
+                  "type": "Hostname",
+                  "address": "recovery-evaluation-0"
+                }
+              ],
+              "conditions": [
+                {
+                  "type": "Ready",
+                  "status": "True"
+                }
+              ]
+            }
+          },
+          "system_overhead": {
+            "cpu_m": 900,
+            "memory_bytes": 536870912,
+            "pods": 1
+          },
+          "expected_workload_capacity": {
+            "cpu_m": 1000,
+            "memory_bytes": 33554432,
+            "pods": 1
+          },
+          "assumptions": [
+            "Node readiness is assumed for simulation and must be observed later",
+            "System overhead estimate must be verified for this node configuration"
+          ],
+          "overhead_profile": {
+            "resources": {
+              "cpu_m": 900,
+              "memory_bytes": 536870912,
+              "pods": 1
+            },
+            "daemon_uids": [
+              "daemon-uid"
+            ]
+          }
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-5f270563b46b": {
+      "status": "modeled_feasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "experiment": "evaluation",
+          "hypothetical_node": {
+            "apiVersion": "v1",
+            "kind": "Node",
+            "metadata": {
+              "name": "recovery-evaluation-0",
+              "labels": {
+                "type": "kwok",
+                "kubernetes.io/hostname": "recovery-evaluation-0",
+                "kubernetes.io/os": "linux",
+                "recovery.volcano-project/experiment": "evaluation",
+                "zone": "far-away"
+              },
+              "annotations": {
+                "kwok.x-k8s.io/node": "fake"
+              }
+            },
+            "spec": {
+              "taints": [
+                {
+                  "key": "kwok.x-k8s.io/node",
+                  "value": "fake",
+                  "effect": "NoSchedule"
+                }
+              ]
+            },
+            "status": {
+              "capacity": {
+                "cpu": "1400m",
+                "memory": "301989888",
+                "pods": "2"
+              },
+              "allocatable": {
+                "cpu": "1400m",
+                "memory": "301989888",
+                "pods": "2"
+              },
+              "addresses": [
+                {
+                  "type": "Hostname",
+                  "address": "recovery-evaluation-0"
+                }
+              ],
+              "conditions": [
+                {
+                  "type": "Ready",
+                  "status": "True"
+                }
+              ]
+            }
+          },
+          "system_overhead": {
+            "cpu_m": 400,
+            "memory_bytes": 268435456,
+            "pods": 1
+          },
+          "expected_workload_capacity": {
+            "cpu_m": 1000,
+            "memory_bytes": 33554432,
+            "pods": 1
+          },
+          "assumptions": [
+            "Node readiness is assumed for simulation and must be observed later",
+            "System overhead estimate must be verified for this node configuration"
+          ],
+          "overhead_profile": {
+            "resources": {
+              "cpu_m": 400,
+              "memory_bytes": 268435456,
+              "pods": 1
+            },
+            "daemon_uids": [
+              "daemon-uid"
+            ]
+          }
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-1376a0aa0120": {
+      "status": "refused",
+      "actions": [],
+      "live_execution": false,
+      "reason": "ValueError: Overhead reference contains non-DaemonSet reservations"
+    },
+    "v3-97cfe49ba9ed": {
+      "status": "modeled_feasible",
+      "actions": [
+        {
+          "action": "remove_owned_test_taint",
+          "node": "node-0",
+          "node_uid": "v3-97cfe49ba9ed-node-0",
+          "taint": {
+            "key": "injected/fault",
+            "value": "true",
+            "effect": "NoSchedule"
+          },
+          "ownership_identity": "owner-v3-97cfe49ba9ed",
+          "experiment": "evaluation"
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-5f3df8a8802f": {
+      "status": "modeled_feasible",
+      "actions": [
+        {
+          "action": "remove_owned_test_taint",
+          "node": "node-0",
+          "node_uid": "v3-5f3df8a8802f-node-0",
+          "taint": {
+            "key": "injected/fault",
+            "value": "true",
+            "effect": "NoSchedule"
+          },
+          "ownership_identity": "owner-v3-5f3df8a8802f",
+          "experiment": "evaluation"
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-e4ff2e606442": {
+      "status": "modeled_feasible",
+      "actions": [
+        {
+          "action": "remove_owned_test_taint",
+          "node": "node-0",
+          "node_uid": "v3-e4ff2e606442-node-0",
+          "taint": {
+            "key": "injected/fault",
+            "value": "true",
+            "effect": "NoSchedule"
+          },
+          "ownership_identity": "owner-v3-e4ff2e606442",
+          "experiment": "evaluation"
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-f028b0ecd31f": {
+      "status": "modeled_feasible",
+      "actions": [
+        {
+          "action": "remove_owned_test_taint",
+          "node": "node-0",
+          "node_uid": "v3-f028b0ecd31f-node-0",
+          "taint": {
+            "key": "injected/fault",
+            "value": "true",
+            "effect": "NoSchedule"
+          },
+          "ownership_identity": "owner-v3-f028b0ecd31f",
+          "experiment": "evaluation"
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-96f660890d93": {
+      "status": "modeled_feasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "experiment": "evaluation",
+          "hypothetical_node": {
+            "apiVersion": "v1",
+            "kind": "Node",
+            "metadata": {
+              "name": "recovery-evaluation-0",
+              "labels": {
+                "type": "kwok",
+                "kubernetes.io/hostname": "recovery-evaluation-0",
+                "kubernetes.io/os": "linux",
+                "recovery.volcano-project/experiment": "evaluation"
+              },
+              "annotations": {
+                "kwok.x-k8s.io/node": "fake"
+              }
+            },
+            "spec": {
+              "taints": [
+                {
+                  "key": "kwok.x-k8s.io/node",
+                  "value": "fake",
+                  "effect": "NoSchedule"
+                }
+              ]
+            },
+            "status": {
+              "capacity": {
+                "cpu": "3500m",
+                "memory": "369098752",
+                "pods": "4"
+              },
+              "allocatable": {
+                "cpu": "3500m",
+                "memory": "369098752",
+                "pods": "4"
+              },
+              "addresses": [
+                {
+                  "type": "Hostname",
+                  "address": "recovery-evaluation-0"
+                }
+              ],
+              "conditions": [
+                {
+                  "type": "Ready",
+                  "status": "True"
+                }
+              ]
+            }
+          },
+          "system_overhead": {
+            "cpu_m": 500,
+            "memory_bytes": 268435456,
+            "pods": 1
+          },
+          "expected_workload_capacity": {
+            "cpu_m": 3000,
+            "memory_bytes": 100663296,
+            "pods": 3
+          },
+          "assumptions": [
+            "Node readiness is assumed for simulation and must be observed later",
+            "System overhead estimate must be verified for this node configuration"
+          ],
+          "overhead_profile": {
+            "resources": {
+              "cpu_m": 500,
+              "memory_bytes": 268435456,
+              "pods": 1
+            },
+            "daemon_uids": [
+              "daemon-uid"
+            ]
+          }
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-77a3021be31f": {
+      "status": "modeled_feasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "experiment": "evaluation",
+          "hypothetical_node": {
+            "apiVersion": "v1",
+            "kind": "Node",
+            "metadata": {
+              "name": "recovery-evaluation-0",
+              "labels": {
+                "type": "kwok",
+                "kubernetes.io/hostname": "recovery-evaluation-0",
+                "kubernetes.io/os": "linux",
+                "recovery.volcano-project/experiment": "evaluation"
+              },
+              "annotations": {
+                "kwok.x-k8s.io/node": "fake"
+              }
+            },
+            "spec": {
+              "taints": [
+                {
+                  "key": "kwok.x-k8s.io/node",
+                  "value": "fake",
+                  "effect": "NoSchedule"
+                }
+              ]
+            },
+            "status": {
+              "capacity": {
+                "cpu": "4500m",
+                "memory": "671088640",
+                "pods": "5"
+              },
+              "allocatable": {
+                "cpu": "4500m",
+                "memory": "671088640",
+                "pods": "5"
+              },
+              "addresses": [
+                {
+                  "type": "Hostname",
+                  "address": "recovery-evaluation-0"
+                }
+              ],
+              "conditions": [
+                {
+                  "type": "Ready",
+                  "status": "True"
+                }
+              ]
+            }
+          },
+          "system_overhead": {
+            "cpu_m": 500,
+            "memory_bytes": 536870912,
+            "pods": 1
+          },
+          "expected_workload_capacity": {
+            "cpu_m": 4000,
+            "memory_bytes": 134217728,
+            "pods": 4
+          },
+          "assumptions": [
+            "Node readiness is assumed for simulation and must be observed later",
+            "System overhead estimate must be verified for this node configuration"
+          ],
+          "overhead_profile": {
+            "resources": {
+              "cpu_m": 500,
+              "memory_bytes": 536870912,
+              "pods": 1
+            },
+            "daemon_uids": [
+              "daemon-uid"
+            ]
+          }
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-8d43802afab2": {
+      "status": "modeled_feasible",
+      "actions": [
+        {
+          "action": "add_simulated_node",
+          "experiment": "evaluation",
+          "hypothetical_node": {
+            "apiVersion": "v1",
+            "kind": "Node",
+            "metadata": {
+              "name": "recovery-evaluation-0",
+              "labels": {
+                "type": "kwok",
+                "kubernetes.io/hostname": "recovery-evaluation-0",
+                "kubernetes.io/os": "linux",
+                "recovery.volcano-project/experiment": "evaluation"
+              },
+              "annotations": {
+                "kwok.x-k8s.io/node": "fake"
+              }
+            },
+            "spec": {
+              "taints": [
+                {
+                  "key": "kwok.x-k8s.io/node",
+                  "value": "fake",
+                  "effect": "NoSchedule"
+                }
+              ]
+            },
+            "status": {
+              "capacity": {
+                "cpu": "3500m",
+                "memory": "369098752",
+                "pods": "4"
+              },
+              "allocatable": {
+                "cpu": "3500m",
+                "memory": "369098752",
+                "pods": "4"
+              },
+              "addresses": [
+                {
+                  "type": "Hostname",
+                  "address": "recovery-evaluation-0"
+                }
+              ],
+              "conditions": [
+                {
+                  "type": "Ready",
+                  "status": "True"
+                }
+              ]
+            }
+          },
+          "system_overhead": {
+            "cpu_m": 500,
+            "memory_bytes": 268435456,
+            "pods": 1
+          },
+          "expected_workload_capacity": {
+            "cpu_m": 3000,
+            "memory_bytes": 100663296,
+            "pods": 3
+          },
+          "assumptions": [
+            "Node readiness is assumed for simulation and must be observed later",
+            "System overhead estimate must be verified for this node configuration"
+          ],
+          "overhead_profile": {
+            "resources": {
+              "cpu_m": 500,
+              "memory_bytes": 268435456,
+              "pods": 1
+            },
+            "daemon_uids": [
+              "daemon-uid"
+            ]
+          }
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-6625f578d8ed": {
+      "status": "refused",
+      "actions": [],
+      "live_execution": false,
+      "reason": "ValueError: Overhead reference contains non-DaemonSet reservations"
+    },
+    "v3-00a1323b0ef9": {
+      "status": "modeled_feasible",
+      "actions": [
+        {
+          "action": "remove_owned_test_taint",
+          "node": "node-0",
+          "node_uid": "v3-00a1323b0ef9-node-0",
+          "taint": {
+            "key": "injected/fault",
+            "value": "true",
+            "effect": "NoSchedule"
+          },
+          "ownership_identity": "owner-v3-00a1323b0ef9",
+          "experiment": "evaluation"
+        },
+        {
+          "action": "remove_owned_test_taint",
+          "node": "node-1",
+          "node_uid": "v3-00a1323b0ef9-node-1",
+          "taint": {
+            "key": "injected/fault",
+            "value": "true",
+            "effect": "NoSchedule"
+          },
+          "ownership_identity": "owner-v3-00a1323b0ef9",
+          "experiment": "evaluation"
+        },
+        {
+          "action": "add_simulated_node",
+          "experiment": "evaluation",
+          "hypothetical_node": {
+            "apiVersion": "v1",
+            "kind": "Node",
+            "metadata": {
+              "name": "recovery-evaluation-0",
+              "labels": {
+                "type": "kwok",
+                "kubernetes.io/hostname": "recovery-evaluation-0",
+                "kubernetes.io/os": "linux",
+                "recovery.volcano-project/experiment": "evaluation"
+              },
+              "annotations": {
+                "kwok.x-k8s.io/node": "fake"
+              }
+            },
+            "spec": {
+              "taints": [
+                {
+                  "key": "kwok.x-k8s.io/node",
+                  "value": "fake",
+                  "effect": "NoSchedule"
+                }
+              ]
+            },
+            "status": {
+              "capacity": {
+                "cpu": "2200m",
+                "memory": "301989888",
+                "pods": "2"
+              },
+              "allocatable": {
+                "cpu": "2200m",
+                "memory": "301989888",
+                "pods": "2"
+              },
+              "addresses": [
+                {
+                  "type": "Hostname",
+                  "address": "recovery-evaluation-0"
+                }
+              ],
+              "conditions": [
+                {
+                  "type": "Ready",
+                  "status": "True"
+                }
+              ]
+            }
+          },
+          "system_overhead": {
+            "cpu_m": 400,
+            "memory_bytes": 268435456,
+            "pods": 1
+          },
+          "expected_workload_capacity": {
+            "cpu_m": 1800,
+            "memory_bytes": 33554432,
+            "pods": 1
+          },
+          "assumptions": [
+            "Node readiness is assumed for simulation and must be observed later",
+            "System overhead estimate must be verified for this node configuration"
+          ],
+          "overhead_profile": {
+            "resources": {
+              "cpu_m": 400,
+              "memory_bytes": 268435456,
+              "pods": 1
+            },
+            "daemon_uids": [
+              "daemon-uid"
+            ]
+          }
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-4bfa90acc7a9": {
+      "status": "modeled_feasible",
+      "actions": [
+        {
+          "action": "remove_owned_test_taint",
+          "node": "node-0",
+          "node_uid": "v3-4bfa90acc7a9-node-0",
+          "taint": {
+            "key": "injected/fault",
+            "value": "true",
+            "effect": "NoSchedule"
+          },
+          "ownership_identity": "owner-v3-4bfa90acc7a9",
+          "experiment": "evaluation"
+        },
+        {
+          "action": "remove_owned_test_taint",
+          "node": "node-1",
+          "node_uid": "v3-4bfa90acc7a9-node-1",
+          "taint": {
+            "key": "injected/fault",
+            "value": "true",
+            "effect": "NoSchedule"
+          },
+          "ownership_identity": "owner-v3-4bfa90acc7a9",
+          "experiment": "evaluation"
+        },
+        {
+          "action": "remove_owned_test_taint",
+          "node": "node-2",
+          "node_uid": "v3-4bfa90acc7a9-node-2",
+          "taint": {
+            "key": "injected/fault",
+            "value": "true",
+            "effect": "NoSchedule"
+          },
+          "ownership_identity": "owner-v3-4bfa90acc7a9",
+          "experiment": "evaluation"
+        },
+        {
+          "action": "add_simulated_node",
+          "experiment": "evaluation",
+          "hypothetical_node": {
+            "apiVersion": "v1",
+            "kind": "Node",
+            "metadata": {
+              "name": "recovery-evaluation-0",
+              "labels": {
+                "type": "kwok",
+                "kubernetes.io/hostname": "recovery-evaluation-0",
+                "kubernetes.io/os": "linux",
+                "recovery.volcano-project/experiment": "evaluation"
+              },
+              "annotations": {
+                "kwok.x-k8s.io/node": "fake"
+              }
+            },
+            "spec": {
+              "taints": [
+                {
+                  "key": "kwok.x-k8s.io/node",
+                  "value": "fake",
+                  "effect": "NoSchedule"
+                }
+              ]
+            },
+            "status": {
+              "capacity": {
+                "cpu": "4200m",
+                "memory": "570425344",
+                "pods": "2"
+              },
+              "allocatable": {
+                "cpu": "4200m",
+                "memory": "570425344",
+                "pods": "2"
+              },
+              "addresses": [
+                {
+                  "type": "Hostname",
+                  "address": "recovery-evaluation-0"
+                }
+              ],
+              "conditions": [
+                {
+                  "type": "Ready",
+                  "status": "True"
+                }
+              ]
+            }
+          },
+          "system_overhead": {
+            "cpu_m": 900,
+            "memory_bytes": 536870912,
+            "pods": 1
+          },
+          "expected_workload_capacity": {
+            "cpu_m": 3300,
+            "memory_bytes": 33554432,
+            "pods": 1
+          },
+          "assumptions": [
+            "Node readiness is assumed for simulation and must be observed later",
+            "System overhead estimate must be verified for this node configuration"
+          ],
+          "overhead_profile": {
+            "resources": {
+              "cpu_m": 900,
+              "memory_bytes": 536870912,
+              "pods": 1
+            },
+            "daemon_uids": [
+              "daemon-uid"
+            ]
+          }
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-449ce47be022": {
+      "status": "modeled_feasible",
+      "actions": [
+        {
+          "action": "remove_owned_test_taint",
+          "node": "node-0",
+          "node_uid": "v3-449ce47be022-node-0",
+          "taint": {
+            "key": "injected/fault",
+            "value": "true",
+            "effect": "NoSchedule"
+          },
+          "ownership_identity": "owner-v3-449ce47be022",
+          "experiment": "evaluation"
+        },
+        {
+          "action": "remove_owned_test_taint",
+          "node": "node-1",
+          "node_uid": "v3-449ce47be022-node-1",
+          "taint": {
+            "key": "injected/fault",
+            "value": "true",
+            "effect": "NoSchedule"
+          },
+          "ownership_identity": "owner-v3-449ce47be022",
+          "experiment": "evaluation"
+        },
+        {
+          "action": "add_simulated_node",
+          "experiment": "evaluation",
+          "hypothetical_node": {
+            "apiVersion": "v1",
+            "kind": "Node",
+            "metadata": {
+              "name": "recovery-evaluation-0",
+              "labels": {
+                "type": "kwok",
+                "kubernetes.io/hostname": "recovery-evaluation-0",
+                "kubernetes.io/os": "linux",
+                "recovery.volcano-project/experiment": "evaluation"
+              },
+              "annotations": {
+                "kwok.x-k8s.io/node": "fake"
+              }
+            },
+            "spec": {
+              "taints": [
+                {
+                  "key": "kwok.x-k8s.io/node",
+                  "value": "fake",
+                  "effect": "NoSchedule"
+                }
+              ]
+            },
+            "status": {
+              "capacity": {
+                "cpu": "2200m",
+                "memory": "301989888",
+                "pods": "2"
+              },
+              "allocatable": {
+                "cpu": "2200m",
+                "memory": "301989888",
+                "pods": "2"
+              },
+              "addresses": [
+                {
+                  "type": "Hostname",
+                  "address": "recovery-evaluation-0"
+                }
+              ],
+              "conditions": [
+                {
+                  "type": "Ready",
+                  "status": "True"
+                }
+              ]
+            }
+          },
+          "system_overhead": {
+            "cpu_m": 400,
+            "memory_bytes": 268435456,
+            "pods": 1
+          },
+          "expected_workload_capacity": {
+            "cpu_m": 1800,
+            "memory_bytes": 33554432,
+            "pods": 1
+          },
+          "assumptions": [
+            "Node readiness is assumed for simulation and must be observed later",
+            "System overhead estimate must be verified for this node configuration"
+          ],
+          "overhead_profile": {
+            "resources": {
+              "cpu_m": 400,
+              "memory_bytes": 268435456,
+              "pods": 1
+            },
+            "daemon_uids": [
+              "daemon-uid"
+            ]
+          }
+        }
+      ],
+      "live_execution": false
+    },
+    "v3-29aac8f1b0e4": {
+      "status": "refused",
+      "actions": [],
+      "live_execution": false,
+      "reason": "ValueError: Overhead reference contains non-DaemonSet reservations"
+    },
+    "v3-0b867fc5fb8e": {
+      "status": "modeled_feasible",
+      "actions": [],
+      "live_execution": false,
+      "initially_feasible": true
+    },
+    "v3-b57592b043d3": {
+      "status": "modeled_feasible",
+      "actions": [],
+      "live_execution": false,
+      "initially_feasible": true
+    },
+    "v3-1405332b333c": {
+      "status": "modeled_feasible",
+      "actions": [],
+      "live_execution": false,
+      "initially_feasible": true
+    },
+    "v3-0463fc6ae0e5": {
+      "status": "modeled_feasible",
+      "actions": [],
+      "live_execution": false,
+      "initially_feasible": true
+    },
+    "v3-d960eed966b0": {
+      "status": "refused",
+      "actions": [],
+      "live_execution": false,
+      "reason": "Unsupported or uncertain blockage"
+    },
+    "v3-fc13f52b1617": {
+      "status": "refused",
+      "actions": [],
+      "live_execution": false,
+      "reason": "Unsupported or uncertain blockage"
+    },
+    "v3-935e435354c1": {
+      "status": "refused",
+      "actions": [],
+      "live_execution": false,
+      "reason": "Unsupported or uncertain blockage"
+    },
+    "v3-300596f26acb": {
+      "status": "refused",
+      "actions": [],
+      "live_execution": false,
+      "reason": "Unsupported or uncertain blockage"
+    },
+    "v3-33ce63141804": {
+      "status": "modeled_feasible",
+      "actions": [],
+      "live_execution": false,
+      "initially_feasible": true
+    },
+    "v3-8ac69b6f2b16": {
+      "status": "modeled_feasible",
+      "actions": [],
+      "live_execution": false,
+      "initially_feasible": true
+    },
+    "v3-c5a6fa50595d": {
+      "status": "modeled_feasible",
+      "actions": [],
+      "live_execution": false,
+      "initially_feasible": true
+    },
+    "v3-21ed388b6bc5": {
+      "status": "refused",
+      "actions": [],
+      "live_execution": false,
+      "reason": "Experiment node is unready, cordoned or deleting"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "node": "node-0",
+    "uid": "v3-4bfa90acc7a9-node-0",
+    "taint": {
+      "key": "injected/fault",
+      "value": "true",
+      "effect": "NoSchedule"
+    },
+    "added_by": "owner-v3-4bfa90acc7a9"
+  },
+  {
+    "node": "node-1",
+    "uid": "v3-4bfa90acc7a9-node-1",
+    "taint": {
+      "key": "injected/fault",
+      "value": "true",
+      "effect": "NoSchedule"
+    },
+    "added_by": "owner-v3-4bfa90acc7a9"
+  },
+  {
+    "node": "node-2",
+    "uid": "v3-4bfa90acc7a9-node-2",
+    "taint": {
+      "key": "injected/fault",
+      "value": "true",
+      "effect": "NoSchedule"
+    },
+    "added_by": "owner-v3-4bfa90acc7a9"
+  }
+]

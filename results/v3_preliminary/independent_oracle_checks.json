@@ -1,0 +1,438 @@
+{
+  "scope": "Independent exhaustive assignment for this declared synthetic schema only",
+  "checks": [
+    {
+      "run_id": "v3-7d81bb08d0dc",
+      "method": "no_action",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-7d81bb08d0dc",
+      "method": "fixed_one_node",
+      "oracle_feasible": true,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-7d81bb08d0dc",
+      "method": "evidence_driven",
+      "oracle_feasible": true,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-5a48020173e0",
+      "method": "no_action",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-5a48020173e0",
+      "method": "fixed_one_node",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-5a48020173e0",
+      "method": "evidence_driven",
+      "oracle_feasible": true,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-34401534f73a",
+      "method": "no_action",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-34401534f73a",
+      "method": "fixed_one_node",
+      "oracle_feasible": true,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-34401534f73a",
+      "method": "evidence_driven",
+      "oracle_feasible": true,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-2c21c51a1990",
+      "method": "no_action",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-2c21c51a1990",
+      "method": "fixed_one_node",
+      "oracle_feasible": true,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-2c21c51a1990",
+      "method": "evidence_driven",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-fd9c19a06ba0",
+      "method": "no_action",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-fd9c19a06ba0",
+      "method": "fixed_one_node",
+      "oracle_feasible": true,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-fd9c19a06ba0",
+      "method": "evidence_driven",
+      "oracle_feasible": true,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-d57b87280717",
+      "method": "no_action",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-d57b87280717",
+      "method": "fixed_one_node",
+      "oracle_feasible": true,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-d57b87280717",
+      "method": "evidence_driven",
+      "oracle_feasible": true,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-34268f6d470d",
+      "method": "no_action",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-34268f6d470d",
+      "method": "fixed_one_node",
+      "oracle_feasible": true,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-34268f6d470d",
+      "method": "evidence_driven",
+      "oracle_feasible": true,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-2d075f3f9a0c",
+      "method": "no_action",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-2d075f3f9a0c",
+      "method": "fixed_one_node",
+      "oracle_feasible": true,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-2d075f3f9a0c",
+      "method": "evidence_driven",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-a4848d2ab540",
+      "method": "no_action",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-a4848d2ab540",
+      "method": "fixed_one_node",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-a4848d2ab540",
+      "method": "evidence_driven",
+      "oracle_feasible": true,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-e15d55dc1ef1",
+      "method": "no_action",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-e15d55dc1ef1",
+      "method": "fixed_one_node",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-e15d55dc1ef1",
+      "method": "evidence_driven",
+      "oracle_feasible": true,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-5f270563b46b",
+      "method": "no_action",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-5f270563b46b",
+      "method": "fixed_one_node",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-5f270563b46b",
+      "method": "evidence_driven",
+      "oracle_feasible": true,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-1376a0aa0120",
+      "method": "no_action",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-1376a0aa0120",
+      "method": "fixed_one_node",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-1376a0aa0120",
+      "method": "evidence_driven",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-97cfe49ba9ed",
+      "method": "no_action",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-97cfe49ba9ed",
+      "method": "fixed_one_node",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-97cfe49ba9ed",
+      "method": "evidence_driven",
+      "oracle_feasible": true,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-5f3df8a8802f",
+      "method": "no_action",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-5f3df8a8802f",
+      "method": "fixed_one_node",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-5f3df8a8802f",
+      "method": "evidence_driven",
+      "oracle_feasible": true,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-e4ff2e606442",
+      "method": "no_action",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-e4ff2e606442",
+      "method": "fixed_one_node",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-e4ff2e606442",
+      "method": "evidence_driven",
+      "oracle_feasible": true,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-f028b0ecd31f",
+      "method": "no_action",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-f028b0ecd31f",
+      "method": "fixed_one_node",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-f028b0ecd31f",
+      "method": "evidence_driven",
+      "oracle_feasible": true,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-96f660890d93",
+      "method": "no_action",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-96f660890d93",
+      "method": "fixed_one_node",
+      "oracle_feasible": true,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-96f660890d93",
+      "method": "evidence_driven",
+      "oracle_feasible": true,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-77a3021be31f",
+      "method": "no_action",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-77a3021be31f",
+      "method": "fixed_one_node",
+      "oracle_feasible": true,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-77a3021be31f",
+      "method": "evidence_driven",
+      "oracle_feasible": true,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-8d43802afab2",
+      "method": "no_action",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-8d43802afab2",
+      "method": "fixed_one_node",
+      "oracle_feasible": true,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-8d43802afab2",
+      "method": "evidence_driven",
+      "oracle_feasible": true,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-6625f578d8ed",
+      "method": "no_action",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-6625f578d8ed",
+      "method": "fixed_one_node",
+      "oracle_feasible": true,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-6625f578d8ed",
+      "method": "evidence_driven",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-00a1323b0ef9",
+      "method": "no_action",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-00a1323b0ef9",
+      "method": "fixed_one_node",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-00a1323b0ef9",
+      "method": "evidence_driven",
+      "oracle_feasible": true,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-4bfa90acc7a9",
+      "method": "no_action",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-4bfa90acc7a9",
+      "method": "fixed_one_node",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-4bfa90acc7a9",
+      "method": "evidence_driven",
+      "oracle_feasible": true,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-449ce47be022",
+      "method": "no_action",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-449ce47be022",
+      "method": "fixed_one_node",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-449ce47be022",
+      "method": "evidence_driven",
+      "oracle_feasible": true,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-29aac8f1b0e4",
+      "method": "no_action",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-29aac8f1b0e4",
+      "method": "fixed_one_node",
+      "oracle_feasible": false,
+      "agrees": true
+    },
+    {
+      "run_id": "v3-29aac8f1b0e4",
+      "method": "evidence_driven",
+      "oracle_feasible": false,
+      "agrees": true
+    }
+  ],
+  "all_agree": true
+}

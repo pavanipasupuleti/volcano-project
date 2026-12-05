@@ -1,0 +1,13 @@
+{
+  "policy": "deploy/recovery-policy.json",
+  "metrics": "results/v3_preliminary/metrics.json",
+  "timing": "results/priority4_mixed_timing/timing_report.json",
+  "datasets": {
+    "Volcano v1": "data/processed/runs.csv",
+    "Volcano v2": "data/v2/v2_runs.csv",
+    "Default scheduler": "data/v2/default_runs.csv",
+    "Snapshot v3": "data/v3_preliminary/truth.json"
+  },
+  "campaign": "outputs/priority4-mixed-timing",
+  "jobs": "outputs/dashboard-runs"
+}

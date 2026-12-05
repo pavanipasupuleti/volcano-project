@@ -1,3 +1,5 @@
+> Historical document. Dashboard and recovery instructions below describe an earlier version. Use the repository README and `docs/design/project-layout.md` for the current single Streamlit application.
+
 # Volcano Project: Complete Guide
 
 Written 2026-11-17 from the repository contents (files, CSVs, git history). Numbers in the

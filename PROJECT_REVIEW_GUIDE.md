@@ -1,3 +1,5 @@
+> Historical document. Dashboard and recovery instructions below describe an earlier version. Use the repository README and `docs/design/project-layout.md` for the current single Streamlit application.
+
 # PROJECT_REVIEW_GUIDE
 
 **A Volcano-Based Framework for Detection and Recovery of Kubernetes Scheduling Problems** (M.Tech)
