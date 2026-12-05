@@ -57,7 +57,6 @@ h1,h2,h3,p,label,[data-testid="stCaptionContainer"] {{color:{p['text']};}}
 .node {{padding:16px;border:1px solid {p['border']};border-left:4px solid #2b72e9;border-radius:8px;background:{p['panel']};margin:10px 0;}}
 .node b {{display:block;margin-bottom:8px;overflow-wrap:anywhere;}}
 .node span {{font-size:14px;color:{p['muted']};}}
-.live-dot {{display:inline-block;width:9px;height:9px;border-radius:50%;background:#6b7280;margin-right:8px;}}
 button[kind="primary"] {{background:#1759d9;border-color:#1759d9;}}
 button[kind="primary"] p {{color:#ffffff;}}
 button[kind="secondary"] {{background:{p['panel']};border-color:{p['border']};}}
@@ -66,7 +65,7 @@ button[kind="secondary"] {{background:{p['panel']};border-color:{p['border']};}}
 left, right = st.columns([5, 1])
 with left:
     st.title(page)
-    st.markdown('<span class="live-dot"></span>Cluster monitor', unsafe_allow_html=True)
+    st.markdown('Kubernetes cluster')
 with right:
     if st.button('Refresh', width='stretch'):
         observe.clear()
@@ -77,10 +76,14 @@ def live():
     with st.spinner('Reading cluster…'):
         snapshot, error = observe(api.context())
     if error:
-        st.error('Cluster unavailable. Live values are not displayed.')
-        st.write(f"Start the local cluster and check that configured context `{api.context()}` can reach the Kubernetes API, then select Refresh. Saved experiment and recovery records remain available while the cluster is offline.")
-        with st.expander('Connection error'):
-            st.code(error)
+        st.error(f"Kubernetes API for `{api.context()}` is unreachable. Live values are hidden.")
+        if 'connection refused' in error.lower() or 'operation not permitted' in error.lower():
+            st.write('The saved context points to an API endpoint that is not accepting connections. Docker Desktop or the kind control-plane may be stopped, or the context may contain an old API address.')
+        else:
+            st.write('Check Docker Desktop and the selected Kubernetes context, then press Refresh. Saved experiment and recovery records remain available while the cluster is offline.')
+        st.code('kind get clusters\nkubectl config get-contexts\nkubectl --context ' + api.context() + ' get nodes', language='bash')
+        if api.journal_paths():
+            st.warning('A recovery safety journal is unresolved. Do not start another recovery run. Verify cluster state and journal resources after the API is reachable.')
         return None
     return snapshot
 
@@ -327,7 +330,14 @@ elif page=='Recovery':
                     result=folders[0]/'result.json'
                     if result.exists():
                         r=api.read_json(result)
-                        metrics([('Outcome',human(r['status'])),('Cleanup',human(r.get('cleanup','unknown'))),('Actions',r.get('action_count','—'))]); st.caption(r.get('reason',''))
+                        metrics([('Outcome',human(r['status'])),('Cleanup',human(r.get('cleanup','unknown'))),('Actions',r.get('action_count','—'))])
+                        reason=r.get('reason','')
+                        if 'connection refused' in reason.lower() or 'operation not permitted' in reason.lower():
+                            st.error('The Kubernetes API became unreachable during this run. The failure evidence was retained.')
+                        elif reason:
+                            st.caption(reason if len(reason)<240 else reason[:237]+'…')
+                        if api.journal_paths():
+                            st.warning('An unresolved safety journal blocks another experiment. Inspect it after restoring cluster connectivity.')
                     elif process['status']=='running':
                         st.info('Execution or cleanup is in progress. Cleanup may continue after assignment.')
                 except json.JSONDecodeError:
