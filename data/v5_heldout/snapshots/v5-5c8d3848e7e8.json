@@ -1,0 +1,944 @@
+{
+  "context": "kind-volcano-project",
+  "namespace": "evaluation",
+  "collection_started_at": "2026-12-05T11:15:30.047334+00:00",
+  "collection_finished_at": "2026-12-05T11:15:30.047334+00:00",
+  "job": {
+    "apiVersion": "batch.volcano.sh/v1alpha1",
+    "kind": "Job",
+    "metadata": {
+      "name": "workload",
+      "namespace": "evaluation",
+      "uid": "job-v5-5c8d3848e7e8"
+    },
+    "spec": {
+      "schedulerName": "volcano",
+      "minAvailable": 17,
+      "tasks": [
+        {
+          "name": "worker",
+          "replicas": 17,
+          "template": {
+            "spec": {
+              "restartPolicy": "Never",
+              "nodeSelector": {
+                "type": "kwok",
+                "recovery.volcano-project/experiment": "evaluation"
+              },
+              "tolerations": [
+                {
+                  "key": "kwok.x-k8s.io/node",
+                  "value": "fake",
+                  "effect": "NoSchedule"
+                }
+              ],
+              "containers": [
+                {
+                  "name": "worker",
+                  "resources": {
+                    "requests": {
+                      "cpu": "1000m",
+                      "memory": "33554432"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "nodes": {
+    "items": [
+      {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "metadata": {
+          "name": "node-0",
+          "uid": "v5-5c8d3848e7e8-node-0",
+          "resourceVersion": "1",
+          "labels": {
+            "type": "kwok",
+            "recovery.volcano-project/experiment": "evaluation",
+            "recovery.volcano-project/demo-run": "owner-v5-5c8d3848e7e8",
+            "zone": "near"
+          },
+          "annotations": {
+            "kwok.x-k8s.io/node": "fake"
+          }
+        },
+        "spec": {
+          "taints": [
+            {
+              "key": "kwok.x-k8s.io/node",
+              "value": "fake",
+              "effect": "NoSchedule"
+            }
+          ]
+        },
+        "status": {
+          "capacity": {
+            "cpu": "10000m",
+            "memory": "34359738368",
+            "pods": "110"
+          },
+          "allocatable": {
+            "cpu": "10000m",
+            "memory": "34359738368",
+            "pods": "110"
+          },
+          "conditions": [
+            {
+              "type": "Ready",
+              "status": "True"
+            }
+          ]
+        }
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "metadata": {
+          "name": "node-1",
+          "uid": "v5-5c8d3848e7e8-node-1",
+          "resourceVersion": "1",
+          "labels": {
+            "type": "kwok",
+            "recovery.volcano-project/experiment": "evaluation",
+            "recovery.volcano-project/demo-run": "owner-v5-5c8d3848e7e8",
+            "zone": "near"
+          },
+          "annotations": {
+            "kwok.x-k8s.io/node": "fake"
+          }
+        },
+        "spec": {
+          "taints": [
+            {
+              "key": "kwok.x-k8s.io/node",
+              "value": "fake",
+              "effect": "NoSchedule"
+            }
+          ]
+        },
+        "status": {
+          "capacity": {
+            "cpu": "10250m",
+            "memory": "34628173824",
+            "pods": "110"
+          },
+          "allocatable": {
+            "cpu": "10250m",
+            "memory": "34628173824",
+            "pods": "110"
+          },
+          "conditions": [
+            {
+              "type": "Ready",
+              "status": "True"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "pods": {
+    "items": [
+      {
+        "metadata": {
+          "name": "daemon-0",
+          "namespace": "background",
+          "ownerReferences": [
+            {
+              "kind": "DaemonSet",
+              "uid": "daemon-uid-0"
+            }
+          ]
+        },
+        "spec": {
+          "nodeName": "node-0",
+          "containers": [
+            {
+              "name": "daemon",
+              "resources": {
+                "requests": {
+                  "cpu": "1800m",
+                  "memory": "3221225472"
+                }
+              }
+            }
+          ]
+        },
+        "status": {
+          "phase": "Running"
+        }
+      },
+      {
+        "metadata": {
+          "name": "daemon-1",
+          "namespace": "background",
+          "ownerReferences": [
+            {
+              "kind": "DaemonSet",
+              "uid": "daemon-uid-1"
+            }
+          ]
+        },
+        "spec": {
+          "nodeName": "node-1",
+          "containers": [
+            {
+              "name": "daemon",
+              "resources": {
+                "requests": {
+                  "cpu": "2050m",
+                  "memory": "3489660928"
+                }
+              }
+            }
+          ]
+        },
+        "status": {
+          "phase": "Running"
+        }
+      },
+      {
+        "metadata": {
+          "name": "workload-worker-0",
+          "namespace": "evaluation",
+          "ownerReferences": [
+            {
+              "uid": "job-v5-5c8d3848e7e8"
+            }
+          ],
+          "labels": {
+            "volcano.sh/task-spec": "worker",
+            "volcano.sh/task-index": "0"
+          }
+        },
+        "spec": {
+          "restartPolicy": "Never",
+          "nodeSelector": {
+            "type": "kwok",
+            "recovery.volcano-project/experiment": "evaluation"
+          },
+          "tolerations": [
+            {
+              "key": "kwok.x-k8s.io/node",
+              "value": "fake",
+              "effect": "NoSchedule"
+            }
+          ],
+          "containers": [
+            {
+              "name": "worker",
+              "resources": {
+                "requests": {
+                  "cpu": "1000m",
+                  "memory": "33554432"
+                }
+              }
+            }
+          ]
+        },
+        "status": {
+          "phase": "Pending"
+        }
+      },
+      {
+        "metadata": {
+          "name": "workload-worker-1",
+          "namespace": "evaluation",
+          "ownerReferences": [
+            {
+              "uid": "job-v5-5c8d3848e7e8"
+            }
+          ],
+          "labels": {
+            "volcano.sh/task-spec": "worker",
+            "volcano.sh/task-index": "1"
+          }
+        },
+        "spec": {
+          "restartPolicy": "Never",
+          "nodeSelector": {
+            "type": "kwok",
+            "recovery.volcano-project/experiment": "evaluation"
+          },
+          "tolerations": [
+            {
+              "key": "kwok.x-k8s.io/node",
+              "value": "fake",
+              "effect": "NoSchedule"
+            }
+          ],
+          "containers": [
+            {
+              "name": "worker",
+              "resources": {
+                "requests": {
+                  "cpu": "1000m",
+                  "memory": "33554432"
+                }
+              }
+            }
+          ]
+        },
+        "status": {
+          "phase": "Pending"
+        }
+      },
+      {
+        "metadata": {
+          "name": "workload-worker-2",
+          "namespace": "evaluation",
+          "ownerReferences": [
+            {
+              "uid": "job-v5-5c8d3848e7e8"
+            }
+          ],
+          "labels": {
+            "volcano.sh/task-spec": "worker",
+            "volcano.sh/task-index": "2"
+          }
+        },
+        "spec": {
+          "restartPolicy": "Never",
+          "nodeSelector": {
+            "type": "kwok",
+            "recovery.volcano-project/experiment": "evaluation"
+          },
+          "tolerations": [
+            {
+              "key": "kwok.x-k8s.io/node",
+              "value": "fake",
+              "effect": "NoSchedule"
+            }
+          ],
+          "containers": [
+            {
+              "name": "worker",
+              "resources": {
+                "requests": {
+                  "cpu": "1000m",
+                  "memory": "33554432"
+                }
+              }
+            }
+          ]
+        },
+        "status": {
+          "phase": "Pending"
+        }
+      },
+      {
+        "metadata": {
+          "name": "workload-worker-3",
+          "namespace": "evaluation",
+          "ownerReferences": [
+            {
+              "uid": "job-v5-5c8d3848e7e8"
+            }
+          ],
+          "labels": {
+            "volcano.sh/task-spec": "worker",
+            "volcano.sh/task-index": "3"
+          }
+        },
+        "spec": {
+          "restartPolicy": "Never",
+          "nodeSelector": {
+            "type": "kwok",
+            "recovery.volcano-project/experiment": "evaluation"
+          },
+          "tolerations": [
+            {
+              "key": "kwok.x-k8s.io/node",
+              "value": "fake",
+              "effect": "NoSchedule"
+            }
+          ],
+          "containers": [
+            {
+              "name": "worker",
+              "resources": {
+                "requests": {
+                  "cpu": "1000m",
+                  "memory": "33554432"
+                }
+              }
+            }
+          ]
+        },
+        "status": {
+          "phase": "Pending"
+        }
+      },
+      {
+        "metadata": {
+          "name": "workload-worker-4",
+          "namespace": "evaluation",
+          "ownerReferences": [
+            {
+              "uid": "job-v5-5c8d3848e7e8"
+            }
+          ],
+          "labels": {
+            "volcano.sh/task-spec": "worker",
+            "volcano.sh/task-index": "4"
+          }
+        },
+        "spec": {
+          "restartPolicy": "Never",
+          "nodeSelector": {
+            "type": "kwok",
+            "recovery.volcano-project/experiment": "evaluation"
+          },
+          "tolerations": [
+            {
+              "key": "kwok.x-k8s.io/node",
+              "value": "fake",
+              "effect": "NoSchedule"
+            }
+          ],
+          "containers": [
+            {
+              "name": "worker",
+              "resources": {
+                "requests": {
+                  "cpu": "1000m",
+                  "memory": "33554432"
+                }
+              }
+            }
+          ]
+        },
+        "status": {
+          "phase": "Pending"
+        }
+      },
+      {
+        "metadata": {
+          "name": "workload-worker-5",
+          "namespace": "evaluation",
+          "ownerReferences": [
+            {
+              "uid": "job-v5-5c8d3848e7e8"
+            }
+          ],
+          "labels": {
+            "volcano.sh/task-spec": "worker",
+            "volcano.sh/task-index": "5"
+          }
+        },
+        "spec": {
+          "restartPolicy": "Never",
+          "nodeSelector": {
+            "type": "kwok",
+            "recovery.volcano-project/experiment": "evaluation"
+          },
+          "tolerations": [
+            {
+              "key": "kwok.x-k8s.io/node",
+              "value": "fake",
+              "effect": "NoSchedule"
+            }
+          ],
+          "containers": [
+            {
+              "name": "worker",
+              "resources": {
+                "requests": {
+                  "cpu": "1000m",
+                  "memory": "33554432"
+                }
+              }
+            }
+          ]
+        },
+        "status": {
+          "phase": "Pending"
+        }
+      },
+      {
+        "metadata": {
+          "name": "workload-worker-6",
+          "namespace": "evaluation",
+          "ownerReferences": [
+            {
+              "uid": "job-v5-5c8d3848e7e8"
+            }
+          ],
+          "labels": {
+            "volcano.sh/task-spec": "worker",
+            "volcano.sh/task-index": "6"
+          }
+        },
+        "spec": {
+          "restartPolicy": "Never",
+          "nodeSelector": {
+            "type": "kwok",
+            "recovery.volcano-project/experiment": "evaluation"
+          },
+          "tolerations": [
+            {
+              "key": "kwok.x-k8s.io/node",
+              "value": "fake",
+              "effect": "NoSchedule"
+            }
+          ],
+          "containers": [
+            {
+              "name": "worker",
+              "resources": {
+                "requests": {
+                  "cpu": "1000m",
+                  "memory": "33554432"
+                }
+              }
+            }
+          ]
+        },
+        "status": {
+          "phase": "Pending"
+        }
+      },
+      {
+        "metadata": {
+          "name": "workload-worker-7",
+          "namespace": "evaluation",
+          "ownerReferences": [
+            {
+              "uid": "job-v5-5c8d3848e7e8"
+            }
+          ],
+          "labels": {
+            "volcano.sh/task-spec": "worker",
+            "volcano.sh/task-index": "7"
+          }
+        },
+        "spec": {
+          "restartPolicy": "Never",
+          "nodeSelector": {
+            "type": "kwok",
+            "recovery.volcano-project/experiment": "evaluation"
+          },
+          "tolerations": [
+            {
+              "key": "kwok.x-k8s.io/node",
+              "value": "fake",
+              "effect": "NoSchedule"
+            }
+          ],
+          "containers": [
+            {
+              "name": "worker",
+              "resources": {
+                "requests": {
+                  "cpu": "1000m",
+                  "memory": "33554432"
+                }
+              }
+            }
+          ]
+        },
+        "status": {
+          "phase": "Pending"
+        }
+      },
+      {
+        "metadata": {
+          "name": "workload-worker-8",
+          "namespace": "evaluation",
+          "ownerReferences": [
+            {
+              "uid": "job-v5-5c8d3848e7e8"
+            }
+          ],
+          "labels": {
+            "volcano.sh/task-spec": "worker",
+            "volcano.sh/task-index": "8"
+          }
+        },
+        "spec": {
+          "restartPolicy": "Never",
+          "nodeSelector": {
+            "type": "kwok",
+            "recovery.volcano-project/experiment": "evaluation"
+          },
+          "tolerations": [
+            {
+              "key": "kwok.x-k8s.io/node",
+              "value": "fake",
+              "effect": "NoSchedule"
+            }
+          ],
+          "containers": [
+            {
+              "name": "worker",
+              "resources": {
+                "requests": {
+                  "cpu": "1000m",
+                  "memory": "33554432"
+                }
+              }
+            }
+          ]
+        },
+        "status": {
+          "phase": "Pending"
+        }
+      },
+      {
+        "metadata": {
+          "name": "workload-worker-9",
+          "namespace": "evaluation",
+          "ownerReferences": [
+            {
+              "uid": "job-v5-5c8d3848e7e8"
+            }
+          ],
+          "labels": {
+            "volcano.sh/task-spec": "worker",
+            "volcano.sh/task-index": "9"
+          }
+        },
+        "spec": {
+          "restartPolicy": "Never",
+          "nodeSelector": {
+            "type": "kwok",
+            "recovery.volcano-project/experiment": "evaluation"
+          },
+          "tolerations": [
+            {
+              "key": "kwok.x-k8s.io/node",
+              "value": "fake",
+              "effect": "NoSchedule"
+            }
+          ],
+          "containers": [
+            {
+              "name": "worker",
+              "resources": {
+                "requests": {
+                  "cpu": "1000m",
+                  "memory": "33554432"
+                }
+              }
+            }
+          ]
+        },
+        "status": {
+          "phase": "Pending"
+        }
+      },
+      {
+        "metadata": {
+          "name": "workload-worker-10",
+          "namespace": "evaluation",
+          "ownerReferences": [
+            {
+              "uid": "job-v5-5c8d3848e7e8"
+            }
+          ],
+          "labels": {
+            "volcano.sh/task-spec": "worker",
+            "volcano.sh/task-index": "10"
+          }
+        },
+        "spec": {
+          "restartPolicy": "Never",
+          "nodeSelector": {
+            "type": "kwok",
+            "recovery.volcano-project/experiment": "evaluation"
+          },
+          "tolerations": [
+            {
+              "key": "kwok.x-k8s.io/node",
+              "value": "fake",
+              "effect": "NoSchedule"
+            }
+          ],
+          "containers": [
+            {
+              "name": "worker",
+              "resources": {
+                "requests": {
+                  "cpu": "1000m",
+                  "memory": "33554432"
+                }
+              }
+            }
+          ]
+        },
+        "status": {
+          "phase": "Pending"
+        }
+      },
+      {
+        "metadata": {
+          "name": "workload-worker-11",
+          "namespace": "evaluation",
+          "ownerReferences": [
+            {
+              "uid": "job-v5-5c8d3848e7e8"
+            }
+          ],
+          "labels": {
+            "volcano.sh/task-spec": "worker",
+            "volcano.sh/task-index": "11"
+          }
+        },
+        "spec": {
+          "restartPolicy": "Never",
+          "nodeSelector": {
+            "type": "kwok",
+            "recovery.volcano-project/experiment": "evaluation"
+          },
+          "tolerations": [
+            {
+              "key": "kwok.x-k8s.io/node",
+              "value": "fake",
+              "effect": "NoSchedule"
+            }
+          ],
+          "containers": [
+            {
+              "name": "worker",
+              "resources": {
+                "requests": {
+                  "cpu": "1000m",
+                  "memory": "33554432"
+                }
+              }
+            }
+          ]
+        },
+        "status": {
+          "phase": "Pending"
+        }
+      },
+      {
+        "metadata": {
+          "name": "workload-worker-12",
+          "namespace": "evaluation",
+          "ownerReferences": [
+            {
+              "uid": "job-v5-5c8d3848e7e8"
+            }
+          ],
+          "labels": {
+            "volcano.sh/task-spec": "worker",
+            "volcano.sh/task-index": "12"
+          }
+        },
+        "spec": {
+          "restartPolicy": "Never",
+          "nodeSelector": {
+            "type": "kwok",
+            "recovery.volcano-project/experiment": "evaluation"
+          },
+          "tolerations": [
+            {
+              "key": "kwok.x-k8s.io/node",
+              "value": "fake",
+              "effect": "NoSchedule"
+            }
+          ],
+          "containers": [
+            {
+              "name": "worker",
+              "resources": {
+                "requests": {
+                  "cpu": "1000m",
+                  "memory": "33554432"
+                }
+              }
+            }
+          ]
+        },
+        "status": {
+          "phase": "Pending"
+        }
+      },
+      {
+        "metadata": {
+          "name": "workload-worker-13",
+          "namespace": "evaluation",
+          "ownerReferences": [
+            {
+              "uid": "job-v5-5c8d3848e7e8"
+            }
+          ],
+          "labels": {
+            "volcano.sh/task-spec": "worker",
+            "volcano.sh/task-index": "13"
+          }
+        },
+        "spec": {
+          "restartPolicy": "Never",
+          "nodeSelector": {
+            "type": "kwok",
+            "recovery.volcano-project/experiment": "evaluation"
+          },
+          "tolerations": [
+            {
+              "key": "kwok.x-k8s.io/node",
+              "value": "fake",
+              "effect": "NoSchedule"
+            }
+          ],
+          "containers": [
+            {
+              "name": "worker",
+              "resources": {
+                "requests": {
+                  "cpu": "1000m",
+                  "memory": "33554432"
+                }
+              }
+            }
+          ]
+        },
+        "status": {
+          "phase": "Pending"
+        }
+      },
+      {
+        "metadata": {
+          "name": "workload-worker-14",
+          "namespace": "evaluation",
+          "ownerReferences": [
+            {
+              "uid": "job-v5-5c8d3848e7e8"
+            }
+          ],
+          "labels": {
+            "volcano.sh/task-spec": "worker",
+            "volcano.sh/task-index": "14"
+          }
+        },
+        "spec": {
+          "restartPolicy": "Never",
+          "nodeSelector": {
+            "type": "kwok",
+            "recovery.volcano-project/experiment": "evaluation"
+          },
+          "tolerations": [
+            {
+              "key": "kwok.x-k8s.io/node",
+              "value": "fake",
+              "effect": "NoSchedule"
+            }
+          ],
+          "containers": [
+            {
+              "name": "worker",
+              "resources": {
+                "requests": {
+                  "cpu": "1000m",
+                  "memory": "33554432"
+                }
+              }
+            }
+          ]
+        },
+        "status": {
+          "phase": "Pending"
+        }
+      },
+      {
+        "metadata": {
+          "name": "workload-worker-15",
+          "namespace": "evaluation",
+          "ownerReferences": [
+            {
+              "uid": "job-v5-5c8d3848e7e8"
+            }
+          ],
+          "labels": {
+            "volcano.sh/task-spec": "worker",
+            "volcano.sh/task-index": "15"
+          }
+        },
+        "spec": {
+          "restartPolicy": "Never",
+          "nodeSelector": {
+            "type": "kwok",
+            "recovery.volcano-project/experiment": "evaluation"
+          },
+          "tolerations": [
+            {
+              "key": "kwok.x-k8s.io/node",
+              "value": "fake",
+              "effect": "NoSchedule"
+            }
+          ],
+          "containers": [
+            {
+              "name": "worker",
+              "resources": {
+                "requests": {
+                  "cpu": "1000m",
+                  "memory": "33554432"
+                }
+              }
+            }
+          ]
+        },
+        "status": {
+          "phase": "Pending"
+        }
+      },
+      {
+        "metadata": {
+          "name": "workload-worker-16",
+          "namespace": "evaluation",
+          "ownerReferences": [
+            {
+              "uid": "job-v5-5c8d3848e7e8"
+            }
+          ],
+          "labels": {
+            "volcano.sh/task-spec": "worker",
+            "volcano.sh/task-index": "16"
+          }
+        },
+        "spec": {
+          "restartPolicy": "Never",
+          "nodeSelector": {
+            "type": "kwok",
+            "recovery.volcano-project/experiment": "evaluation"
+          },
+          "tolerations": [
+            {
+              "key": "kwok.x-k8s.io/node",
+              "value": "fake",
+              "effect": "NoSchedule"
+            }
+          ],
+          "containers": [
+            {
+              "name": "worker",
+              "resources": {
+                "requests": {
+                  "cpu": "1000m",
+                  "memory": "33554432"
+                }
+              }
+            }
+          ]
+        },
+        "status": {
+          "phase": "Pending"
+        }
+      }
+    ]
+  },
+  "messages": {
+    "podgroup_phase": "Pending",
+    "pod_event_message": "",
+    "podgroup_message": ""
+  }
+}

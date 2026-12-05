@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="390" viewBox="0 0 960 390">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24" y="38" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#111827">Median recovery timing by stage</text>
+<text x="238" y="90" text-anchor="end" font-family="Arial,sans-serif" font-size="13" fill="#374151">diagnosis_s</text>
+<rect x="250" y="72" width="1.97" height="24" rx="6" fill="#1759d9"/>
+<text x="259.97" y="90" font-family="Arial,sans-serif" font-size="12" fill="#111827">0.008 s</text>
+<text x="238" y="136" text-anchor="end" font-family="Arial,sans-serif" font-size="13" fill="#374151">planning_exclusive_s</text>
+<rect x="250" y="118" width="2.95" height="24" rx="6" fill="#1759d9"/>
+<text x="260.95" y="136" font-family="Arial,sans-serif" font-size="12" fill="#111827">0.013 s</text>
+<text x="238" y="182" text-anchor="end" font-family="Arial,sans-serif" font-size="13" fill="#374151">validation_compute_s</text>
+<rect x="250" y="164" width="3.82" height="24" rx="6" fill="#1759d9"/>
+<text x="261.82" y="182" font-family="Arial,sans-serif" font-size="12" fill="#111827">0.016 s</text>
+<text x="238" y="228" text-anchor="end" font-family="Arial,sans-serif" font-size="13" fill="#374151">action_s</text>
+<rect x="250" y="210" width="128.85" height="24" rx="6" fill="#1759d9"/>
+<text x="386.85" y="228" font-family="Arial,sans-serif" font-size="12" fill="#111827">0.549 s</text>
+<text x="238" y="274" text-anchor="end" font-family="Arial,sans-serif" font-size="13" fill="#374151">submission_to_detection_s</text>
+<rect x="250" y="256" width="399.23" height="24" rx="6" fill="#1759d9"/>
+<text x="657.23" y="274" font-family="Arial,sans-serif" font-size="12" fill="#111827">1.701 s</text>
+<text x="238" y="320" text-anchor="end" font-family="Arial,sans-serif" font-size="13" fill="#374151">detection_to_assignment_observed_s</text>
+<rect x="250" y="302" width="605.00" height="24" rx="6" fill="#1759d9"/>
+<text x="863.00" y="320" font-family="Arial,sans-serif" font-size="12" fill="#111827">2.577 s</text>
+</svg>

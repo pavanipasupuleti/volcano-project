@@ -1,0 +1,9 @@
+method,message_treatment,cases,exact_matches,exact_set_accuracy
+message_baseline,provided,28,20,0.7142857142857143
+message_baseline,withheld,28,4,0.14285714285714285
+structural,provided,28,27,0.9642857142857143
+structural,withheld,28,24,0.8571428571428571
+without_reservations,provided,28,12,0.42857142857142855
+without_reservations,withheld,28,12,0.42857142857142855
+without_selectors_taints,provided,28,15,0.5357142857142857
+without_selectors_taints,withheld,28,12,0.42857142857142855

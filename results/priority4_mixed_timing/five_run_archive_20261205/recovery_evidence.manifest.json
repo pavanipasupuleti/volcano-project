@@ -1,0 +1,503 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-05T17:44:24.227937+00:00",
+  "scope": "5 mixed timing repetitions and one standalone CPU timed recovery run",
+  "archive": "recovery_evidence.zip",
+  "files": [
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/campaign.json",
+      "size_bytes": 6767,
+      "sha256": "5289b755a664b8ee8134efcad962919847a87398fabc91191f41308b8b437177"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/environment.json",
+      "size_bytes": 8194,
+      "sha256": "29f0820ac0040fcb058e63a9d9ba53df6c7eb97b16f3d2ff66df53210788811a"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/run-01.log",
+      "size_bytes": 7617,
+      "sha256": "6ebdf584274fe86e48f01854b9a1d43e6b12f2748250e9eb8b46fb6fa7c04709"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/run-02.log",
+      "size_bytes": 7617,
+      "sha256": "eba1d44297580d7de675b85d6bc1e8711805a3a4e9b782e679697a459094ce51"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/run-03.log",
+      "size_bytes": 6968,
+      "sha256": "44b32999d2dcd1615cbe0f41b3cd2173a168b2683aaebb57195b09b28301f8c0"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/run-04.log",
+      "size_bytes": 7610,
+      "sha256": "557243ffc9fa4c3d10c04e1ddab328ae88f86cec8f397f123c1c8453cede72f3"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/run-05.log",
+      "size_bytes": 7615,
+      "sha256": "2fbaebce96323f7f42153a622b2b274b18683df72159c99927ae6d5e9786fa26"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/01/connected-smoke-7fe5ea8eb1dd/ownership.json",
+      "size_bytes": 261,
+      "sha256": "d93e35b8515a7a6a6d767518af7555a438458ac29c48d2ec0c38f5baa092ce97"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/01/connected-smoke-7fe5ea8eb1dd/result.json",
+      "size_bytes": 7340,
+      "sha256": "e085a9ebd9e2b1e3922053c5a8232da17b6ccc4ac410bce90512b3d413ff81b5"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/01/connected-smoke-7fe5ea8eb1dd/workflow/1-action-intent.json",
+      "size_bytes": 329,
+      "sha256": "150c855dd7fb00f79fb2e48a72560cfb3ab613c52a590ac2ae18890ec17253b0"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/01/connected-smoke-7fe5ea8eb1dd/workflow/1-observation.json",
+      "size_bytes": 260533,
+      "sha256": "9c61d37ab231bb41c3e8f75ef795386f04bc46c881d4c34a2e9f637c38ee9e9e"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/01/connected-smoke-7fe5ea8eb1dd/workflow/1-plan.json",
+      "size_bytes": 29362,
+      "sha256": "e1739097f0c971470121b6e6c5ea6b2405494e266ca284acabec87760db12974"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/01/connected-smoke-7fe5ea8eb1dd/workflow/1-validation.json",
+      "size_bytes": 308031,
+      "sha256": "54ed85aa1d5fb168e0e52f6902b51fa570d24f2eae8351a4d0b5138813882570"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/01/connected-smoke-7fe5ea8eb1dd/workflow/2-action-intent.json",
+      "size_bytes": 1756,
+      "sha256": "d341fa9ebc62cf8f3365981ce2b07604e85fdba405ac52fbaf1e580c3b65e1c3"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/01/connected-smoke-7fe5ea8eb1dd/workflow/2-observation.json",
+      "size_bytes": 260397,
+      "sha256": "50429376b8248660c258cd53c6db5c50ac0b198af5db5f0e5139ca83fa6c52ae"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/01/connected-smoke-7fe5ea8eb1dd/workflow/2-plan.json",
+      "size_bytes": 27900,
+      "sha256": "74d248856326e162df22f87ecb7e487936de01967b27cfda85ea3ed892bd34e1"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/01/connected-smoke-7fe5ea8eb1dd/workflow/2-validation.json",
+      "size_bytes": 306327,
+      "sha256": "26571991131556f17d1b2c96b968da1fd3d18a3298164b2545cd0d3b21cc7659"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/01/connected-smoke-7fe5ea8eb1dd/workflow/3-observation.json",
+      "size_bytes": 281762,
+      "sha256": "96a6eae80fa753253005b0962e19adac0938ea6469334a3f5c80538448d326a1"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/01/connected-smoke-7fe5ea8eb1dd/workflow/3-plan.json",
+      "size_bytes": 14735,
+      "sha256": "054498aa98509f9fd1405ad59a8f24e41afe4ac62352a87ea751864f38113f2c"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/01/connected-smoke-7fe5ea8eb1dd/workflow/4-observation.json",
+      "size_bytes": 283207,
+      "sha256": "c0b94de2bf02dfb647cfbedc07446a784f593957b79abcf13c56721e37638597"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/01/connected-smoke-7fe5ea8eb1dd/workflow/4-plan.json",
+      "size_bytes": 5392,
+      "sha256": "709ddab01eb63730fd215d1a8579faa378f81863e6fff83798fbb465a1880cd5"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/01/connected-smoke-7fe5ea8eb1dd/workflow/result.json",
+      "size_bytes": 255,
+      "sha256": "e1baa0718747e9351b1f2bf6a50b871ef9d8258cf7e29e9f117a048ca215f589"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/01/connected-smoke-7fe5ea8eb1dd/workflow/timings.json",
+      "size_bytes": 6388,
+      "sha256": "70b84e51d9db30064d18c19a9b8296969d980e65b386c5d47f8064e0e6a9157b"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/02/connected-smoke-2e3598f10454/ownership.json",
+      "size_bytes": 261,
+      "sha256": "7f1499f0031a96c1bc50215e4b9dee6c0965368ff397ba49cf600260bd5b8b7e"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/02/connected-smoke-2e3598f10454/result.json",
+      "size_bytes": 7340,
+      "sha256": "5937a34b7abe2fc98bc52dcf48e68d9bb430ac2bd665ae17a0c0ed7e7d5bfe5f"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/02/connected-smoke-2e3598f10454/workflow/1-action-intent.json",
+      "size_bytes": 329,
+      "sha256": "b1a38c0d3fe2c539fc77f54beb8e72792e944aa189d1d39f9d92674668b5efa8"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/02/connected-smoke-2e3598f10454/workflow/1-observation.json",
+      "size_bytes": 260535,
+      "sha256": "ca423084ae876b45e09fa03dd1c47cc6763f4ec48af82f95ee1f23408f8f85b2"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/02/connected-smoke-2e3598f10454/workflow/1-plan.json",
+      "size_bytes": 29362,
+      "sha256": "a758cd6613650b53fee27481c18663e090e9a9fa972b1f31eec01f457e0ffd2e"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/02/connected-smoke-2e3598f10454/workflow/1-validation.json",
+      "size_bytes": 308033,
+      "sha256": "e79b82010b429f0ac21ebbcc04a5ef06f7545dd183c74d32ebf23dfb231d6909"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/02/connected-smoke-2e3598f10454/workflow/2-action-intent.json",
+      "size_bytes": 1756,
+      "sha256": "1f94fa53fee24b1eef140419775549f8f5df1c78bcd2bc586a2d760c7602dcca"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/02/connected-smoke-2e3598f10454/workflow/2-observation.json",
+      "size_bytes": 260399,
+      "sha256": "fa8d77d9dcede52aa8cbbaa2bf265add64d2eddb4437015d09dabce7a02f31e7"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/02/connected-smoke-2e3598f10454/workflow/2-plan.json",
+      "size_bytes": 27900,
+      "sha256": "da6a1acb38541fd69573c5e399035a05025877af255b7990f62d3e904de78c1f"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/02/connected-smoke-2e3598f10454/workflow/2-validation.json",
+      "size_bytes": 306329,
+      "sha256": "5de5bb57d132b3494fbfcecd2d404ebcbec6ff4cb708d2d7f8a8b85a846cc291"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/02/connected-smoke-2e3598f10454/workflow/3-observation.json",
+      "size_bytes": 281764,
+      "sha256": "efceb4782bc9b737df7379882edea11207292d98d563962d1edfa0dcc897d89c"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/02/connected-smoke-2e3598f10454/workflow/3-plan.json",
+      "size_bytes": 14735,
+      "sha256": "93f1b6eb442887a1f5c768ad81197e22584936fa434749ce79482904bf16f165"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/02/connected-smoke-2e3598f10454/workflow/4-observation.json",
+      "size_bytes": 283209,
+      "sha256": "10809b25c7e493a21c41d58391e38f5e8767002d2cf951fbb422751f3995fffb"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/02/connected-smoke-2e3598f10454/workflow/4-plan.json",
+      "size_bytes": 5392,
+      "sha256": "44a5fbc5eced978704a97e3db2d9b3e4ba0cb880117968ba05701e59c664754d"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/02/connected-smoke-2e3598f10454/workflow/result.json",
+      "size_bytes": 256,
+      "sha256": "8a1bd927074c0c36a5f5d60de907fcb1e1a5670cd69e8de1b57df7cae56fd036"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/02/connected-smoke-2e3598f10454/workflow/timings.json",
+      "size_bytes": 6386,
+      "sha256": "eca68a65a3654b407d3f99920da8916df0d864593f31d5da84ad3936f0f47ee5"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/03/connected-smoke-077f6520bdfb/ownership.json",
+      "size_bytes": 261,
+      "sha256": "99a0f05a9e3aa3f027c56f4f690c9ab564a4beb3d7b5e3cdd65506ed9d05e39b"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/03/connected-smoke-077f6520bdfb/result.json",
+      "size_bytes": 6691,
+      "sha256": "e5fb160fbac1cbcaca196acf7a40c8d110f4251fdefe00f707e0e7a121f04a8b"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/03/connected-smoke-077f6520bdfb/workflow/1-action-intent.json",
+      "size_bytes": 329,
+      "sha256": "fa448d75b0e019277db7045e606bac9a5d50f6078cd53bef26258999fdcdec4b"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/03/connected-smoke-077f6520bdfb/workflow/1-observation.json",
+      "size_bytes": 260185,
+      "sha256": "2b1d9c5b20afc79cc6f7657ae8ea62265a919f8dbfd0b83cf20ef7b69a7cb070"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/03/connected-smoke-077f6520bdfb/workflow/1-plan.json",
+      "size_bytes": 29362,
+      "sha256": "db46be453a786d4996fe5c7285f0006e502f4ce532439c4a653393c998c9d9fb"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/03/connected-smoke-077f6520bdfb/workflow/1-validation.json",
+      "size_bytes": 307663,
+      "sha256": "a3a6c3b5c2f5e7812638c4223a4899e764230b149d54bfa2d47cc82119a0ed48"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/03/connected-smoke-077f6520bdfb/workflow/2-action-intent.json",
+      "size_bytes": 1756,
+      "sha256": "c6a239c0ca6631374ed8aea44ff15808234ef03f61e8a3109b55f6caf798de58"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/03/connected-smoke-077f6520bdfb/workflow/2-observation.json",
+      "size_bytes": 260399,
+      "sha256": "ae5045a0c5a70324b3fbabde66486cb9205ae8d49bc7898c14caad770bf82c42"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/03/connected-smoke-077f6520bdfb/workflow/2-plan.json",
+      "size_bytes": 27900,
+      "sha256": "6f9e22557e5c6949fb018165d4ab7915bfa8a36b865e530541b54de7fd579b8b"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/03/connected-smoke-077f6520bdfb/workflow/2-validation.json",
+      "size_bytes": 306329,
+      "sha256": "7540c9cce3dc65a422cae03e07383633a0870acfaac972a4f0e380ede38c212f"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/03/connected-smoke-077f6520bdfb/workflow/3-observation.json",
+      "size_bytes": 283209,
+      "sha256": "f36c2d01a6e321e82ecc962a7ebe763506c54368be298b56c15d357859551f72"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/03/connected-smoke-077f6520bdfb/workflow/3-plan.json",
+      "size_bytes": 5392,
+      "sha256": "8a8eab5a971e8878a8d43bb84052b0cef86c9abbd97c0bb63d6cdfcfe1b6ef1f"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/03/connected-smoke-077f6520bdfb/workflow/result.json",
+      "size_bytes": 256,
+      "sha256": "5ad35720f765100b69aa8ecb1b52f8e02a86aa9a6c4f8fa42a61552e57bb44d1"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/03/connected-smoke-077f6520bdfb/workflow/timings.json",
+      "size_bytes": 5779,
+      "sha256": "dc34b6c07c86191fc8f0a6ce352fdbff9ba7e8083dee6f0cf58598f93b49f049"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/04/connected-smoke-ff3ab4c6e401/ownership.json",
+      "size_bytes": 261,
+      "sha256": "4dc56c58530575fe23dc1c2e7db7f719f758832386347c2557e117cefb0a5f8d"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/04/connected-smoke-ff3ab4c6e401/result.json",
+      "size_bytes": 7333,
+      "sha256": "ef1f4baeedcbfd53637e2b71e5ae2f598d5439698edd57e855a918c625ca0842"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/04/connected-smoke-ff3ab4c6e401/workflow/1-action-intent.json",
+      "size_bytes": 329,
+      "sha256": "69936afa81e94fdf20540f08e6efcdf659e16205c501988d3b44597ccb76568b"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/04/connected-smoke-ff3ab4c6e401/workflow/1-observation.json",
+      "size_bytes": 260185,
+      "sha256": "e48be96ebea504ae2e8b14096acfc458acfdb8e32e1732ae092f37ccf788c255"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/04/connected-smoke-ff3ab4c6e401/workflow/1-plan.json",
+      "size_bytes": 29362,
+      "sha256": "d6ecc6e57a01669142f463a359ba6b11bc923647d270196dc68c2c120d6f1743"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/04/connected-smoke-ff3ab4c6e401/workflow/1-validation.json",
+      "size_bytes": 308033,
+      "sha256": "aab8b1d69e35f300e0bf2764bf08c49212e0489e922f515257b40028565e9201"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/04/connected-smoke-ff3ab4c6e401/workflow/2-action-intent.json",
+      "size_bytes": 1756,
+      "sha256": "20ad1fa8a3bb340f62338afaf0269153fb5da8753ce7a60b79c5482624bf2cfd"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/04/connected-smoke-ff3ab4c6e401/workflow/2-observation.json",
+      "size_bytes": 260399,
+      "sha256": "81dd01fe022581555120e7772394dc84e1bd232376bfae847f972ebc75be6ff0"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/04/connected-smoke-ff3ab4c6e401/workflow/2-plan.json",
+      "size_bytes": 27900,
+      "sha256": "310af3a6531e00db1ae5e8030b28657fcef31dafb5f8a45231b9d4c96f031be5"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/04/connected-smoke-ff3ab4c6e401/workflow/2-validation.json",
+      "size_bytes": 306329,
+      "sha256": "a091239d824c816efe2dc1f550f18b8204962974a6d6b93547665d6ccc39f8d7"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/04/connected-smoke-ff3ab4c6e401/workflow/3-observation.json",
+      "size_bytes": 281794,
+      "sha256": "de03ac8e0a384da59ee455b5f9d157c6094ac94629de450a970664cd3aada5ea"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/04/connected-smoke-ff3ab4c6e401/workflow/3-plan.json",
+      "size_bytes": 14735,
+      "sha256": "f00c1bca35b8a1fd6c224ba9f5f8c8439f88ff05ee34e218e44aecc3f0f9099e"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/04/connected-smoke-ff3ab4c6e401/workflow/4-observation.json",
+      "size_bytes": 283209,
+      "sha256": "fe65ddc9458330c7a3f753bc1a48937a974cc843df770d45377e3e8dab345a08"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/04/connected-smoke-ff3ab4c6e401/workflow/4-plan.json",
+      "size_bytes": 5392,
+      "sha256": "ac5c3d31561687c06fafec0710cf60b8bc50ca754f1340a1bea110e1e7a786c9"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/04/connected-smoke-ff3ab4c6e401/workflow/result.json",
+      "size_bytes": 256,
+      "sha256": "58790a6598eece230181aa78c392400c62d02319aec0308b92c0b9d2af4162db"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/04/connected-smoke-ff3ab4c6e401/workflow/timings.json",
+      "size_bytes": 6379,
+      "sha256": "8a31470b0f42c07472f796dcbee26993fa78a93ab13ee329bee23792c8c7b98c"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/05/connected-smoke-73f6754eb886/ownership.json",
+      "size_bytes": 261,
+      "sha256": "79fd7ab30b84f83edaf8c86a8160890d960ecd93fb360b521356b7282b0acc09"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/05/connected-smoke-73f6754eb886/result.json",
+      "size_bytes": 7338,
+      "sha256": "b38be28760b08e5ed387b7736f6b53af0bda37f2eac35b76e9c18cac423df801"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/05/connected-smoke-73f6754eb886/workflow/1-action-intent.json",
+      "size_bytes": 329,
+      "sha256": "ff45f1c5dcabfca89adc2af64b5297b47931837870a702880df0433e8642c757"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/05/connected-smoke-73f6754eb886/workflow/1-observation.json",
+      "size_bytes": 260185,
+      "sha256": "be0822dfd3c9e653bccb1c36ff272a2d1f723b42eb85b0c58f1920e97c2ff539"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/05/connected-smoke-73f6754eb886/workflow/1-plan.json",
+      "size_bytes": 29362,
+      "sha256": "5357e981d3c1962aed80b0b4bb1a261129a2d648753168639d7bb3e8eb2b1e67"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/05/connected-smoke-73f6754eb886/workflow/1-validation.json",
+      "size_bytes": 307663,
+      "sha256": "565a36000b4dcd5e0910f5f46eea4aeca6899780af23c6524a6138784dcdfb53"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/05/connected-smoke-73f6754eb886/workflow/2-action-intent.json",
+      "size_bytes": 1756,
+      "sha256": "e1cb947fbaf53ec2d3443f9efe1b5a7404584e725a479dcd8da284388f474b00"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/05/connected-smoke-73f6754eb886/workflow/2-observation.json",
+      "size_bytes": 260049,
+      "sha256": "1c4dfad57829c1ae4aeb7371639461ff2c14e6497adc3f9309ab332155250da2"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/05/connected-smoke-73f6754eb886/workflow/2-plan.json",
+      "size_bytes": 27900,
+      "sha256": "53a9f76935eb42f736c3230e75f38c1baf1149e53044f23ac556d0ae0585166c"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/05/connected-smoke-73f6754eb886/workflow/2-validation.json",
+      "size_bytes": 305959,
+      "sha256": "802de2b593b3a06ab1466501825e4feca58fa95c883a06d7fd25a88f652ee48f"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/05/connected-smoke-73f6754eb886/workflow/3-observation.json",
+      "size_bytes": 281764,
+      "sha256": "5509f270bd4307e01678753606c98cfae83e04f3e686e1302dbb55a68bc7a25f"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/05/connected-smoke-73f6754eb886/workflow/3-plan.json",
+      "size_bytes": 14735,
+      "sha256": "cccbf3d7f5fdb04d7606a43ab60eab2e9b67e535817bff270bfaaba1a90e5c47"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/05/connected-smoke-73f6754eb886/workflow/4-observation.json",
+      "size_bytes": 283209,
+      "sha256": "1e71be38a1b655546fc1b323f95175f2a9a964510543d2b610b245cdffb8bbd7"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/05/connected-smoke-73f6754eb886/workflow/4-plan.json",
+      "size_bytes": 5392,
+      "sha256": "0dc0982ad30525c6751aae4735f98b65428bc8d9301d51f60d97e2282d510af8"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/05/connected-smoke-73f6754eb886/workflow/result.json",
+      "size_bytes": 256,
+      "sha256": "91801d1ba23b3db6339c0f7001290a8e499b4efb498f4abc0caccec4c9ebc531"
+    },
+    {
+      "path": "outputs/priority4-mixed-5-20261205_214001/runs/05/connected-smoke-73f6754eb886/workflow/timings.json",
+      "size_bytes": 6384,
+      "sha256": "85d4be7e79f8155292d5d69985de3cc07d9d9849f77b947f59487b82bbc16378"
+    },
+    {
+      "path": "outputs/connected-smoke-55dbc3f34e09/ownership.json",
+      "size_bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "outputs/connected-smoke-55dbc3f34e09/patch-observations/001.json",
+      "size_bytes": 3977,
+      "sha256": "58d4c303291808e2b038b41334d02b619c4c6a53620b3b86762e47e0ad8635ec"
+    },
+    {
+      "path": "outputs/connected-smoke-55dbc3f34e09/patch-observations/002.json",
+      "size_bytes": 3651,
+      "sha256": "defe071244b9f207ed5334bd355f422f6af8d42450713b3e95235a37be5a8aa8"
+    },
+    {
+      "path": "outputs/connected-smoke-55dbc3f34e09/patch-observations/003.json",
+      "size_bytes": 4066,
+      "sha256": "a18118e0bb4ed7fb3a8ec4938cd557e931b1983b0b30c19bf58a656db2bdb70b"
+    },
+    {
+      "path": "outputs/connected-smoke-55dbc3f34e09/patch-observations/004.json",
+      "size_bytes": 3831,
+      "sha256": "55dd5abc2a4ea98e3b6b8d2b2923b7b809733697fac77ed47dbf631985ac80f1"
+    },
+    {
+      "path": "outputs/connected-smoke-55dbc3f34e09/result.json",
+      "size_bytes": 4957,
+      "sha256": "c66ebf46e2ac9c8721783716975828e0dca3626de14ec83ea316b42be4ba57e2"
+    },
+    {
+      "path": "outputs/connected-smoke-55dbc3f34e09/workflow/1-action-intent.json",
+      "size_bytes": 1756,
+      "sha256": "a58a112f11bcccfe1c62a1958f0de20e99ab0d7c6ba023977f98f78977886649"
+    },
+    {
+      "path": "outputs/connected-smoke-55dbc3f34e09/workflow/1-observation.json",
+      "size_bytes": 260397,
+      "sha256": "9a25dbfb7a7a7538b3c4a5ac42c9b0b14132eec3689ecc2594ebae67459fdfa8"
+    },
+    {
+      "path": "outputs/connected-smoke-55dbc3f34e09/workflow/1-plan.json",
+      "size_bytes": 27900,
+      "sha256": "2b849152705cec2097bbb14159ca28ce0cb7815f1074f1739b177e8155b3675b"
+    },
+    {
+      "path": "outputs/connected-smoke-55dbc3f34e09/workflow/1-validation.json",
+      "size_bytes": 306327,
+      "sha256": "cf053f88d3d57c854135bf279ecb6e96018fb71488afc05db5951963ca97d57e"
+    },
+    {
+      "path": "outputs/connected-smoke-55dbc3f34e09/workflow/2-observation.json",
+      "size_bytes": 283203,
+      "sha256": "a67b429c99e08d9861643f691530f0bfc6687783e082b04399e4b3a1fe75c09e"
+    },
+    {
+      "path": "outputs/connected-smoke-55dbc3f34e09/workflow/2-plan.json",
+      "size_bytes": 5392,
+      "sha256": "3b61c828e4f28545481ec5c220dd7a4e257c18b2e818ade72bbf1e12dd9e2180"
+    },
+    {
+      "path": "outputs/connected-smoke-55dbc3f34e09/workflow/result.json",
+      "size_bytes": 256,
+      "sha256": "f3333726131f06dacfd95e5e2aca27839e908fe6836f05adc30a21e0d50698af"
+    },
+    {
+      "path": "outputs/connected-smoke-55dbc3f34e09/workflow/timings.json",
+      "size_bytes": 4196,
+      "sha256": "88062b575e87c8ea96c05d4e03a70d20fec1703474e105882d8d5b8624517a60"
+    }
+  ]
+}

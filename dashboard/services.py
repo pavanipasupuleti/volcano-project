@@ -67,6 +67,65 @@ def experiments():
     return read_json(ROOT / cfg['metrics']), read_json(ROOT / cfg['timing'])
 
 
+def performance_data():
+    """Load captured recovery timings and environment metadata for the dashboard.
+
+    Keep absent measurements as None. The mixed campaign is authoritative for
+    its three repetitions; standalone timed recovery runs are appended once by
+    run ID so the dashboard can show newer CPU smoke runs without duplication.
+    """
+    cfg = settings()
+    report = read_json(ROOT / cfg['timing'])
+    rows = [dict(row) for row in report.get('rows', [])]
+    known = {row.get('run_id') for row in rows if row.get('run_id')}
+    for result_path in (ROOT / 'outputs').glob('connected-smoke-*/result.json'):
+        try:
+            result = read_json(result_path)
+        except (OSError, ValueError):
+            continue
+        timing = result.get('timings') or {}
+        run_id = result_path.parent.name
+        if run_id in known or timing.get('schema_version') != 1:
+            continue
+        stages = timing.get('stages') or {}
+        capacity = timing.get('confirmed_added_capacity') or {}
+        rows.append({
+            'run_id': run_id,
+            'case': result.get('case', 'unknown'),
+            'status': result.get('status', 'unknown'),
+            'cleanup': result.get('cleanup', 'unknown'),
+            'action_count': result.get('action_count'),
+            'confirmed_added_nodes': capacity.get('nodes', result.get('added_nodes')),
+            'confirmed_added_cpu_m': capacity.get('cpu_m', result.get('added_cpu_m')),
+            'confirmed_added_memory_bytes': capacity.get('memory_bytes', result.get('added_memory_bytes')),
+            **{key: stages.get(key) for key in (
+                'observation_s', 'validation_observation_s', 'diagnosis_s',
+                'planning_exclusive_s', 'validation_compute_s', 'action_s')},
+            **{key: timing.get(key) for key in (
+                'workflow_wall_s', 'submission_to_detection_s',
+                'detection_to_assignment_observed_s',
+                'first_action_to_assignment_observed_s', 'setup_s',
+                'cleanup_s', 'experiment_wall_s')},
+            'assignment_observed': timing.get('assignment_observed'),
+            'application_ready_s': timing.get('application_ready_s'),
+            'application_completion_s': timing.get('application_completion_s'),
+            'source': 'Standalone timed run',
+        })
+    for row in rows:
+        row.setdefault('source', 'Mixed-fault timing campaign')
+        row.setdefault('assignment_observed', row.get('status') == 'successful_repair')
+        row.setdefault('application_ready_s', None)
+        row.setdefault('application_completion_s', None)
+    rows.sort(key=lambda row: (row.get('case', ''), row.get('run_id', '')))
+    environment_path = ROOT / cfg.get('environment', '') if cfg.get('environment') else None
+    environment = read_json(environment_path) if environment_path and environment_path.is_file() else {}
+    toolchain_path = ROOT / cfg.get('cluster_toolchain', '') if cfg.get('cluster_toolchain') else None
+    environment['supplemental_cluster_toolchain'] = (
+        read_json(toolchain_path) if toolchain_path and toolchain_path.is_file() else {}
+    )
+    return report, rows, environment
+
+
 def dataset(name):
     path = ROOT / settings()['datasets'][name]
     if path.suffix == '.json':

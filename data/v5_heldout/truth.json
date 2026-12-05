@@ -1,0 +1,1250 @@
+[
+  {
+    "run_id": "v5-27aef4bdb52a",
+    "family": "cpu",
+    "variant": 0,
+    "causes": [
+      "insufficient_cpu"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 2,
+    "allocatable_cpu_m_per_node": 2000,
+    "allocatable_memory_mib_per_node": 4096,
+    "reserved_cpu_m_per_node": 300,
+    "reserved_memory_mib_per_node": 256,
+    "concurrent_tenant": false,
+    "message_treatment": "provided",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-1a23c9cf23f5",
+    "family": "cpu",
+    "variant": 1,
+    "causes": [
+      "insufficient_cpu"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 3,
+    "allocatable_cpu_m_per_node": 3000,
+    "allocatable_memory_mib_per_node": 6144,
+    "reserved_cpu_m_per_node": 500,
+    "reserved_memory_mib_per_node": 384,
+    "concurrent_tenant": true,
+    "message_treatment": "provided",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-b37bee6e708c",
+    "family": "cpu",
+    "variant": 2,
+    "causes": [
+      "insufficient_cpu"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 4,
+    "allocatable_cpu_m_per_node": 4000,
+    "allocatable_memory_mib_per_node": 8192,
+    "reserved_cpu_m_per_node": 700,
+    "reserved_memory_mib_per_node": 512,
+    "concurrent_tenant": false,
+    "message_treatment": "provided",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-24912502f9ca",
+    "family": "cpu",
+    "variant": 3,
+    "causes": [
+      "insufficient_cpu"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 2,
+    "allocatable_cpu_m_per_node": 5000,
+    "allocatable_memory_mib_per_node": 12288,
+    "reserved_cpu_m_per_node": 900,
+    "reserved_memory_mib_per_node": 1024,
+    "concurrent_tenant": true,
+    "message_treatment": "provided",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-5429a57d26a5",
+    "family": "cpu",
+    "variant": 4,
+    "causes": [
+      "insufficient_cpu"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 3,
+    "allocatable_cpu_m_per_node": 6000,
+    "allocatable_memory_mib_per_node": 16384,
+    "reserved_cpu_m_per_node": 1100,
+    "reserved_memory_mib_per_node": 1536,
+    "concurrent_tenant": false,
+    "message_treatment": "withheld",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-4ca54f811c2c",
+    "family": "cpu",
+    "variant": 5,
+    "causes": [
+      "insufficient_cpu"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 4,
+    "allocatable_cpu_m_per_node": 8000,
+    "allocatable_memory_mib_per_node": 24576,
+    "reserved_cpu_m_per_node": 1400,
+    "reserved_memory_mib_per_node": 2048,
+    "concurrent_tenant": true,
+    "message_treatment": "withheld",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-065e1576139a",
+    "family": "cpu",
+    "variant": 6,
+    "causes": [
+      "insufficient_cpu"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 2,
+    "allocatable_cpu_m_per_node": 10000,
+    "allocatable_memory_mib_per_node": 32768,
+    "reserved_cpu_m_per_node": 1800,
+    "reserved_memory_mib_per_node": 3072,
+    "concurrent_tenant": false,
+    "message_treatment": "withheld",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-9b7314d2647f",
+    "family": "cpu",
+    "variant": 7,
+    "causes": [
+      "insufficient_cpu"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 4,
+    "allocatable_cpu_m_per_node": 12000,
+    "allocatable_memory_mib_per_node": 32768,
+    "reserved_cpu_m_per_node": 2200,
+    "reserved_memory_mib_per_node": 4096,
+    "concurrent_tenant": true,
+    "message_treatment": "withheld",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-ceb197af9811",
+    "family": "memory",
+    "variant": 0,
+    "causes": [
+      "insufficient_memory"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 2,
+    "allocatable_cpu_m_per_node": 2000,
+    "allocatable_memory_mib_per_node": 4096,
+    "reserved_cpu_m_per_node": 300,
+    "reserved_memory_mib_per_node": 256,
+    "concurrent_tenant": false,
+    "message_treatment": "provided",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-f9b451a160e0",
+    "family": "memory",
+    "variant": 1,
+    "causes": [
+      "insufficient_memory"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 3,
+    "allocatable_cpu_m_per_node": 3000,
+    "allocatable_memory_mib_per_node": 6144,
+    "reserved_cpu_m_per_node": 500,
+    "reserved_memory_mib_per_node": 384,
+    "concurrent_tenant": true,
+    "message_treatment": "provided",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-fd6aa4397a6a",
+    "family": "memory",
+    "variant": 2,
+    "causes": [
+      "insufficient_memory"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 4,
+    "allocatable_cpu_m_per_node": 4000,
+    "allocatable_memory_mib_per_node": 8192,
+    "reserved_cpu_m_per_node": 700,
+    "reserved_memory_mib_per_node": 512,
+    "concurrent_tenant": false,
+    "message_treatment": "provided",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-897b25c74c20",
+    "family": "memory",
+    "variant": 3,
+    "causes": [
+      "insufficient_memory"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 2,
+    "allocatable_cpu_m_per_node": 5000,
+    "allocatable_memory_mib_per_node": 12288,
+    "reserved_cpu_m_per_node": 900,
+    "reserved_memory_mib_per_node": 1024,
+    "concurrent_tenant": true,
+    "message_treatment": "provided",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-e05789692083",
+    "family": "memory",
+    "variant": 4,
+    "causes": [
+      "insufficient_memory"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 3,
+    "allocatable_cpu_m_per_node": 6000,
+    "allocatable_memory_mib_per_node": 16384,
+    "reserved_cpu_m_per_node": 1100,
+    "reserved_memory_mib_per_node": 1536,
+    "concurrent_tenant": false,
+    "message_treatment": "withheld",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-3a04a2acd453",
+    "family": "memory",
+    "variant": 5,
+    "causes": [
+      "insufficient_memory"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 4,
+    "allocatable_cpu_m_per_node": 8000,
+    "allocatable_memory_mib_per_node": 24576,
+    "reserved_cpu_m_per_node": 1400,
+    "reserved_memory_mib_per_node": 2048,
+    "concurrent_tenant": true,
+    "message_treatment": "withheld",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-aa7902eaa72f",
+    "family": "memory",
+    "variant": 6,
+    "causes": [
+      "insufficient_memory"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 2,
+    "allocatable_cpu_m_per_node": 10000,
+    "allocatable_memory_mib_per_node": 32768,
+    "reserved_cpu_m_per_node": 1800,
+    "reserved_memory_mib_per_node": 3072,
+    "concurrent_tenant": false,
+    "message_treatment": "withheld",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-67a033375bc2",
+    "family": "memory",
+    "variant": 7,
+    "causes": [
+      "insufficient_memory"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 4,
+    "allocatable_cpu_m_per_node": 12000,
+    "allocatable_memory_mib_per_node": 32768,
+    "reserved_cpu_m_per_node": 2200,
+    "reserved_memory_mib_per_node": 4096,
+    "concurrent_tenant": true,
+    "message_treatment": "withheld",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-204b6fa1a19c",
+    "family": "selector",
+    "variant": 0,
+    "causes": [
+      "node_selector_mismatch"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 2,
+    "allocatable_cpu_m_per_node": 2000,
+    "allocatable_memory_mib_per_node": 4096,
+    "reserved_cpu_m_per_node": 300,
+    "reserved_memory_mib_per_node": 256,
+    "concurrent_tenant": false,
+    "message_treatment": "provided",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-343c35d1bf4b",
+    "family": "selector",
+    "variant": 1,
+    "causes": [
+      "node_selector_mismatch"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 3,
+    "allocatable_cpu_m_per_node": 3000,
+    "allocatable_memory_mib_per_node": 6144,
+    "reserved_cpu_m_per_node": 500,
+    "reserved_memory_mib_per_node": 384,
+    "concurrent_tenant": true,
+    "message_treatment": "provided",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-60883d10c058",
+    "family": "selector",
+    "variant": 2,
+    "causes": [
+      "node_selector_mismatch"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 4,
+    "allocatable_cpu_m_per_node": 4000,
+    "allocatable_memory_mib_per_node": 8192,
+    "reserved_cpu_m_per_node": 700,
+    "reserved_memory_mib_per_node": 512,
+    "concurrent_tenant": false,
+    "message_treatment": "provided",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-9815dd4674b9",
+    "family": "selector",
+    "variant": 3,
+    "causes": [
+      "node_selector_mismatch"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 2,
+    "allocatable_cpu_m_per_node": 5000,
+    "allocatable_memory_mib_per_node": 12288,
+    "reserved_cpu_m_per_node": 900,
+    "reserved_memory_mib_per_node": 1024,
+    "concurrent_tenant": true,
+    "message_treatment": "provided",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-9ce5a44eb618",
+    "family": "selector",
+    "variant": 4,
+    "causes": [
+      "node_selector_mismatch"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 3,
+    "allocatable_cpu_m_per_node": 6000,
+    "allocatable_memory_mib_per_node": 16384,
+    "reserved_cpu_m_per_node": 1100,
+    "reserved_memory_mib_per_node": 1536,
+    "concurrent_tenant": false,
+    "message_treatment": "withheld",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-7991cd3a315f",
+    "family": "selector",
+    "variant": 5,
+    "causes": [
+      "node_selector_mismatch"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 4,
+    "allocatable_cpu_m_per_node": 8000,
+    "allocatable_memory_mib_per_node": 24576,
+    "reserved_cpu_m_per_node": 1400,
+    "reserved_memory_mib_per_node": 2048,
+    "concurrent_tenant": true,
+    "message_treatment": "withheld",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-fbada5e89027",
+    "family": "selector",
+    "variant": 6,
+    "causes": [
+      "node_selector_mismatch"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 2,
+    "allocatable_cpu_m_per_node": 10000,
+    "allocatable_memory_mib_per_node": 32768,
+    "reserved_cpu_m_per_node": 1800,
+    "reserved_memory_mib_per_node": 3072,
+    "concurrent_tenant": false,
+    "message_treatment": "withheld",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-43f67cd0064c",
+    "family": "selector",
+    "variant": 7,
+    "causes": [
+      "node_selector_mismatch"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 4,
+    "allocatable_cpu_m_per_node": 12000,
+    "allocatable_memory_mib_per_node": 32768,
+    "reserved_cpu_m_per_node": 2200,
+    "reserved_memory_mib_per_node": 4096,
+    "concurrent_tenant": true,
+    "message_treatment": "withheld",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-20b566b2f43c",
+    "family": "taint",
+    "variant": 0,
+    "causes": [
+      "untolerated_taint"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 2,
+    "allocatable_cpu_m_per_node": 2000,
+    "allocatable_memory_mib_per_node": 4096,
+    "reserved_cpu_m_per_node": 300,
+    "reserved_memory_mib_per_node": 256,
+    "concurrent_tenant": false,
+    "message_treatment": "provided",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-d10afc945a70",
+    "family": "taint",
+    "variant": 1,
+    "causes": [
+      "untolerated_taint"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 3,
+    "allocatable_cpu_m_per_node": 3000,
+    "allocatable_memory_mib_per_node": 6144,
+    "reserved_cpu_m_per_node": 500,
+    "reserved_memory_mib_per_node": 384,
+    "concurrent_tenant": true,
+    "message_treatment": "provided",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-cc2ba34e49c0",
+    "family": "taint",
+    "variant": 2,
+    "causes": [
+      "untolerated_taint"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 4,
+    "allocatable_cpu_m_per_node": 4000,
+    "allocatable_memory_mib_per_node": 8192,
+    "reserved_cpu_m_per_node": 700,
+    "reserved_memory_mib_per_node": 512,
+    "concurrent_tenant": false,
+    "message_treatment": "provided",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-f9b2b8f8d5e1",
+    "family": "taint",
+    "variant": 3,
+    "causes": [
+      "untolerated_taint"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 2,
+    "allocatable_cpu_m_per_node": 5000,
+    "allocatable_memory_mib_per_node": 12288,
+    "reserved_cpu_m_per_node": 900,
+    "reserved_memory_mib_per_node": 1024,
+    "concurrent_tenant": true,
+    "message_treatment": "provided",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-9f2e478ef375",
+    "family": "taint",
+    "variant": 4,
+    "causes": [
+      "untolerated_taint"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 3,
+    "allocatable_cpu_m_per_node": 6000,
+    "allocatable_memory_mib_per_node": 16384,
+    "reserved_cpu_m_per_node": 1100,
+    "reserved_memory_mib_per_node": 1536,
+    "concurrent_tenant": false,
+    "message_treatment": "withheld",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-a60e4a8199f2",
+    "family": "taint",
+    "variant": 5,
+    "causes": [
+      "untolerated_taint"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 4,
+    "allocatable_cpu_m_per_node": 8000,
+    "allocatable_memory_mib_per_node": 24576,
+    "reserved_cpu_m_per_node": 1400,
+    "reserved_memory_mib_per_node": 2048,
+    "concurrent_tenant": true,
+    "message_treatment": "withheld",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-a78440732ecf",
+    "family": "taint",
+    "variant": 6,
+    "causes": [
+      "untolerated_taint"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 2,
+    "allocatable_cpu_m_per_node": 10000,
+    "allocatable_memory_mib_per_node": 32768,
+    "reserved_cpu_m_per_node": 1800,
+    "reserved_memory_mib_per_node": 3072,
+    "concurrent_tenant": false,
+    "message_treatment": "withheld",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-a83a0ddc7528",
+    "family": "taint",
+    "variant": 7,
+    "causes": [
+      "untolerated_taint"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 4,
+    "allocatable_cpu_m_per_node": 12000,
+    "allocatable_memory_mib_per_node": 32768,
+    "reserved_cpu_m_per_node": 2200,
+    "reserved_memory_mib_per_node": 4096,
+    "concurrent_tenant": true,
+    "message_treatment": "withheld",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-a252d5c9a593",
+    "family": "gang",
+    "variant": 0,
+    "causes": [
+      "gang_min_available"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 2,
+    "allocatable_cpu_m_per_node": 2000,
+    "allocatable_memory_mib_per_node": 4096,
+    "reserved_cpu_m_per_node": 300,
+    "reserved_memory_mib_per_node": 256,
+    "concurrent_tenant": false,
+    "message_treatment": "provided",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-ee411818e847",
+    "family": "gang",
+    "variant": 1,
+    "causes": [
+      "gang_min_available"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 3,
+    "allocatable_cpu_m_per_node": 3000,
+    "allocatable_memory_mib_per_node": 6144,
+    "reserved_cpu_m_per_node": 500,
+    "reserved_memory_mib_per_node": 384,
+    "concurrent_tenant": true,
+    "message_treatment": "provided",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-9e91cb6bb088",
+    "family": "gang",
+    "variant": 2,
+    "causes": [
+      "gang_min_available"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 4,
+    "allocatable_cpu_m_per_node": 4000,
+    "allocatable_memory_mib_per_node": 8192,
+    "reserved_cpu_m_per_node": 700,
+    "reserved_memory_mib_per_node": 512,
+    "concurrent_tenant": false,
+    "message_treatment": "provided",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-1b8bf3aaa15c",
+    "family": "gang",
+    "variant": 3,
+    "causes": [
+      "gang_min_available"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 2,
+    "allocatable_cpu_m_per_node": 5000,
+    "allocatable_memory_mib_per_node": 12288,
+    "reserved_cpu_m_per_node": 900,
+    "reserved_memory_mib_per_node": 1024,
+    "concurrent_tenant": true,
+    "message_treatment": "provided",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-2b4d92ec259c",
+    "family": "gang",
+    "variant": 4,
+    "causes": [
+      "gang_min_available"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 3,
+    "allocatable_cpu_m_per_node": 6000,
+    "allocatable_memory_mib_per_node": 16384,
+    "reserved_cpu_m_per_node": 1100,
+    "reserved_memory_mib_per_node": 1536,
+    "concurrent_tenant": false,
+    "message_treatment": "withheld",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-074619d9d27f",
+    "family": "gang",
+    "variant": 5,
+    "causes": [
+      "gang_min_available"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 4,
+    "allocatable_cpu_m_per_node": 8000,
+    "allocatable_memory_mib_per_node": 24576,
+    "reserved_cpu_m_per_node": 1400,
+    "reserved_memory_mib_per_node": 2048,
+    "concurrent_tenant": true,
+    "message_treatment": "withheld",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-5c8d3848e7e8",
+    "family": "gang",
+    "variant": 6,
+    "causes": [
+      "gang_min_available"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 2,
+    "allocatable_cpu_m_per_node": 10000,
+    "allocatable_memory_mib_per_node": 32768,
+    "reserved_cpu_m_per_node": 1800,
+    "reserved_memory_mib_per_node": 3072,
+    "concurrent_tenant": false,
+    "message_treatment": "withheld",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-aa301f481b3e",
+    "family": "gang",
+    "variant": 7,
+    "causes": [
+      "gang_min_available"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 4,
+    "allocatable_cpu_m_per_node": 12000,
+    "allocatable_memory_mib_per_node": 32768,
+    "reserved_cpu_m_per_node": 2200,
+    "reserved_memory_mib_per_node": 4096,
+    "concurrent_tenant": true,
+    "message_treatment": "withheld",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-b49683d02e42",
+    "family": "mixed",
+    "variant": 0,
+    "causes": [
+      "insufficient_cpu",
+      "untolerated_taint"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 2,
+    "allocatable_cpu_m_per_node": 2000,
+    "allocatable_memory_mib_per_node": 4096,
+    "reserved_cpu_m_per_node": 300,
+    "reserved_memory_mib_per_node": 256,
+    "concurrent_tenant": false,
+    "message_treatment": "provided",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-ddb00300eb40",
+    "family": "mixed",
+    "variant": 1,
+    "causes": [
+      "insufficient_cpu",
+      "untolerated_taint"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 3,
+    "allocatable_cpu_m_per_node": 3000,
+    "allocatable_memory_mib_per_node": 6144,
+    "reserved_cpu_m_per_node": 500,
+    "reserved_memory_mib_per_node": 384,
+    "concurrent_tenant": true,
+    "message_treatment": "provided",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-60e0bd7447dd",
+    "family": "mixed",
+    "variant": 2,
+    "causes": [
+      "insufficient_cpu",
+      "untolerated_taint"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 4,
+    "allocatable_cpu_m_per_node": 4000,
+    "allocatable_memory_mib_per_node": 8192,
+    "reserved_cpu_m_per_node": 700,
+    "reserved_memory_mib_per_node": 512,
+    "concurrent_tenant": false,
+    "message_treatment": "provided",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-d839ac4d2b15",
+    "family": "mixed",
+    "variant": 3,
+    "causes": [
+      "insufficient_cpu",
+      "untolerated_taint"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 2,
+    "allocatable_cpu_m_per_node": 5000,
+    "allocatable_memory_mib_per_node": 12288,
+    "reserved_cpu_m_per_node": 900,
+    "reserved_memory_mib_per_node": 1024,
+    "concurrent_tenant": true,
+    "message_treatment": "provided",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-f16ed06d540d",
+    "family": "mixed",
+    "variant": 4,
+    "causes": [
+      "insufficient_cpu",
+      "untolerated_taint"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 3,
+    "allocatable_cpu_m_per_node": 6000,
+    "allocatable_memory_mib_per_node": 16384,
+    "reserved_cpu_m_per_node": 1100,
+    "reserved_memory_mib_per_node": 1536,
+    "concurrent_tenant": false,
+    "message_treatment": "withheld",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-6465a353d1c1",
+    "family": "mixed",
+    "variant": 5,
+    "causes": [
+      "insufficient_cpu",
+      "untolerated_taint"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 4,
+    "allocatable_cpu_m_per_node": 8000,
+    "allocatable_memory_mib_per_node": 24576,
+    "reserved_cpu_m_per_node": 1400,
+    "reserved_memory_mib_per_node": 2048,
+    "concurrent_tenant": true,
+    "message_treatment": "withheld",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-102aa807116a",
+    "family": "mixed",
+    "variant": 6,
+    "causes": [
+      "insufficient_cpu",
+      "untolerated_taint"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 2,
+    "allocatable_cpu_m_per_node": 10000,
+    "allocatable_memory_mib_per_node": 32768,
+    "reserved_cpu_m_per_node": 1800,
+    "reserved_memory_mib_per_node": 3072,
+    "concurrent_tenant": false,
+    "message_treatment": "withheld",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-dced2943612e",
+    "family": "mixed",
+    "variant": 7,
+    "causes": [
+      "insufficient_cpu",
+      "untolerated_taint"
+    ],
+    "expected_state": "blocked",
+    "score_causes": true,
+    "recovery_eligible": true,
+    "nodes": 4,
+    "allocatable_cpu_m_per_node": 12000,
+    "allocatable_memory_mib_per_node": 32768,
+    "reserved_cpu_m_per_node": 2200,
+    "reserved_memory_mib_per_node": 4096,
+    "concurrent_tenant": true,
+    "message_treatment": "withheld",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-dd7d151dc8b2",
+    "family": "healthy",
+    "variant": 0,
+    "causes": [
+      "healthy"
+    ],
+    "expected_state": "healthy",
+    "score_causes": true,
+    "recovery_eligible": false,
+    "nodes": 2,
+    "allocatable_cpu_m_per_node": 2000,
+    "allocatable_memory_mib_per_node": 4096,
+    "reserved_cpu_m_per_node": 300,
+    "reserved_memory_mib_per_node": 256,
+    "concurrent_tenant": false,
+    "message_treatment": "provided",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-d917c26a48be",
+    "family": "healthy",
+    "variant": 1,
+    "causes": [
+      "healthy"
+    ],
+    "expected_state": "healthy",
+    "score_causes": true,
+    "recovery_eligible": false,
+    "nodes": 3,
+    "allocatable_cpu_m_per_node": 3000,
+    "allocatable_memory_mib_per_node": 6144,
+    "reserved_cpu_m_per_node": 500,
+    "reserved_memory_mib_per_node": 384,
+    "concurrent_tenant": true,
+    "message_treatment": "provided",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-830bd1bf002b",
+    "family": "healthy",
+    "variant": 2,
+    "causes": [
+      "healthy"
+    ],
+    "expected_state": "healthy",
+    "score_causes": true,
+    "recovery_eligible": false,
+    "nodes": 4,
+    "allocatable_cpu_m_per_node": 4000,
+    "allocatable_memory_mib_per_node": 8192,
+    "reserved_cpu_m_per_node": 700,
+    "reserved_memory_mib_per_node": 512,
+    "concurrent_tenant": false,
+    "message_treatment": "provided",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-aa4bb3934778",
+    "family": "healthy",
+    "variant": 3,
+    "causes": [
+      "healthy"
+    ],
+    "expected_state": "healthy",
+    "score_causes": true,
+    "recovery_eligible": false,
+    "nodes": 2,
+    "allocatable_cpu_m_per_node": 5000,
+    "allocatable_memory_mib_per_node": 12288,
+    "reserved_cpu_m_per_node": 900,
+    "reserved_memory_mib_per_node": 1024,
+    "concurrent_tenant": true,
+    "message_treatment": "provided",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-7f9fc8fd64ce",
+    "family": "healthy",
+    "variant": 4,
+    "causes": [
+      "healthy"
+    ],
+    "expected_state": "healthy",
+    "score_causes": true,
+    "recovery_eligible": false,
+    "nodes": 3,
+    "allocatable_cpu_m_per_node": 6000,
+    "allocatable_memory_mib_per_node": 16384,
+    "reserved_cpu_m_per_node": 1100,
+    "reserved_memory_mib_per_node": 1536,
+    "concurrent_tenant": false,
+    "message_treatment": "withheld",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-a5ddaaf578c2",
+    "family": "healthy",
+    "variant": 5,
+    "causes": [
+      "healthy"
+    ],
+    "expected_state": "healthy",
+    "score_causes": true,
+    "recovery_eligible": false,
+    "nodes": 4,
+    "allocatable_cpu_m_per_node": 8000,
+    "allocatable_memory_mib_per_node": 24576,
+    "reserved_cpu_m_per_node": 1400,
+    "reserved_memory_mib_per_node": 2048,
+    "concurrent_tenant": true,
+    "message_treatment": "withheld",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-2e14a6585a7d",
+    "family": "healthy",
+    "variant": 6,
+    "causes": [
+      "healthy"
+    ],
+    "expected_state": "healthy",
+    "score_causes": true,
+    "recovery_eligible": false,
+    "nodes": 2,
+    "allocatable_cpu_m_per_node": 10000,
+    "allocatable_memory_mib_per_node": 32768,
+    "reserved_cpu_m_per_node": 1800,
+    "reserved_memory_mib_per_node": 3072,
+    "concurrent_tenant": false,
+    "message_treatment": "withheld",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-521700ab9381",
+    "family": "healthy",
+    "variant": 7,
+    "causes": [
+      "healthy"
+    ],
+    "expected_state": "healthy",
+    "score_causes": true,
+    "recovery_eligible": false,
+    "nodes": 4,
+    "allocatable_cpu_m_per_node": 12000,
+    "allocatable_memory_mib_per_node": 32768,
+    "reserved_cpu_m_per_node": 2200,
+    "reserved_memory_mib_per_node": 4096,
+    "concurrent_tenant": true,
+    "message_treatment": "withheld",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-52bb7ddd036b",
+    "family": "unsupported",
+    "variant": 0,
+    "causes": [],
+    "expected_state": "refused",
+    "score_causes": false,
+    "recovery_eligible": false,
+    "nodes": 2,
+    "allocatable_cpu_m_per_node": 2000,
+    "allocatable_memory_mib_per_node": 4096,
+    "reserved_cpu_m_per_node": 300,
+    "reserved_memory_mib_per_node": 256,
+    "concurrent_tenant": false,
+    "message_treatment": "provided",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-dc5161de3e40",
+    "family": "unsupported",
+    "variant": 1,
+    "causes": [],
+    "expected_state": "refused",
+    "score_causes": false,
+    "recovery_eligible": false,
+    "nodes": 3,
+    "allocatable_cpu_m_per_node": 3000,
+    "allocatable_memory_mib_per_node": 6144,
+    "reserved_cpu_m_per_node": 500,
+    "reserved_memory_mib_per_node": 384,
+    "concurrent_tenant": true,
+    "message_treatment": "provided",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-9fd5d4206b01",
+    "family": "unsupported",
+    "variant": 2,
+    "causes": [],
+    "expected_state": "refused",
+    "score_causes": false,
+    "recovery_eligible": false,
+    "nodes": 4,
+    "allocatable_cpu_m_per_node": 4000,
+    "allocatable_memory_mib_per_node": 8192,
+    "reserved_cpu_m_per_node": 700,
+    "reserved_memory_mib_per_node": 512,
+    "concurrent_tenant": false,
+    "message_treatment": "provided",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-16c5263565e7",
+    "family": "unsupported",
+    "variant": 3,
+    "causes": [],
+    "expected_state": "refused",
+    "score_causes": false,
+    "recovery_eligible": false,
+    "nodes": 2,
+    "allocatable_cpu_m_per_node": 5000,
+    "allocatable_memory_mib_per_node": 12288,
+    "reserved_cpu_m_per_node": 900,
+    "reserved_memory_mib_per_node": 1024,
+    "concurrent_tenant": true,
+    "message_treatment": "provided",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-dae9ed500b78",
+    "family": "unsupported",
+    "variant": 4,
+    "causes": [],
+    "expected_state": "refused",
+    "score_causes": false,
+    "recovery_eligible": false,
+    "nodes": 3,
+    "allocatable_cpu_m_per_node": 6000,
+    "allocatable_memory_mib_per_node": 16384,
+    "reserved_cpu_m_per_node": 1100,
+    "reserved_memory_mib_per_node": 1536,
+    "concurrent_tenant": false,
+    "message_treatment": "withheld",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-94c70eb0fa4b",
+    "family": "unsupported",
+    "variant": 5,
+    "causes": [],
+    "expected_state": "refused",
+    "score_causes": false,
+    "recovery_eligible": false,
+    "nodes": 4,
+    "allocatable_cpu_m_per_node": 8000,
+    "allocatable_memory_mib_per_node": 24576,
+    "reserved_cpu_m_per_node": 1400,
+    "reserved_memory_mib_per_node": 2048,
+    "concurrent_tenant": true,
+    "message_treatment": "withheld",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-95b64183557e",
+    "family": "unsupported",
+    "variant": 6,
+    "causes": [],
+    "expected_state": "refused",
+    "score_causes": false,
+    "recovery_eligible": false,
+    "nodes": 2,
+    "allocatable_cpu_m_per_node": 10000,
+    "allocatable_memory_mib_per_node": 32768,
+    "reserved_cpu_m_per_node": 1800,
+    "reserved_memory_mib_per_node": 3072,
+    "concurrent_tenant": false,
+    "message_treatment": "withheld",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-ddb88dd5b6a6",
+    "family": "unsupported",
+    "variant": 7,
+    "causes": [],
+    "expected_state": "refused",
+    "score_causes": false,
+    "recovery_eligible": false,
+    "nodes": 4,
+    "allocatable_cpu_m_per_node": 12000,
+    "allocatable_memory_mib_per_node": 32768,
+    "reserved_cpu_m_per_node": 2200,
+    "reserved_memory_mib_per_node": 4096,
+    "concurrent_tenant": true,
+    "message_treatment": "withheld",
+    "oracle": "Independent occupied-capacity and eligibility construction checks"
+  },
+  {
+    "run_id": "v5-902c3e0799a1",
+    "family": "stale",
+    "causes": [],
+    "expected_state": "refused",
+    "score_causes": false,
+    "recovery_eligible": false,
+    "message_treatment": "withheld",
+    "oracle": "Constructed robustness/state-only probe"
+  },
+  {
+    "run_id": "v5-e764a0dac63c",
+    "family": "api_failure",
+    "causes": [],
+    "expected_state": "refused",
+    "score_causes": false,
+    "recovery_eligible": false,
+    "message_treatment": "withheld",
+    "oracle": "Constructed robustness/state-only probe"
+  },
+  {
+    "run_id": "v5-5486aff9311b",
+    "family": "delayed_assignment",
+    "causes": [],
+    "expected_state": "waiting",
+    "score_causes": false,
+    "recovery_eligible": false,
+    "message_treatment": "withheld",
+    "oracle": "Constructed robustness/state-only probe"
+  },
+  {
+    "run_id": "v5-c867cfa8f74e",
+    "family": "node_not_ready",
+    "causes": [],
+    "expected_state": "waiting",
+    "score_causes": false,
+    "recovery_eligible": false,
+    "message_treatment": "withheld",
+    "oracle": "Constructed robustness/state-only probe"
+  }
+]

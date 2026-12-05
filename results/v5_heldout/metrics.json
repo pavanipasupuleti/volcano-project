@@ -1,0 +1,1092 @@
+{
+  "evaluation_kind": "held-out synthetic snapshot benchmark v5",
+  "generated_after_source_freeze": "2026-12-05T11:15:25.392671+00:00",
+  "case_count": 68,
+  "cause_scored_cases": 56,
+  "state_scored_cases": 68,
+  "recovery_eligible_cases": 48,
+  "matched_diagnosis_input_set_sha256": "3c3ca263ec44dc540cb5162bd26c3331cefe7b73fb825c1b5a224602cbb401c4",
+  "matched_recovery_input_set_sha256": "4efc60e23564649521ce1b071790eaa23cd19796ab1952fa44302cbccadf5673",
+  "diagnosis": {
+    "message_baseline": {
+      "total": {
+        "runs": 56,
+        "any_correct": 28,
+        "all_correct": 24,
+        "exact_correct": 24,
+        "primary_correct": 28,
+        "any_accuracy": 0.5,
+        "all_accuracy": 0.42857142857142855,
+        "exact_accuracy": 0.42857142857142855,
+        "primary_accuracy": 0.5
+      },
+      "per_class": {
+        "insufficient_cpu": {
+          "runs": 8,
+          "any_correct": 4,
+          "all_correct": 4,
+          "exact_correct": 4,
+          "primary_correct": 4
+        },
+        "insufficient_memory": {
+          "runs": 8,
+          "any_correct": 4,
+          "all_correct": 4,
+          "exact_correct": 4,
+          "primary_correct": 4
+        },
+        "node_selector_mismatch": {
+          "runs": 8,
+          "any_correct": 4,
+          "all_correct": 4,
+          "exact_correct": 4,
+          "primary_correct": 4
+        },
+        "untolerated_taint": {
+          "runs": 8,
+          "any_correct": 4,
+          "all_correct": 4,
+          "exact_correct": 4,
+          "primary_correct": 4
+        },
+        "gang_min_available": {
+          "runs": 8,
+          "any_correct": 0,
+          "all_correct": 0,
+          "exact_correct": 0,
+          "primary_correct": 0
+        },
+        "mixed_cause": {
+          "runs": 8,
+          "any_correct": 4,
+          "all_correct": 0,
+          "exact_correct": 0,
+          "primary_correct": 4
+        },
+        "healthy": {
+          "runs": 8,
+          "any_correct": 8,
+          "all_correct": 8,
+          "exact_correct": 8,
+          "primary_correct": 8
+        }
+      },
+      "confusion": {
+        "insufficient_cpu": {
+          "insufficient_cpu": 4,
+          "unknown": 4
+        },
+        "insufficient_memory": {
+          "insufficient_memory": 4,
+          "unknown": 4
+        },
+        "node_selector_mismatch": {
+          "node_selector_mismatch": 4,
+          "unknown": 4
+        },
+        "untolerated_taint": {
+          "untolerated_taint": 4,
+          "unknown": 4
+        },
+        "gang_min_available": {
+          "unknown": 8
+        },
+        "mixed_cause": {
+          "insufficient_cpu": 4,
+          "unknown": 4
+        },
+        "healthy": {
+          "healthy": 8
+        }
+      },
+      "multilabel": {
+        "per_label": {
+          "gang_min_available": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 8
+          },
+          "healthy": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 8,
+            "fp": 0,
+            "fn": 0
+          },
+          "insufficient_cpu": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "tp": 8,
+            "fp": 0,
+            "fn": 8
+          },
+          "insufficient_memory": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "tp": 4,
+            "fp": 0,
+            "fn": 4
+          },
+          "node_selector_mismatch": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "tp": 4,
+            "fp": 0,
+            "fn": 4
+          },
+          "untolerated_taint": {
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4,
+            "tp": 4,
+            "fp": 0,
+            "fn": 12
+          }
+        },
+        "micro": {
+          "precision": 1.0,
+          "recall": 0.4375,
+          "f1": 0.6086956521739131,
+          "tp": 28,
+          "fp": 0,
+          "fn": 36
+        },
+        "macro": {
+          "precision": 0.8333333333333334,
+          "recall": 0.4583333333333333,
+          "f1": 0.5666666666666667
+        },
+        "convention": "Healthy is a label; unknown/error are abstentions; undefined ratios are zero."
+      },
+      "state_accuracy": {
+        "correct": 28,
+        "total": 68,
+        "accuracy": 0.4117647058823529
+      },
+      "message_strata": {
+        "provided": {
+          "runs": 28,
+          "any_correct": 24,
+          "all_correct": 20,
+          "exact_correct": 20,
+          "primary_correct": 24,
+          "any_accuracy": 0.8571428571428571,
+          "all_accuracy": 0.7142857142857143,
+          "exact_accuracy": 0.7142857142857143,
+          "primary_accuracy": 0.8571428571428571
+        },
+        "withheld": {
+          "runs": 28,
+          "any_correct": 4,
+          "all_correct": 4,
+          "exact_correct": 4,
+          "primary_correct": 4,
+          "any_accuracy": 0.14285714285714285,
+          "all_accuracy": 0.14285714285714285,
+          "exact_accuracy": 0.14285714285714285,
+          "primary_accuracy": 0.14285714285714285
+        }
+      }
+    },
+    "structural": {
+      "total": {
+        "runs": 56,
+        "any_correct": 51,
+        "all_correct": 51,
+        "exact_correct": 51,
+        "primary_correct": 51,
+        "any_accuracy": 0.9107142857142857,
+        "all_accuracy": 0.9107142857142857,
+        "exact_accuracy": 0.9107142857142857,
+        "primary_accuracy": 0.9107142857142857
+      },
+      "per_class": {
+        "insufficient_cpu": {
+          "runs": 8,
+          "any_correct": 8,
+          "all_correct": 8,
+          "exact_correct": 8,
+          "primary_correct": 8
+        },
+        "insufficient_memory": {
+          "runs": 8,
+          "any_correct": 8,
+          "all_correct": 8,
+          "exact_correct": 8,
+          "primary_correct": 8
+        },
+        "node_selector_mismatch": {
+          "runs": 8,
+          "any_correct": 8,
+          "all_correct": 8,
+          "exact_correct": 8,
+          "primary_correct": 8
+        },
+        "untolerated_taint": {
+          "runs": 8,
+          "any_correct": 8,
+          "all_correct": 8,
+          "exact_correct": 8,
+          "primary_correct": 8
+        },
+        "gang_min_available": {
+          "runs": 8,
+          "any_correct": 3,
+          "all_correct": 3,
+          "exact_correct": 3,
+          "primary_correct": 3
+        },
+        "mixed_cause": {
+          "runs": 8,
+          "any_correct": 8,
+          "all_correct": 8,
+          "exact_correct": 8,
+          "primary_correct": 8
+        },
+        "healthy": {
+          "runs": 8,
+          "any_correct": 8,
+          "all_correct": 8,
+          "exact_correct": 8,
+          "primary_correct": 8
+        }
+      },
+      "confusion": {
+        "insufficient_cpu": {
+          "insufficient_cpu": 8
+        },
+        "insufficient_memory": {
+          "insufficient_memory": 8
+        },
+        "node_selector_mismatch": {
+          "node_selector_mismatch": 8
+        },
+        "untolerated_taint": {
+          "untolerated_taint": 8
+        },
+        "gang_min_available": {
+          "gang_min_available": 3,
+          "unknown": 5
+        },
+        "mixed_cause": {
+          "insufficient_cpu": 8
+        },
+        "healthy": {
+          "healthy": 8
+        }
+      },
+      "multilabel": {
+        "per_label": {
+          "gang_min_available": {
+            "precision": 1.0,
+            "recall": 0.375,
+            "f1": 0.5454545454545454,
+            "tp": 3,
+            "fp": 0,
+            "fn": 5
+          },
+          "healthy": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 8,
+            "fp": 0,
+            "fn": 0
+          },
+          "insufficient_cpu": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 16,
+            "fp": 0,
+            "fn": 0
+          },
+          "insufficient_memory": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 8,
+            "fp": 0,
+            "fn": 0
+          },
+          "node_selector_mismatch": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 8,
+            "fp": 0,
+            "fn": 0
+          },
+          "untolerated_taint": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 16,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "micro": {
+          "precision": 1.0,
+          "recall": 0.921875,
+          "f1": 0.959349593495935,
+          "tp": 59,
+          "fp": 0,
+          "fn": 5
+        },
+        "macro": {
+          "precision": 1.0,
+          "recall": 0.8958333333333334,
+          "f1": 0.9242424242424242
+        },
+        "convention": "Healthy is a label; unknown/error are abstentions; undefined ratios are zero."
+      },
+      "state_accuracy": {
+        "correct": 63,
+        "total": 68,
+        "accuracy": 0.9264705882352942
+      },
+      "message_strata": {
+        "provided": {
+          "runs": 28,
+          "any_correct": 27,
+          "all_correct": 27,
+          "exact_correct": 27,
+          "primary_correct": 27,
+          "any_accuracy": 0.9642857142857143,
+          "all_accuracy": 0.9642857142857143,
+          "exact_accuracy": 0.9642857142857143,
+          "primary_accuracy": 0.9642857142857143
+        },
+        "withheld": {
+          "runs": 28,
+          "any_correct": 24,
+          "all_correct": 24,
+          "exact_correct": 24,
+          "primary_correct": 24,
+          "any_accuracy": 0.8571428571428571,
+          "all_accuracy": 0.8571428571428571,
+          "exact_accuracy": 0.8571428571428571,
+          "primary_accuracy": 0.8571428571428571
+        }
+      }
+    },
+    "without_reservations": {
+      "total": {
+        "runs": 56,
+        "any_correct": 32,
+        "all_correct": 24,
+        "exact_correct": 24,
+        "primary_correct": 32,
+        "any_accuracy": 0.5714285714285714,
+        "all_accuracy": 0.42857142857142855,
+        "exact_accuracy": 0.42857142857142855,
+        "primary_accuracy": 0.5714285714285714
+      },
+      "per_class": {
+        "insufficient_cpu": {
+          "runs": 8,
+          "any_correct": 0,
+          "all_correct": 0,
+          "exact_correct": 0,
+          "primary_correct": 0
+        },
+        "insufficient_memory": {
+          "runs": 8,
+          "any_correct": 0,
+          "all_correct": 0,
+          "exact_correct": 0,
+          "primary_correct": 0
+        },
+        "node_selector_mismatch": {
+          "runs": 8,
+          "any_correct": 8,
+          "all_correct": 8,
+          "exact_correct": 8,
+          "primary_correct": 8
+        },
+        "untolerated_taint": {
+          "runs": 8,
+          "any_correct": 8,
+          "all_correct": 8,
+          "exact_correct": 8,
+          "primary_correct": 8
+        },
+        "gang_min_available": {
+          "runs": 8,
+          "any_correct": 0,
+          "all_correct": 0,
+          "exact_correct": 0,
+          "primary_correct": 0
+        },
+        "mixed_cause": {
+          "runs": 8,
+          "any_correct": 8,
+          "all_correct": 0,
+          "exact_correct": 0,
+          "primary_correct": 8
+        },
+        "healthy": {
+          "runs": 8,
+          "any_correct": 8,
+          "all_correct": 8,
+          "exact_correct": 8,
+          "primary_correct": 8
+        }
+      },
+      "confusion": {
+        "insufficient_cpu": {
+          "unknown": 8
+        },
+        "insufficient_memory": {
+          "unknown": 8
+        },
+        "node_selector_mismatch": {
+          "node_selector_mismatch": 8
+        },
+        "untolerated_taint": {
+          "untolerated_taint": 8
+        },
+        "gang_min_available": {
+          "unknown": 8
+        },
+        "mixed_cause": {
+          "untolerated_taint": 8
+        },
+        "healthy": {
+          "healthy": 8
+        }
+      },
+      "multilabel": {
+        "per_label": {
+          "gang_min_available": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 8
+          },
+          "healthy": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 8,
+            "fp": 0,
+            "fn": 0
+          },
+          "insufficient_cpu": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 16
+          },
+          "insufficient_memory": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 8
+          },
+          "node_selector_mismatch": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 8,
+            "fp": 0,
+            "fn": 0
+          },
+          "untolerated_taint": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 16,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "micro": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "tp": 32,
+          "fp": 0,
+          "fn": 32
+        },
+        "macro": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5
+        },
+        "convention": "Healthy is a label; unknown/error are abstentions; undefined ratios are zero."
+      },
+      "state_accuracy": {
+        "correct": 44,
+        "total": 68,
+        "accuracy": 0.6470588235294118
+      },
+      "message_strata": {
+        "provided": {
+          "runs": 28,
+          "any_correct": 16,
+          "all_correct": 12,
+          "exact_correct": 12,
+          "primary_correct": 16,
+          "any_accuracy": 0.5714285714285714,
+          "all_accuracy": 0.42857142857142855,
+          "exact_accuracy": 0.42857142857142855,
+          "primary_accuracy": 0.5714285714285714
+        },
+        "withheld": {
+          "runs": 28,
+          "any_correct": 16,
+          "all_correct": 12,
+          "exact_correct": 12,
+          "primary_correct": 16,
+          "any_accuracy": 0.5714285714285714,
+          "all_accuracy": 0.42857142857142855,
+          "exact_accuracy": 0.42857142857142855,
+          "primary_accuracy": 0.5714285714285714
+        }
+      }
+    },
+    "without_selectors_taints": {
+      "total": {
+        "runs": 56,
+        "any_correct": 35,
+        "all_correct": 27,
+        "exact_correct": 27,
+        "primary_correct": 35,
+        "any_accuracy": 0.625,
+        "all_accuracy": 0.48214285714285715,
+        "exact_accuracy": 0.48214285714285715,
+        "primary_accuracy": 0.625
+      },
+      "per_class": {
+        "insufficient_cpu": {
+          "runs": 8,
+          "any_correct": 8,
+          "all_correct": 8,
+          "exact_correct": 8,
+          "primary_correct": 8
+        },
+        "insufficient_memory": {
+          "runs": 8,
+          "any_correct": 8,
+          "all_correct": 8,
+          "exact_correct": 8,
+          "primary_correct": 8
+        },
+        "node_selector_mismatch": {
+          "runs": 8,
+          "any_correct": 0,
+          "all_correct": 0,
+          "exact_correct": 0,
+          "primary_correct": 0
+        },
+        "untolerated_taint": {
+          "runs": 8,
+          "any_correct": 0,
+          "all_correct": 0,
+          "exact_correct": 0,
+          "primary_correct": 0
+        },
+        "gang_min_available": {
+          "runs": 8,
+          "any_correct": 3,
+          "all_correct": 3,
+          "exact_correct": 3,
+          "primary_correct": 3
+        },
+        "mixed_cause": {
+          "runs": 8,
+          "any_correct": 8,
+          "all_correct": 0,
+          "exact_correct": 0,
+          "primary_correct": 8
+        },
+        "healthy": {
+          "runs": 8,
+          "any_correct": 8,
+          "all_correct": 8,
+          "exact_correct": 8,
+          "primary_correct": 8
+        }
+      },
+      "confusion": {
+        "insufficient_cpu": {
+          "insufficient_cpu": 8
+        },
+        "insufficient_memory": {
+          "insufficient_memory": 8
+        },
+        "node_selector_mismatch": {
+          "unknown": 8
+        },
+        "untolerated_taint": {
+          "unknown": 8
+        },
+        "gang_min_available": {
+          "gang_min_available": 3,
+          "unknown": 5
+        },
+        "mixed_cause": {
+          "insufficient_cpu": 8
+        },
+        "healthy": {
+          "healthy": 8
+        }
+      },
+      "multilabel": {
+        "per_label": {
+          "gang_min_available": {
+            "precision": 1.0,
+            "recall": 0.375,
+            "f1": 0.5454545454545454,
+            "tp": 3,
+            "fp": 0,
+            "fn": 5
+          },
+          "healthy": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 8,
+            "fp": 0,
+            "fn": 0
+          },
+          "insufficient_cpu": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 16,
+            "fp": 0,
+            "fn": 0
+          },
+          "insufficient_memory": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 8,
+            "fp": 0,
+            "fn": 0
+          },
+          "node_selector_mismatch": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 8
+          },
+          "untolerated_taint": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 16
+          }
+        },
+        "micro": {
+          "precision": 1.0,
+          "recall": 0.546875,
+          "f1": 0.7070707070707071,
+          "tp": 35,
+          "fp": 0,
+          "fn": 29
+        },
+        "macro": {
+          "precision": 0.6666666666666666,
+          "recall": 0.5625,
+          "f1": 0.5909090909090909
+        },
+        "convention": "Healthy is a label; unknown/error are abstentions; undefined ratios are zero."
+      },
+      "state_accuracy": {
+        "correct": 47,
+        "total": 68,
+        "accuracy": 0.6911764705882353
+      },
+      "message_strata": {
+        "provided": {
+          "runs": 28,
+          "any_correct": 19,
+          "all_correct": 15,
+          "exact_correct": 15,
+          "primary_correct": 19,
+          "any_accuracy": 0.6785714285714286,
+          "all_accuracy": 0.5357142857142857,
+          "exact_accuracy": 0.5357142857142857,
+          "primary_accuracy": 0.6785714285714286
+        },
+        "withheld": {
+          "runs": 28,
+          "any_correct": 16,
+          "all_correct": 12,
+          "exact_correct": 12,
+          "primary_correct": 16,
+          "any_accuracy": 0.5714285714285714,
+          "all_accuracy": 0.42857142857142855,
+          "exact_accuracy": 0.42857142857142855,
+          "primary_accuracy": 0.5714285714285714
+        }
+      }
+    }
+  },
+  "diagnosis_comparison": [
+    {
+      "method": "message_baseline",
+      "matched_input_set_sha256": "3c3ca263ec44dc540cb5162bd26c3331cefe7b73fb825c1b5a224602cbb401c4",
+      "cause_cases": 56,
+      "exact_matches": 24,
+      "exact_set_accuracy": 0.42857142857142855,
+      "exact_95ci_lower": 0.3076896268393824,
+      "exact_95ci_upper": 0.5586237926918696,
+      "micro_precision": 1.0,
+      "micro_recall": 0.4375,
+      "micro_f1": 0.6086956521739131,
+      "state_accuracy": 0.4117647058823529,
+      "state_cases": 68
+    },
+    {
+      "method": "structural",
+      "matched_input_set_sha256": "3c3ca263ec44dc540cb5162bd26c3331cefe7b73fb825c1b5a224602cbb401c4",
+      "cause_cases": 56,
+      "exact_matches": 51,
+      "exact_set_accuracy": 0.9107142857142857,
+      "exact_95ci_lower": 0.8074399861448884,
+      "exact_95ci_upper": 0.9612578515504131,
+      "micro_precision": 1.0,
+      "micro_recall": 0.921875,
+      "micro_f1": 0.959349593495935,
+      "state_accuracy": 0.9264705882352942,
+      "state_cases": 68
+    },
+    {
+      "method": "without_reservations",
+      "matched_input_set_sha256": "3c3ca263ec44dc540cb5162bd26c3331cefe7b73fb825c1b5a224602cbb401c4",
+      "cause_cases": 56,
+      "exact_matches": 24,
+      "exact_set_accuracy": 0.42857142857142855,
+      "exact_95ci_lower": 0.3076896268393824,
+      "exact_95ci_upper": 0.5586237926918696,
+      "micro_precision": 1.0,
+      "micro_recall": 0.5,
+      "micro_f1": 0.6666666666666666,
+      "state_accuracy": 0.6470588235294118,
+      "state_cases": 68
+    },
+    {
+      "method": "without_selectors_taints",
+      "matched_input_set_sha256": "3c3ca263ec44dc540cb5162bd26c3331cefe7b73fb825c1b5a224602cbb401c4",
+      "cause_cases": 56,
+      "exact_matches": 27,
+      "exact_set_accuracy": 0.48214285714285715,
+      "exact_95ci_lower": 0.3566821941245828,
+      "exact_95ci_upper": 0.6098961607582303,
+      "micro_precision": 1.0,
+      "micro_recall": 0.546875,
+      "micro_f1": 0.7070707070707071,
+      "state_accuracy": 0.6911764705882353,
+      "state_cases": 68
+    }
+  ],
+  "message_availability_comparison": [
+    {
+      "method": "message_baseline",
+      "message_treatment": "provided",
+      "cases": 28,
+      "exact_matches": 20,
+      "exact_set_accuracy": 0.7142857142857143
+    },
+    {
+      "method": "message_baseline",
+      "message_treatment": "withheld",
+      "cases": 28,
+      "exact_matches": 4,
+      "exact_set_accuracy": 0.14285714285714285
+    },
+    {
+      "method": "structural",
+      "message_treatment": "provided",
+      "cases": 28,
+      "exact_matches": 27,
+      "exact_set_accuracy": 0.9642857142857143
+    },
+    {
+      "method": "structural",
+      "message_treatment": "withheld",
+      "cases": 28,
+      "exact_matches": 24,
+      "exact_set_accuracy": 0.8571428571428571
+    },
+    {
+      "method": "without_reservations",
+      "message_treatment": "provided",
+      "cases": 28,
+      "exact_matches": 12,
+      "exact_set_accuracy": 0.42857142857142855
+    },
+    {
+      "method": "without_reservations",
+      "message_treatment": "withheld",
+      "cases": 28,
+      "exact_matches": 12,
+      "exact_set_accuracy": 0.42857142857142855
+    },
+    {
+      "method": "without_selectors_taints",
+      "message_treatment": "provided",
+      "cases": 28,
+      "exact_matches": 15,
+      "exact_set_accuracy": 0.5357142857142857
+    },
+    {
+      "method": "without_selectors_taints",
+      "message_treatment": "withheld",
+      "cases": 28,
+      "exact_matches": 12,
+      "exact_set_accuracy": 0.42857142857142855
+    }
+  ],
+  "recovery_comparison": [
+    {
+      "method": "no_action",
+      "matched_input_set_sha256": "4efc60e23564649521ce1b071790eaa23cd19796ab1952fa44302cbccadf5673",
+      "blocked_cases": 48,
+      "modeled_feasible": 0,
+      "modeled_infeasible": 48,
+      "refused": 0,
+      "budget_exhausted": 0,
+      "modeled_feasibility_rate": 0.0
+    },
+    {
+      "method": "fixed_one_node",
+      "matched_input_set_sha256": "4efc60e23564649521ce1b071790eaa23cd19796ab1952fa44302cbccadf5673",
+      "blocked_cases": 48,
+      "modeled_feasible": 12,
+      "modeled_infeasible": 36,
+      "refused": 0,
+      "budget_exhausted": 0,
+      "modeled_feasibility_rate": 0.25
+    },
+    {
+      "method": "evidence_driven",
+      "matched_input_set_sha256": "4efc60e23564649521ce1b071790eaa23cd19796ab1952fa44302cbccadf5673",
+      "blocked_cases": 48,
+      "modeled_feasible": 25,
+      "modeled_infeasible": 0,
+      "refused": 23,
+      "budget_exhausted": 0,
+      "modeled_feasibility_rate": 0.5208333333333334
+    }
+  ],
+  "recovery_by_family": [
+    {
+      "method": "no_action",
+      "family": "cpu",
+      "cases": 8,
+      "modeled_feasible": 0,
+      "modeled_infeasible": 8,
+      "refused": 0,
+      "budget_exhausted": 0
+    },
+    {
+      "method": "no_action",
+      "family": "gang",
+      "cases": 8,
+      "modeled_feasible": 0,
+      "modeled_infeasible": 8,
+      "refused": 0,
+      "budget_exhausted": 0
+    },
+    {
+      "method": "no_action",
+      "family": "memory",
+      "cases": 8,
+      "modeled_feasible": 0,
+      "modeled_infeasible": 8,
+      "refused": 0,
+      "budget_exhausted": 0
+    },
+    {
+      "method": "no_action",
+      "family": "mixed",
+      "cases": 8,
+      "modeled_feasible": 0,
+      "modeled_infeasible": 8,
+      "refused": 0,
+      "budget_exhausted": 0
+    },
+    {
+      "method": "no_action",
+      "family": "selector",
+      "cases": 8,
+      "modeled_feasible": 0,
+      "modeled_infeasible": 8,
+      "refused": 0,
+      "budget_exhausted": 0
+    },
+    {
+      "method": "no_action",
+      "family": "taint",
+      "cases": 8,
+      "modeled_feasible": 0,
+      "modeled_infeasible": 8,
+      "refused": 0,
+      "budget_exhausted": 0
+    },
+    {
+      "method": "fixed_one_node",
+      "family": "cpu",
+      "cases": 8,
+      "modeled_feasible": 2,
+      "modeled_infeasible": 6,
+      "refused": 0,
+      "budget_exhausted": 0
+    },
+    {
+      "method": "fixed_one_node",
+      "family": "gang",
+      "cases": 8,
+      "modeled_feasible": 8,
+      "modeled_infeasible": 0,
+      "refused": 0,
+      "budget_exhausted": 0
+    },
+    {
+      "method": "fixed_one_node",
+      "family": "memory",
+      "cases": 8,
+      "modeled_feasible": 2,
+      "modeled_infeasible": 6,
+      "refused": 0,
+      "budget_exhausted": 0
+    },
+    {
+      "method": "fixed_one_node",
+      "family": "mixed",
+      "cases": 8,
+      "modeled_feasible": 0,
+      "modeled_infeasible": 8,
+      "refused": 0,
+      "budget_exhausted": 0
+    },
+    {
+      "method": "fixed_one_node",
+      "family": "selector",
+      "cases": 8,
+      "modeled_feasible": 0,
+      "modeled_infeasible": 8,
+      "refused": 0,
+      "budget_exhausted": 0
+    },
+    {
+      "method": "fixed_one_node",
+      "family": "taint",
+      "cases": 8,
+      "modeled_feasible": 0,
+      "modeled_infeasible": 8,
+      "refused": 0,
+      "budget_exhausted": 0
+    },
+    {
+      "method": "evidence_driven",
+      "family": "cpu",
+      "cases": 8,
+      "modeled_feasible": 4,
+      "modeled_infeasible": 0,
+      "refused": 4,
+      "budget_exhausted": 0
+    },
+    {
+      "method": "evidence_driven",
+      "family": "gang",
+      "cases": 8,
+      "modeled_feasible": 1,
+      "modeled_infeasible": 0,
+      "refused": 7,
+      "budget_exhausted": 0
+    },
+    {
+      "method": "evidence_driven",
+      "family": "memory",
+      "cases": 8,
+      "modeled_feasible": 4,
+      "modeled_infeasible": 0,
+      "refused": 4,
+      "budget_exhausted": 0
+    },
+    {
+      "method": "evidence_driven",
+      "family": "mixed",
+      "cases": 8,
+      "modeled_feasible": 4,
+      "modeled_infeasible": 0,
+      "refused": 4,
+      "budget_exhausted": 0
+    },
+    {
+      "method": "evidence_driven",
+      "family": "selector",
+      "cases": 8,
+      "modeled_feasible": 4,
+      "modeled_infeasible": 0,
+      "refused": 4,
+      "budget_exhausted": 0
+    },
+    {
+      "method": "evidence_driven",
+      "family": "taint",
+      "cases": 8,
+      "modeled_feasible": 8,
+      "modeled_infeasible": 0,
+      "refused": 0,
+      "budget_exhausted": 0
+    }
+  ],
+  "dataset_manifest_sha256": "83e7f5313528e922e4956702d3e0ff1abf5bbdd866a09a7d0c0cd414cc19d317",
+  "frozen_source_sha256": {
+    "src/analyze_recovery_job.py": "8eeef315f967092d9310758453e0598d53b8e0dbf2458b84cc41fe0a5cc5124b",
+    "src/baseline_detector.py": "93a116d2a20eef35976018f76c1c42c694fa4e0897dd9c4f7a21992d539ea483",
+    "src/diagnosis_workflow.py": "a3ff7dd37ac7faab65d2b6112c396f3369f5be3c5f931abc9a7a17d72101d841",
+    "src/evaluation_diagnosis.py": "6b0e2116ad7fce2b2428303b6cbd24d285ff02d84caab3141b816b31df8ae131",
+    "src/group_placement.py": "285c504b7a1ae6c852462b385f2155db0cf26df7de5664b581f0669475e2315d",
+    "src/node_eligibility.py": "e9df824edcf8a064a69ad0b5fe62d7fb263aa89edbdd706e0e7fd548121f6896",
+    "src/plan_node_additions.py": "3e29b04f76f641d643b11474772898bfc7ee097bb44b9d8d3adfb722edba2aa6",
+    "src/recovery_candidates.py": "956d7b0b9ca33906643810bc02aeb7ce607af65af305f826acbc9aa8ca848ba6",
+    "src/recovery_executor.py": "d302afe06a09bfbe11b5b8aee6c7ff2f0fc44842288798fb9b4b7d065c88b481",
+    "src/recovery_orchestrator.py": "e025593051e20f14238c1820739d5af2c3700e6d2a51bdceba8d385cffb96c12",
+    "src/recovery_policy.py": "8ccead856011d3a10ed78f6d6203d003d1209c6920e71926d305458aa0de6973",
+    "src/resource_accounting.py": "32c3951cb62e3e0643792304a88f97cfaf50084eca9a79675e92152d5ab84a75",
+    "src/resource_quantities.py": "8fce106a1f74f4d48d98766d056bad1c6e9cba5443ca5c19e8d7a6208b8a3135",
+    "src/score_diagnoser.py": "332d6b4404a7d7698e0812f60ac50bfe18968fd8653b9429cff6053db4af69f8",
+    "src/simulate_recovery.py": "98a328c657e741743426329f32e2a6092759986f3d5cca16b54eaa0c507925cb",
+    "src/validate_repair.py": "b8d8956f4d92757ec04fe1ac04567d683673d0e0176823303698436e8777ce7f",
+    "src/volcano_job_adapter.py": "bf97efd10ce564c7d38c6717c307252db8ffdbb44796a1ac0528103d9764d775",
+    "deploy/recovery-policy.json": "3eb1465c6722b9f597626e7a991c54d980fb8b12f5f2c2e0bd01a0383006be21",
+    "scripts/generate_v5_heldout.py": "9cd035b9e25ce471c21ae4391b0bfe7c122f4aa16aba3adef89329a969f676a7",
+    "scripts/evaluate_v5_heldout.py": "9a618744c7ac9874e37682ff67f01c474e685022a563b4e4be62c4b621cc037c",
+    "scripts/evaluate_v3_preliminary.py": "758d6e3602637f8c931a3f8e8df58ea81df61c31bc31adc97ccfe0de14d6f2d5",
+    "scripts/freeze_v5_heldout.py": "f3818d8b1c2cd85ed7971f4f09b4b9e5cb728b3ecb59ee29f9e378d8a5132562"
+  },
+  "evaluator_sha256": "9a618744c7ac9874e37682ff67f01c474e685022a563b4e4be62c4b621cc037c",
+  "interpretation": [
+    "Diagnosis rows are matched: every method predicts all IDs from the same frozen snapshot set.",
+    "Cause accuracy uses only supported cause-labeled cases; all cases remain in state scoring.",
+    "Recovery feasibility is an offline counterfactual model, not measured live repair success.",
+    "The data are synthetic and project-authored; results are not production accuracy claims.",
+    "Wilson 95% intervals describe binomial sampling uncertainty only; they do not capture generator or domain shift."
+  ]
+}

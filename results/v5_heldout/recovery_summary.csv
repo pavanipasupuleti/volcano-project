@@ -1,0 +1,4 @@
+method,matched_input_set_sha256,blocked_cases,modeled_feasible,modeled_infeasible,refused,budget_exhausted,modeled_feasibility_rate
+no_action,4efc60e23564649521ce1b071790eaa23cd19796ab1952fa44302cbccadf5673,48,0,48,0,0,0.0
+fixed_one_node,4efc60e23564649521ce1b071790eaa23cd19796ab1952fa44302cbccadf5673,48,12,36,0,0,0.25
+evidence_driven,4efc60e23564649521ce1b071790eaa23cd19796ab1952fa44302cbccadf5673,48,25,0,23,0,0.5208333333333334

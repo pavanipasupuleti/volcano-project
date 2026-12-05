@@ -1,12 +1,15 @@
 {
   "policy": "deploy/recovery-policy.json",
-  "metrics": "results/v3_preliminary/metrics.json",
-  "timing": "results/priority4_mixed_timing/timing_report.json",
+  "metrics": "results/v5_heldout/metrics.json",
+  "timing": "results/priority4_mixed_timing/recomputed_20261205/timing_report.json",
+  "environment": "results/priority4_mixed_timing/environment.json",
+  "cluster_toolchain": "results/priority4_mixed_timing/cluster_toolchain.json",
   "datasets": {
     "Volcano v1": "data/processed/runs.csv",
     "Volcano v2": "data/v2/v2_runs.csv",
     "Default scheduler": "data/v2/default_runs.csv",
-    "Snapshot v3": "data/v3_preliminary/truth.json"
+    "Snapshot v3 · preliminary": "data/v3_preliminary/truth.json",
+    "Snapshot v5 · held-out": "data/v5_heldout/truth.json"
   },
   "campaign": "outputs/priority4-mixed-timing",
   "jobs": "outputs/dashboard-runs"

@@ -1,0 +1,432 @@
+{
+  "context": "kind-volcano-project",
+  "namespace": "evaluation",
+  "collection_started_at": "2026-12-05T11:13:01.784326+00:00",
+  "collection_finished_at": "2026-12-05T11:13:01.784326+00:00",
+  "job": {
+    "apiVersion": "batch.volcano.sh/v1alpha1",
+    "kind": "Job",
+    "metadata": {
+      "name": "workload",
+      "namespace": "evaluation",
+      "uid": "job-v4-eafb30d5f753"
+    },
+    "spec": {
+      "schedulerName": "volcano",
+      "minAvailable": 1,
+      "tasks": [
+        {
+          "name": "worker",
+          "replicas": 1,
+          "template": {
+            "spec": {
+              "restartPolicy": "Never",
+              "nodeSelector": {
+                "type": "kwok",
+                "recovery.volcano-project/experiment": "evaluation"
+              },
+              "tolerations": [
+                {
+                  "key": "kwok.x-k8s.io/node",
+                  "value": "fake",
+                  "effect": "NoSchedule"
+                }
+              ],
+              "containers": [
+                {
+                  "name": "worker",
+                  "resources": {
+                    "requests": {
+                      "cpu": "1000m",
+                      "memory": "33554432"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "nodes": {
+    "items": [
+      {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "metadata": {
+          "name": "node-0",
+          "uid": "v4-eafb30d5f753-node-0",
+          "resourceVersion": "1",
+          "labels": {
+            "type": "kwok",
+            "recovery.volcano-project/experiment": "evaluation",
+            "recovery.volcano-project/demo-run": "owner-v4-eafb30d5f753",
+            "zone": "near"
+          },
+          "annotations": {
+            "kwok.x-k8s.io/node": "fake"
+          }
+        },
+        "spec": {
+          "taints": [
+            {
+              "key": "kwok.x-k8s.io/node",
+              "value": "fake",
+              "effect": "NoSchedule"
+            },
+            {
+              "key": "injected/fault",
+              "value": "true",
+              "effect": "NoSchedule"
+            }
+          ]
+        },
+        "status": {
+          "capacity": {
+            "cpu": "3000m",
+            "memory": "6442450944",
+            "pods": "110"
+          },
+          "allocatable": {
+            "cpu": "3000m",
+            "memory": "6442450944",
+            "pods": "110"
+          },
+          "conditions": [
+            {
+              "type": "Ready",
+              "status": "True"
+            }
+          ]
+        }
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "metadata": {
+          "name": "node-1",
+          "uid": "v4-eafb30d5f753-node-1",
+          "resourceVersion": "1",
+          "labels": {
+            "type": "kwok",
+            "recovery.volcano-project/experiment": "evaluation",
+            "recovery.volcano-project/demo-run": "owner-v4-eafb30d5f753",
+            "zone": "near"
+          },
+          "annotations": {
+            "kwok.x-k8s.io/node": "fake"
+          }
+        },
+        "spec": {
+          "taints": [
+            {
+              "key": "kwok.x-k8s.io/node",
+              "value": "fake",
+              "effect": "NoSchedule"
+            },
+            {
+              "key": "injected/fault",
+              "value": "true",
+              "effect": "NoSchedule"
+            }
+          ]
+        },
+        "status": {
+          "capacity": {
+            "cpu": "3250m",
+            "memory": "6710886400",
+            "pods": "110"
+          },
+          "allocatable": {
+            "cpu": "3250m",
+            "memory": "6710886400",
+            "pods": "110"
+          },
+          "conditions": [
+            {
+              "type": "Ready",
+              "status": "True"
+            }
+          ]
+        }
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "metadata": {
+          "name": "node-2",
+          "uid": "v4-eafb30d5f753-node-2",
+          "resourceVersion": "1",
+          "labels": {
+            "type": "kwok",
+            "recovery.volcano-project/experiment": "evaluation",
+            "recovery.volcano-project/demo-run": "owner-v4-eafb30d5f753",
+            "zone": "near"
+          },
+          "annotations": {
+            "kwok.x-k8s.io/node": "fake"
+          }
+        },
+        "spec": {
+          "taints": [
+            {
+              "key": "kwok.x-k8s.io/node",
+              "value": "fake",
+              "effect": "NoSchedule"
+            },
+            {
+              "key": "injected/fault",
+              "value": "true",
+              "effect": "NoSchedule"
+            }
+          ]
+        },
+        "status": {
+          "capacity": {
+            "cpu": "3500m",
+            "memory": "6979321856",
+            "pods": "110"
+          },
+          "allocatable": {
+            "cpu": "3500m",
+            "memory": "6979321856",
+            "pods": "110"
+          },
+          "conditions": [
+            {
+              "type": "Ready",
+              "status": "True"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "pods": {
+    "items": [
+      {
+        "metadata": {
+          "name": "daemon-0",
+          "namespace": "background",
+          "ownerReferences": [
+            {
+              "kind": "DaemonSet",
+              "uid": "daemon-uid-0"
+            }
+          ]
+        },
+        "spec": {
+          "nodeName": "node-0",
+          "containers": [
+            {
+              "name": "daemon",
+              "resources": {
+                "requests": {
+                  "cpu": "100m",
+                  "memory": "67108864"
+                }
+              }
+            }
+          ]
+        },
+        "status": {
+          "phase": "Running"
+        }
+      },
+      {
+        "metadata": {
+          "name": "tenant-0",
+          "namespace": "background",
+          "ownerReferences": [
+            {
+              "kind": "Job",
+              "uid": "tenant-uid-0"
+            }
+          ]
+        },
+        "spec": {
+          "nodeName": "node-0",
+          "containers": [
+            {
+              "name": "tenant",
+              "resources": {
+                "requests": {
+                  "cpu": "400m",
+                  "memory": "335544320"
+                }
+              }
+            }
+          ]
+        },
+        "status": {
+          "phase": "Running"
+        }
+      },
+      {
+        "metadata": {
+          "name": "daemon-1",
+          "namespace": "background",
+          "ownerReferences": [
+            {
+              "kind": "DaemonSet",
+              "uid": "daemon-uid-1"
+            }
+          ]
+        },
+        "spec": {
+          "nodeName": "node-1",
+          "containers": [
+            {
+              "name": "daemon",
+              "resources": {
+                "requests": {
+                  "cpu": "100m",
+                  "memory": "67108864"
+                }
+              }
+            }
+          ]
+        },
+        "status": {
+          "phase": "Running"
+        }
+      },
+      {
+        "metadata": {
+          "name": "tenant-1",
+          "namespace": "background",
+          "ownerReferences": [
+            {
+              "kind": "Job",
+              "uid": "tenant-uid-1"
+            }
+          ]
+        },
+        "spec": {
+          "nodeName": "node-1",
+          "containers": [
+            {
+              "name": "tenant",
+              "resources": {
+                "requests": {
+                  "cpu": "650m",
+                  "memory": "603979776"
+                }
+              }
+            }
+          ]
+        },
+        "status": {
+          "phase": "Running"
+        }
+      },
+      {
+        "metadata": {
+          "name": "daemon-2",
+          "namespace": "background",
+          "ownerReferences": [
+            {
+              "kind": "DaemonSet",
+              "uid": "daemon-uid-2"
+            }
+          ]
+        },
+        "spec": {
+          "nodeName": "node-2",
+          "containers": [
+            {
+              "name": "daemon",
+              "resources": {
+                "requests": {
+                  "cpu": "100m",
+                  "memory": "67108864"
+                }
+              }
+            }
+          ]
+        },
+        "status": {
+          "phase": "Running"
+        }
+      },
+      {
+        "metadata": {
+          "name": "tenant-2",
+          "namespace": "background",
+          "ownerReferences": [
+            {
+              "kind": "Job",
+              "uid": "tenant-uid-2"
+            }
+          ]
+        },
+        "spec": {
+          "nodeName": "node-2",
+          "containers": [
+            {
+              "name": "tenant",
+              "resources": {
+                "requests": {
+                  "cpu": "900m",
+                  "memory": "872415232"
+                }
+              }
+            }
+          ]
+        },
+        "status": {
+          "phase": "Running"
+        }
+      },
+      {
+        "metadata": {
+          "name": "workload-worker-0",
+          "namespace": "evaluation",
+          "ownerReferences": [
+            {
+              "uid": "job-v4-eafb30d5f753"
+            }
+          ],
+          "labels": {
+            "volcano.sh/task-spec": "worker",
+            "volcano.sh/task-index": "0"
+          }
+        },
+        "spec": {
+          "restartPolicy": "Never",
+          "nodeSelector": {
+            "type": "kwok",
+            "recovery.volcano-project/experiment": "evaluation"
+          },
+          "tolerations": [
+            {
+              "key": "kwok.x-k8s.io/node",
+              "value": "fake",
+              "effect": "NoSchedule"
+            }
+          ],
+          "containers": [
+            {
+              "name": "worker",
+              "resources": {
+                "requests": {
+                  "cpu": "1000m",
+                  "memory": "33554432"
+                }
+              }
+            }
+          ]
+        },
+        "status": {
+          "phase": "Pending"
+        }
+      }
+    ]
+  },
+  "messages": {
+    "podgroup_phase": "Pending",
+    "pod_event_message": "0/3 nodes are available: 3 node(s) had untolerated taint",
+    "podgroup_message": ""
+  }
+}

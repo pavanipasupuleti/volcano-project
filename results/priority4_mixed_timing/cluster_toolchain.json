@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "captured_date": "2026-12-05",
+  "capture_type": "read-only current cluster inspection",
+  "context": "kind-volcano-project",
+  "helm_client": "v4.3.0+gbec5b06",
+  "volcano_release": {
+    "name": "volcano",
+    "namespace": "volcano-system",
+    "status": "deployed",
+    "chart": "volcano-1.15.3",
+    "app_version": "1.15.3",
+    "revision": 1,
+    "updated": "2026-10-08 19:46:27 +0530 IST"
+  },
+  "cluster_readiness": {
+    "ready_nodes": 5,
+    "total_nodes": 5,
+    "volcano_deployments_available": 3,
+    "kwok_controller_available": true
+  }
+}

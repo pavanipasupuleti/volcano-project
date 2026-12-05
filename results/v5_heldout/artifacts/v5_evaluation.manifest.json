@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "workbook": "v5_evaluation.xlsx",
+  "workbook_sha256": "915d37a6c9211b20a37c44f75bcac13fc2d8eea4e1b1f9817877fe5a59451893",
+  "input_sha256": {
+    "metrics.json": "ba3432c780ce08d8a90d5775fab91b5c4ea6aa59c83ee814bbeee0343b222af5",
+    "diagnosis_summary.csv": "76832fbd88a5a5e2a854abc30f80e916afc7eb9b56507a93de22a59cdd599274",
+    "recovery_summary.csv": "84c5da72095414d73bc826049b0940579a689a33011c21b17d0e55d7c20e8f46"
+  },
+  "diagnosis_input_ids_sha256": "3c3ca263ec44dc540cb5162bd26c3331cefe7b73fb825c1b5a224602cbb401c4",
+  "recovery_input_ids_sha256": "4efc60e23564649521ce1b071790eaa23cd19796ab1952fa44302cbccadf5673"
+}

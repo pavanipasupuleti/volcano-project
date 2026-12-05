@@ -1,0 +1,42 @@
+[
+  {
+    "node": "node-0",
+    "uid": "v5-cc2ba34e49c0-node-0",
+    "taint": {
+      "key": "injected/fault",
+      "value": "true",
+      "effect": "NoSchedule"
+    },
+    "added_by": "owner-v5-cc2ba34e49c0"
+  },
+  {
+    "node": "node-1",
+    "uid": "v5-cc2ba34e49c0-node-1",
+    "taint": {
+      "key": "injected/fault",
+      "value": "true",
+      "effect": "NoSchedule"
+    },
+    "added_by": "owner-v5-cc2ba34e49c0"
+  },
+  {
+    "node": "node-2",
+    "uid": "v5-cc2ba34e49c0-node-2",
+    "taint": {
+      "key": "injected/fault",
+      "value": "true",
+      "effect": "NoSchedule"
+    },
+    "added_by": "owner-v5-cc2ba34e49c0"
+  },
+  {
+    "node": "node-3",
+    "uid": "v5-cc2ba34e49c0-node-3",
+    "taint": {
+      "key": "injected/fault",
+      "value": "true",
+      "effect": "NoSchedule"
+    },
+    "added_by": "owner-v5-cc2ba34e49c0"
+  }
+]

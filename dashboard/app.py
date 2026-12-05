@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import services as api
@@ -35,7 +36,7 @@ def observe(selected_context):
 
 with st.sidebar:
     st.title('Volcano')
-    page = st.radio('Navigation', ['Dashboard', 'Jobs', 'Recovery', 'Cluster', 'Experiments', 'Datasets'], label_visibility='collapsed')
+    page = st.radio('Navigation', ['Dashboard', 'Jobs', 'Recovery', 'Cluster', 'Experiments', 'Performance', 'Datasets'], label_visibility='collapsed')
 
 p = {'bg':'#ffffff','panel':'#ffffff','text':'#111827','muted':'#4b5563','border':'#d1d5db'}
 st.markdown(f'''<style>
@@ -62,14 +63,51 @@ button[kind="primary"] p {{color:#ffffff;}}
 button[kind="secondary"] {{background:{p['panel']};border-color:{p['border']};}}
 @media(max-width:1000px) {{[data-testid="stHorizontalBlock"] {{flex-wrap:wrap;}} [data-testid="stColumn"] {{min-width:180px;}}}}
 </style>''', unsafe_allow_html=True)
-left, right = st.columns([5, 1])
+left, right = st.columns([8, 1], gap='small')
 with left:
     st.title(page)
     st.markdown('Kubernetes cluster')
 with right:
-    if st.button('Refresh', width='stretch'):
+    st.markdown('<div style="height:30px"></div>', unsafe_allow_html=True)
+    if st.button('↻ Refresh', width='stretch', key='global-refresh'):
         observe.clear()
         st.rerun()
+
+
+def animated_bars(title, rows, *, label_key, value_key, color='#1759d9', unit='s'):
+    """A compact, data-backed SVG-like CSS chart with a short entrance motion."""
+    values = [row.get(value_key) for row in rows]
+    values = [v for v in values if isinstance(v, (int, float)) and v >= 0]
+    if not values:
+        st.info(f'{title}: no timing values recorded.')
+        return
+    maximum = max(values) or 1
+    body = []
+    for index, row in enumerate(rows):
+        value = row.get(value_key)
+        if not isinstance(value, (int, float)) or value < 0:
+            continue
+        width = min(100, value / maximum * 100)
+        label = escape(str(row.get(label_key, '—')))
+        body.append(
+            f'<div class="bar-row"><div class="bar-label" title="{label}">{label}</div>'
+            f'<div class="bar-track"><div class="bar-fill" style="--w:{width:.3f}%;--i:{index};background:{color}"></div></div>'
+            f'<div class="bar-value">{value:.3f} {unit}</div></div>'
+        )
+    html = f'''<section class="chart-card"><div class="chart-title">{escape(title)}</div>
+    {''.join(body)}<style>
+    *{{box-sizing:border-box}}body{{margin:0;font-family:system-ui,-apple-system,sans-serif;color:#111827}}
+    .chart-card{{padding:18px;border:1px solid #d1d5db;border-radius:12px;background:#fff;min-height:190px}}
+    .chart-title{{font-size:16px;font-weight:650;margin:0 0 17px}}
+    .bar-row{{display:grid;grid-template-columns:minmax(90px,145px) 1fr 76px;gap:10px;align-items:center;margin:12px 0}}
+    .bar-label{{font-size:12px;color:#4b5563;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+    .bar-track{{height:13px;border-radius:8px;background:#edf1f7;overflow:hidden}}
+    .bar-fill{{height:100%;width:var(--w);border-radius:8px;transform-origin:left;animation:grow .85s cubic-bezier(.2,.75,.25,1) both;animation-delay:calc(var(--i)*70ms)}}
+    .bar-value{{font-size:12px;text-align:right;font-variant-numeric:tabular-nums;color:#111827}}
+    @keyframes grow{{from{{transform:scaleX(0)}}to{{transform:scaleX(1)}}}}
+    @media(prefers-reduced-motion:reduce){{.bar-fill{{animation:none}}}}
+    </style></section>'''
+    components.html(html, height=max(205, 72 + len(body) * 38), scrolling=False)
 
 
 def live():
@@ -81,7 +119,7 @@ def live():
             st.write('The saved context points to an API endpoint that is not accepting connections. Docker Desktop or the kind control-plane may be stopped, or the context may contain an old API address.')
         else:
             st.write('Check Docker Desktop and the selected Kubernetes context, then press Refresh. Saved experiment and recovery records remain available while the cluster is offline.')
-        st.code('kind get clusters\nkubectl config get-contexts\nkubectl --context ' + api.context() + ' get nodes', language='bash')
+        st.caption('Start Docker Desktop and the local kind cluster, then refresh.')
         if api.journal_paths():
             st.warning('A recovery safety journal is unresolved. Do not start another recovery run. Verify cluster state and journal resources after the API is reachable.')
         return None
@@ -155,21 +193,25 @@ def recovery_failure_explanation(result, folder):
                         "so it refused the uncordon patch. The pod was not assigned.")
         return ('Repair stopped while activating the simulated node because its labels changed between inspection '
                 'and the guarded uncordon patch. The pod was not assigned.')
-    if 'connection refused' in reason.lower() or 'operation not permitted' in reason.lower():
-        return 'The Kubernetes API could not be reached during this run. The failure evidence was retained.'
-    return reason if len(reason) < 240 else reason[:237] + '…'
+    lowered = reason.lower()
+    if 'connection refused' in lowered or 'operation not permitted' in lowered:
+        return 'The Kubernetes API connection was lost during this run. Cleanup evidence was retained.'
+    if 'patch node' in lowered or 'request is invalid' in lowered:
+        return 'A guarded node repair was refused because the node changed during the operation. The workload was not assigned.'
+    if reason:
+        return 'The recovery action failed. The workload was not confirmed as scheduled; inspect the saved run evidence if needed.'
+    return ''
 
 
 def show_run(run):
     st.caption('Recorded run · ' + run['id'])
     metrics([('Outcome',human(run['status'])),('Actions',run.get('action_count','—')),
              ('Workflow',sec(run.get('elapsed_seconds'))),('Cleanup',human(run.get('cleanup','unknown')))])
-    if run.get('cleanup_reason'):
-        st.warning(run['cleanup_reason'])
+    if run.get('cleanup_reason') and run.get('cleanup') != 'verified':
+        st.warning('Cleanup needs attention: ' + human(run['cleanup']))
     frames=api.recovery_frames(run['folder'])
     if not frames:
-        st.info('No workflow observations were written for this run.')
-        st.write(run.get('reason',''))
+        st.info('No workflow observations were saved for this run.')
         return
     position=st.select_slider('Observation',options=list(range(len(frames))),
                               format_func=lambda i:f"{i+1} · {frames[i]['evidence']['collection_finished_at']}",
@@ -199,7 +241,7 @@ def show_run(run):
             taints=', '.join(t['key'] for t in node.get('spec',{}).get('taints',[])) or 'None'
             bound=sum(x['spec'].get('nodeName')==name for x in pods)
             st.markdown(f'<div class="node"><b>{escape(name)}</b><span>CPU {escape(str(alloc.get("cpu","—")))} · Memory {escape(str(alloc.get("memory","—")))} · Assigned workload pods {bound}<br>Taints: {escape(taints)}</span></div>',unsafe_allow_html=True)
-        st.write('**Planner:**',human(plan.get('status','unknown'))); st.caption(plan.get('reason',''))
+        st.write('**Plan:**',human(plan.get('status','unknown')))
     st.subheader('Action history')
     attempts=run.get('timings',{}).get('action_attempts',[])
     if attempts:
@@ -210,7 +252,6 @@ def show_run(run):
             st.dataframe(pd.DataFrame(intents),hide_index=True,width='stretch'); st.caption('Intent records alone do not confirm API execution.')
         else:
             st.info('No repair action was recorded.')
-    st.caption(run.get('reason',''))
 
 
 if page=='Dashboard':
@@ -246,22 +287,8 @@ if page=='Dashboard':
                     st.bar_chart(chart,height=300,color=[phase_colors.get(phase,'#6b7280') for phase in chart.columns])
                 else:
                     st.info('No pods observed.')
-                st.caption('Infrastructure pods are shown separately from workload and experiment pods. “Running” means Kubernetes reports that pod phase; it does not prove an application is healthy.')
+            st.caption('Infrastructure pods are shown separately from workload pods.')
             st.caption('Data source: Kubernetes API. This cluster does not currently expose Prometheus CPU usage metrics; the charts show declared requests and scheduler capacity, not live CPU utilization.')
-            with st.expander('Current scheduler jobs and workload pods',expanded=True):
-                if jobs:
-                    st.dataframe(pd.DataFrame([{'Volcano job':j['metadata']['name'],'Namespace':j['metadata'].get('namespace'),
-                        'State':j.get('status',{}).get('state',{}).get('phase','Unknown'),
-                        'Min available':j.get('spec',{}).get('minAvailable'),
-                        'Scheduler':j.get('spec',{}).get('schedulerName','default')} for j in jobs]),hide_index=True,width='stretch')
-                else:
-                    st.info('No Volcano Job objects are active now. Run one of the isolated recovery scenarios to create a short-lived test workload.')
-                if workload:
-                    st.dataframe(pd.DataFrame([{'Pod':p['metadata']['name'],'Namespace':p['metadata'].get('namespace'),
-                        'Phase':p.get('status',{}).get('phase','Unknown'),'Node':p.get('spec',{}).get('nodeName') or 'Not assigned'}
-                        for p in workload]),hide_index=True,width='stretch')
-                else:
-                    st.info('No application or experiment pods are currently present; cluster system pods are still monitored.')
         st.subheader('Recent recovery runs')
         runs=api.recovery_runs()
         if runs:
@@ -272,7 +299,7 @@ if page=='Dashboard':
     dashboard_live()
 
 elif page=='Jobs':
-    st.caption('Live read-only inspection. Diagnosis gathers fresh Kubernetes evidence; this page does not change or repair existing jobs.')
+    st.caption('Inspect active Volcano Jobs and collect scheduling evidence for diagnosis.')
     @st.fragment(run_every=10)
     def jobs_live():
         snapshot=live()
@@ -280,7 +307,7 @@ elif page=='Jobs':
             rows=[{'Job':j['metadata']['name'],'Namespace':j['metadata'].get('namespace'),'Phase':j.get('status',{}).get('state',{}).get('phase','Unknown'),
                    'Minimum group':j.get('spec',{}).get('minAvailable'),'Scheduler':j.get('spec',{}).get('schedulerName','default')} for j in snapshot['jobs']['items']]
             if not rows:
-                st.info('No Volcano Job objects are present at this moment. The dashboard will show them when a workload is created.')
+                st.info('No active Volcano Jobs. Recovery test jobs are temporary and cleaned up after each run.')
             else:
                 namespace=st.selectbox('Namespace',['All']+sorted({r['Namespace'] for r in rows}))
                 filtered=[r for r in rows if namespace=='All' or r['Namespace']==namespace]
@@ -296,12 +323,12 @@ elif page=='Jobs':
                         else:
                             st.info(d.get('scheduling_action',{}).get('reason','No supported blocker found'))
                         st.caption('This diagnosis is based on a live API snapshot. It does not execute recovery.')
-                    except Exception as error:
-                        st.error(str(error))
+                    except Exception:
+                        st.error('Could not collect fresh evidence. Check cluster connectivity and refresh.')
     jobs_live()
 
 elif page=='Cluster':
-    st.caption('Live inventory from the Kubernetes API. CPU values are resource requests and allocatable capacity; CPU utilization metrics are not configured in this cluster.')
+    st.caption('Live inventory from Kubernetes. CPU shows requested and allocatable capacity, not CPU utilization.')
     @st.fragment(run_every=10)
     def cluster_live():
         snapshot=live()
@@ -325,19 +352,18 @@ elif page=='Cluster':
             st.dataframe(pd.DataFrame(rows),hide_index=True,width='stretch')
             st.subheader('How this cluster is assembled')
             st.markdown('1. **kind** provides the local Kubernetes cluster.\n2. **Volcano** supplies the batch scheduler and Volcano Job API.\n3. **KWOK** provides simulated worker nodes for repeatable scheduling experiments.\n4. The dashboard reads cluster objects; it does not create or install the cluster.')
-            st.caption('Configuration in this repository: `deploy/kind-volcano.yaml` and `deploy/kwok-nodes.yaml`. Volcano installation is an environment setup step, not automated by this dashboard.')
     cluster_live()
 
 elif page=='Recovery':
     mode=st.segmented_control('Recovery mode',['Run recovery','Run history'],default='Run recovery')
     if mode=='Run recovery':
-        st.caption('Runs one bounded scenario against the configured local cluster: observe → diagnose → plan → validate → repair → observe again → verify cleanup. It creates only owned test resources; it does not repair arbitrary application jobs.')
+        st.caption('Runs a short-lived, isolated recovery test on the local cluster.')
         case=st.selectbox('Scenario',list(api.CASES),format_func=api.CASES.get)
         if st.button('Start recovery',type='primary'):
             try:
                 folder=api.start_recovery(case); st.success('Started '+folder.name)
-            except Exception as error:
-                st.error(str(error))
+            except Exception:
+                st.error('Could not start recovery. Check cluster connectivity and unresolved safety journals.')
 
         @st.fragment(run_every=3)
         def progress():
@@ -345,13 +371,10 @@ elif page=='Recovery':
             if not processes:
                 st.info('No dashboard recovery process has been started.'); return
             selected=st.selectbox('Execution',range(len(processes)),format_func=lambda i:processes[i]['id'])
-            process=processes[selected]; st.write('**Process:**',human(process['status']))
+            process=processes[selected]
             folders=list((process['folder']/'runs').glob('connected-smoke-*'))
             if folders:
                 try:
-                    frames=api.recovery_frames(folders[0])
-                    st.dataframe(pd.DataFrame([{'Observation':f['sequence'],'Planner':human((f.get('plan') or {}).get('status','observing')),
-                                               'Recorded intent':human(f['intent']['action']) if f.get('intent') else '—'} for f in frames]),hide_index=True,width='stretch')
                     result=folders[0]/'result.json'
                     if result.exists():
                         r=api.read_json(result)
@@ -364,11 +387,11 @@ elif page=='Recovery':
                         if api.journal_paths():
                             st.warning('A safety journal is unresolved. Do not start another recovery until its resources are independently checked and the journal is resolved.')
                     elif process['status']=='running':
-                        st.info('Execution or cleanup is in progress. Cleanup may continue after assignment.')
+                        st.info('Recovery is running. Results will appear here when it finishes.')
+                    elif process['status'] != 'running':
+                        st.error('Recovery ended before a result was saved. Check the safety journal before starting another run.')
                 except json.JSONDecodeError:
                     st.info('Updating evidence…')
-            with st.expander('Execution log'):
-                log=process['folder']/'runner.log'; st.code(log.read_text()[-12000:] if log.exists() else 'Waiting for process output…')
         progress()
     else:
         runs=api.recovery_runs()
@@ -379,32 +402,176 @@ elif page=='Recovery':
             st.info('No recorded recovery runs available.')
 
 elif page=='Experiments':
-    study=st.selectbox('Experiment',['Diagnosis benchmark','Repair policy comparison','Recovery timing'])
-    m,t=api.experiments()
+    study=st.selectbox('Experiment',['Diagnosis benchmark','Repair policy comparison'])
+    m,_=api.experiments()
     labels={'message_baseline':'Message-only baseline','structural':'Structural diagnosis','without_reservations':'Without resource reservations','without_selectors_taints':'Without selector and taint checks'}
     if study=='Diagnosis benchmark':
-        st.caption('All methods are scored on the same held-out snapshots with known causes. Exact-set accuracy means every predicted cause must match the full answer set.')
+        st.caption('Held-out synthetic v5 cases. All methods use the same inputs; a case is correct only when every diagnosed cause matches the answer. These are not production accuracy claims.')
         rows=[{'Method':labels.get(k,human(k)),'Exact matches':v['total']['exact_correct'],'Scored cases':v['total']['runs'],
                'Exact-set accuracy (%)':round(100*v['total']['exact_accuracy'],1),
                'Cause precision (%)':round(100*v['multilabel']['micro']['precision'],1),
                'Cause recall (%)':round(100*v['multilabel']['micro']['recall'],1),
                'Cause F1 (%)':round(100*v['multilabel']['micro']['f1'],1)} for k,v in m['diagnosis'].items()]
         df=pd.DataFrame(rows)
-        st.bar_chart(df.set_index('Method')['Exact-set accuracy (%)'],color='#111827',horizontal=True)
+        st.subheader('Exact-set accuracy by method')
+        chart_labels={'Message-only baseline':'Message baseline','Structural diagnosis':'Structural diagnosis',
+                      'Without resource reservations':'No reservations','Without selector and taint checks':'No selector / taint'}
+        chart_df=df.assign(Method=df['Method'].map(chart_labels).fillna(df['Method']))
+        st.bar_chart(chart_df.set_index('Method')['Exact-set accuracy (%)'],color='#1759d9',horizontal=True)
         st.dataframe(df,hide_index=True,width='stretch')
-        with st.expander('What do the method names mean?'):
-            st.markdown('- **Message-only baseline:** predicts from scheduler message text.\n- **Structural diagnosis:** uses the collected scheduling evidence and supported checks.\n- **Without resource reservations:** removes occupied-capacity accounting.\n- **Without selector and taint checks:** removes node eligibility checks for selectors and taints.')
+        st.caption('Message baseline uses scheduler text; structural diagnosis checks cluster evidence. The two “No …” rows show which checks were removed.')
     elif study=='Repair policy comparison':
         st.caption('Snapshot v3 · modeled placement outcomes')
         labels={'no_action':'Untreated workloads','fixed_one_node':'Single-node policy','evidence_driven':'Constraint-aware policy'}
         df=pd.DataFrame([{'Policy':labels[r['method']],'Feasible':r['modeled_feasible'],'Infeasible':r['modeled_infeasible'],'Refused':r['refused'],'Cases':r['blocked_cases']} for r in m['recovery_comparison']])
         st.bar_chart(df.set_index('Policy')[['Feasible','Infeasible','Refused']],horizontal=True); st.dataframe(df,hide_index=True,width='stretch')
+
+elif page=='Performance':
+    st.caption('Recorded recovery timings and cluster tool versions.')
+    try:
+        _, timing_rows, env = api.performance_data()
+    except (OSError, ValueError, KeyError) as error:
+        st.error(f'Could not load saved performance evidence: {error}')
+        timing_rows, env = [], {}
+
+    successful = [r for r in timing_rows if r.get('status') == 'successful_repair']
+    cleanup_ok = sum(r.get('cleanup') == 'verified' for r in timing_rows)
+    assigned = sum(r.get('assignment_observed') is True for r in timing_rows)
+    refused = sum(r.get('status') == 'refused' for r in timing_rows)
+    metrics([
+        ('Timed runs', str(len(timing_rows))),
+        ('Successful repairs', f'{len(successful)} / {len(timing_rows)}'),
+        ('Assignment observed', f'{assigned} / {len(timing_rows)}'),
+        ('Refusal rate · timed runs', f'{refused} / {len(timing_rows)} ({100 * refused / len(timing_rows):.1f}%)' if timing_rows else '—'),
+        ('Cleanup verified', f'{cleanup_ok} / {len(timing_rows)}'),
+    ])
+
+    if timing_rows:
+        stage_labels = {
+            'Detection': 'submission_to_detection_s',
+            'Diagnosis': 'diagnosis_s', 'Planning': 'planning_exclusive_s',
+            'Validation': 'validation_compute_s', 'Repair action': 'action_s',
+            'Detection → assignment': 'detection_to_assignment_observed_s',
+        }
+        stage_rows = []
+        for label, field in stage_labels.items():
+            values = [r.get(field) for r in timing_rows if isinstance(r.get(field), (int, float))]
+            if values:
+                stage_rows.append({'Stage': label, 'Median': float(pd.Series(values).median())})
+        by_stage, by_run = st.columns([1, 1])
+        with by_stage:
+            animated_bars('Typical time by stage · median seconds', stage_rows,
+                          label_key='Stage', value_key='Median', color='#1759d9')
+        with by_run:
+            measure_options = {
+                'Submission → assignment observed': 'submission_to_assignment_observed_s',
+                'Detection → assignment observed': 'detection_to_assignment_observed_s',
+                'Diagnosis to verified assignment': 'workflow_wall_s',
+                'Cleanup': 'cleanup_s', 'Full experiment': 'experiment_wall_s',
+            }
+            selected_measure = st.selectbox('Compare runs by', list(measure_options), key='performance-measure')
+            run_rows = [{'Run': r.get('run_id'), 'Seconds': r.get(measure_options[selected_measure])} for r in timing_rows]
+            animated_bars(selected_measure + ' · seconds', run_rows,
+                          label_key='Run', value_key='Seconds', color='#16a085')
+
+        st.subheader('Timing spread')
+        timing_fields = [
+            ('Detection', 'submission_to_detection_s'), ('Diagnosis', 'diagnosis_s'),
+            ('Planning', 'planning_exclusive_s'), ('Validation', 'validation_compute_s'),
+            ('Repair action', 'action_s'), ('Workflow total', 'workflow_wall_s'),
+            ('Other workflow time', 'other_workflow_s'),
+            ('Submission → detection', 'submission_to_detection_s'),
+            ('Submission → assignment observed', 'submission_to_assignment_observed_s'),
+            ('Detection → assignment observed', 'detection_to_assignment_observed_s'),
+            ('Detection → first action', 'detection_to_first_action_s'),
+            ('First action → assignment observed', 'first_action_to_assignment_observed_s'),
+            ('Last action return → assignment observed', 'last_action_return_to_assignment_observed_s'),
+            ('Initial observation', 'observation_s'),
+            ('Validation evidence observation', 'validation_observation_s'),
+            ('Setup', 'setup_s'), ('Cleanup', 'cleanup_s'), ('Full experiment', 'experiment_wall_s'),
+        ]
+        spread = []
+        for label, field in timing_fields:
+            values = [float(r[field]) for r in timing_rows if isinstance(r.get(field), (int, float))]
+            spread.append({
+                'Measurement': label, 'Runs': len(values),
+                'Median (s)': round(float(pd.Series(values).median()), 4) if values else '—',
+                'P25 (s)': round(float(pd.Series(values).quantile(0.25)), 4) if values else '—',
+                'P75 (s)': round(float(pd.Series(values).quantile(0.75)), 4) if values else '—',
+                'P90 (s)': round(float(pd.Series(values).quantile(0.90)), 4) if values else '—',
+                'Minimum (s)': round(min(values), 4) if values else '—',
+                'Maximum (s)': round(max(values), 4) if values else '—',
+                'Std. dev. (s)': round(float(pd.Series(values).std()), 4) if len(values) > 1 else '—',
+            })
+        st.dataframe(pd.DataFrame(spread), hide_index=True, width='stretch')
+
+        st.subheader('Recovery runs')
+        run_table = []
+        for r in timing_rows:
+            run_table.append({
+                'Run ID': r.get('run_id', '—'), 'Scenario': human(r.get('case', 'unknown')),
+                'Outcome': human(r.get('status', 'unknown')),
+                'Actions': r.get('action_count') if r.get('action_count') is not None else '—',
+                'Added simulated capacity': (
+                    f"{r.get('confirmed_added_nodes') or 0} node(s) · "
+                    f"{(r.get('confirmed_added_cpu_m') or 0) / 1000:.1f} CPU"
+                    if r.get('confirmed_added_nodes') is not None or r.get('confirmed_added_cpu_m') is not None
+                    else '—'
+                ),
+                'Assignment observed': 'Yes' if r.get('assignment_observed') is True else 'No',
+                'Application ready': 'Not measured' if r.get('application_ready_s') is None else sec(r['application_ready_s']),
+                'Application complete': 'Not measured' if r.get('application_completion_s') is None else sec(r['application_completion_s']),
+                'Cleanup': human(r.get('cleanup', 'unknown')),
+                'Diagnosis (s)': sec(r.get('diagnosis_s')),
+                'Planning (s)': sec(r.get('planning_exclusive_s')),
+                'Action (s)': sec(r.get('action_s')),
+                'Assignment observed (s)': sec(r.get('detection_to_assignment_observed_s')),
+                'Cleanup (s)': sec(r.get('cleanup_s')),
+            })
+        st.dataframe(pd.DataFrame(run_table), hide_index=True, width='stretch')
+        st.caption('Assignment means Kubernetes reported a node for each owned pod. KWOK does not run the application container, so readiness and completion are not measured.')
     else:
-        st.caption('Recorded mixed-fault campaign · scheduling assignment')
-        total=next(x for x in t['summary'] if x['metric']=='workflow_wall_s')
-        metrics([('Completed repairs',f"{t['outcomes'].get('successful_repair',0)}/{t['attempted_runs']}"),('Median workflow',sec(total['median'])),('Verified cleanup',f"{t['cleanup_verified']}/{t['attempted_runs']}")])
-        df=pd.DataFrame(t['rows']); st.bar_chart(df.set_index('repetition')[['workflow_wall_s','first_action_to_assignment_observed_s']],color=['#3778f6','#34b89b'])
-        st.dataframe(df[['run_id','status','action_count','workflow_wall_s','cleanup_s']],hide_index=True,width='stretch')
+        st.info('No timed recovery runs have been saved yet.')
+
+    st.subheader('Recorded environment')
+    commands = env.get('commands', [])
+    versions = {'Python': str(env.get('python', 'Not recorded')).split(' ')[0]}
+    packages = {x.get('name', '').lower(): x.get('version') for x in env.get('packages', [])}
+    for command in commands:
+        argv, stdout = command.get('command', []), command.get('stdout', '')
+        if argv[:1] == ['kind']:
+            pieces = stdout.strip().split()
+            versions['kind'] = pieces[1] if len(pieces) > 1 else 'Recorded'
+        elif argv[:1] == ['docker']:
+            try:
+                versions['Docker'] = json.loads(stdout).get('Server', {}).get('Version', 'Recorded')
+            except (ValueError, AttributeError):
+                versions['Docker'] = 'Recorded'
+        elif argv[:1] == ['kubectl']:
+            try:
+                kubernetes = json.loads(stdout)
+                versions['kubectl'] = kubernetes.get('clientVersion', {}).get('gitVersion', 'Recorded')
+                versions['Kubernetes API'] = kubernetes.get('serverVersion', {}).get('gitVersion', 'Recorded')
+            except (ValueError, AttributeError):
+                pass
+    for label, package in [('Streamlit', 'streamlit'), ('Pandas', 'pandas'), ('PyYAML', 'pyyaml')]:
+        if packages.get(package):
+            versions[label] = packages[package]
+    for component, label in [('volcano-scheduler', 'Volcano Scheduler'), ('kwok-controller', 'KWOK')]:
+        images = env.get(component, {}).get('images', [])
+        if images:
+            versions[label] = images[0].rsplit(':', 1)[-1]
+    toolchain = env.get('supplemental_cluster_toolchain', {})
+    release = toolchain.get('volcano_release', {})
+    if release:
+        versions['Helm client'] = toolchain.get('helm_client', 'Not recorded')
+        versions['Volcano Helm chart'] = release.get('chart', 'Not recorded')
+    version_rows = [{'Component': name, 'Version': value} for name, value in versions.items()]
+    if version_rows:
+        st.dataframe(pd.DataFrame(version_rows), hide_index=True, width='stretch')
+    else:
+        st.info('Environment versions have not been captured.')
+    st.caption('Campaign versions come from the saved timing capture. Helm and chart details are a separate read-only cluster capture dated ' + toolchain.get('captured_date', 'unknown') + '.')
 
 elif page=='Datasets':
     name=st.selectbox('Dataset',list(api.settings()['datasets'])); rows=api.dataset(name); df=pd.DataFrame(rows)
@@ -412,7 +579,7 @@ elif page=='Datasets':
     metrics([('Records',len(df)),('Scenario groups',df[group].nunique()),('Dataset',name)])
     groups=st.multiselect('Scenario',sorted(df[group].unique()))
     if groups: df=df[df[group].isin(groups)]
-    search=st.text_input('Search run ID',placeholder='Type or paste a run ID')
+    search=st.text_input('Filter by run ID',placeholder='Enter part or all of a run ID',help='Filters the dataset table to matching run IDs.')
     if search: df=df[df['run_id'].fillna('').astype(str).str.contains(search,case=False,regex=False)]
     preferred=['run_id','scenario','family','injected_cause','scheduled','expected_state','nodes','run_error','cleanup_error']
     st.dataframe(df[[c for c in preferred if c in df.columns]],hide_index=True,width='stretch')

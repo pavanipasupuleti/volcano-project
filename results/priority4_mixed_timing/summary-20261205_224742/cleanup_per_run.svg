@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24" y="38" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#111827">Cleanup time by run</text>
+<text x="238" y="90" text-anchor="end" font-family="Arial,sans-serif" font-size="13" fill="#374151">connected-smoke-7fe5ea8eb1dd</text>
+<rect x="250" y="72" width="605.00" height="24" rx="6" fill="#16a085"/>
+<text x="863.00" y="90" font-family="Arial,sans-serif" font-size="12" fill="#111827">121.467 s</text>
+<text x="238" y="136" text-anchor="end" font-family="Arial,sans-serif" font-size="13" fill="#374151">connected-smoke-2e3598f10454</text>
+<rect x="250" y="118" width="562.90" height="24" rx="6" fill="#16a085"/>
+<text x="820.90" y="136" font-family="Arial,sans-serif" font-size="12" fill="#111827">113.014 s</text>
+<text x="238" y="182" text-anchor="end" font-family="Arial,sans-serif" font-size="13" fill="#374151">connected-smoke-077f6520bdfb</text>
+<rect x="250" y="164" width="569.91" height="24" rx="6" fill="#16a085"/>
+<text x="827.91" y="182" font-family="Arial,sans-serif" font-size="12" fill="#111827">114.423 s</text>
+<text x="238" y="228" text-anchor="end" font-family="Arial,sans-serif" font-size="13" fill="#374151">connected-smoke-ff3ab4c6e401</text>
+<rect x="250" y="210" width="561.53" height="24" rx="6" fill="#16a085"/>
+<text x="819.53" y="228" font-family="Arial,sans-serif" font-size="12" fill="#111827">112.739 s</text>
+<text x="238" y="274" text-anchor="end" font-family="Arial,sans-serif" font-size="13" fill="#374151">connected-smoke-73f6754eb886</text>
+<rect x="250" y="256" width="565.76" height="24" rx="6" fill="#16a085"/>
+<text x="823.76" y="274" font-family="Arial,sans-serif" font-size="12" fill="#111827">113.590 s</text>
+</svg>

@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "dataset_version": "v5",
+  "frozen_at": "2026-12-05T11:15:25.392671+00:00",
+  "purpose": "Larger held-out controlled synthetic evaluation; separate from v1/v2/v3",
+  "seed": 20261207,
+  "planned_cases": 68,
+  "cause_scoring_cases": 56,
+  "recovery_eligible_cases": 48,
+  "families": [
+    "cpu",
+    "memory",
+    "selector",
+    "taint",
+    "gang",
+    "mixed",
+    "healthy",
+    "unsupported"
+  ],
+  "robustness": [
+    "stale",
+    "api_failure",
+    "delayed_assignment",
+    "node_not_ready"
+  ],
+  "cluster_node_counts": [
+    2,
+    3,
+    4
+  ],
+  "diagnosis_methods": [
+    "message_baseline",
+    "structural",
+    "without_reservations",
+    "without_selectors_taints"
+  ],
+  "recovery_methods": [
+    "no_action",
+    "fixed_one_node",
+    "evidence_driven"
+  ],
+  "git_revision_at_freeze": "8c603cc68a8943f8f9c5d9b857ecf7849446c8e5",
+  "source_sha256": {
+    "src/analyze_recovery_job.py": "8eeef315f967092d9310758453e0598d53b8e0dbf2458b84cc41fe0a5cc5124b",
+    "src/baseline_detector.py": "93a116d2a20eef35976018f76c1c42c694fa4e0897dd9c4f7a21992d539ea483",
+    "src/diagnosis_workflow.py": "a3ff7dd37ac7faab65d2b6112c396f3369f5be3c5f931abc9a7a17d72101d841",
+    "src/evaluation_diagnosis.py": "6b0e2116ad7fce2b2428303b6cbd24d285ff02d84caab3141b816b31df8ae131",
+    "src/group_placement.py": "285c504b7a1ae6c852462b385f2155db0cf26df7de5664b581f0669475e2315d",
+    "src/node_eligibility.py": "e9df824edcf8a064a69ad0b5fe62d7fb263aa89edbdd706e0e7fd548121f6896",
+    "src/plan_node_additions.py": "3e29b04f76f641d643b11474772898bfc7ee097bb44b9d8d3adfb722edba2aa6",
+    "src/recovery_candidates.py": "956d7b0b9ca33906643810bc02aeb7ce607af65af305f826acbc9aa8ca848ba6",
+    "src/recovery_executor.py": "d302afe06a09bfbe11b5b8aee6c7ff2f0fc44842288798fb9b4b7d065c88b481",
+    "src/recovery_orchestrator.py": "e025593051e20f14238c1820739d5af2c3700e6d2a51bdceba8d385cffb96c12",
+    "src/recovery_policy.py": "8ccead856011d3a10ed78f6d6203d003d1209c6920e71926d305458aa0de6973",
+    "src/resource_accounting.py": "32c3951cb62e3e0643792304a88f97cfaf50084eca9a79675e92152d5ab84a75",
+    "src/resource_quantities.py": "8fce106a1f74f4d48d98766d056bad1c6e9cba5443ca5c19e8d7a6208b8a3135",
+    "src/score_diagnoser.py": "332d6b4404a7d7698e0812f60ac50bfe18968fd8653b9429cff6053db4af69f8",
+    "src/simulate_recovery.py": "98a328c657e741743426329f32e2a6092759986f3d5cca16b54eaa0c507925cb",
+    "src/validate_repair.py": "b8d8956f4d92757ec04fe1ac04567d683673d0e0176823303698436e8777ce7f",
+    "src/volcano_job_adapter.py": "bf97efd10ce564c7d38c6717c307252db8ffdbb44796a1ac0528103d9764d775",
+    "deploy/recovery-policy.json": "3eb1465c6722b9f597626e7a991c54d980fb8b12f5f2c2e0bd01a0383006be21",
+    "scripts/generate_v5_heldout.py": "9cd035b9e25ce471c21ae4391b0bfe7c122f4aa16aba3adef89329a969f676a7",
+    "scripts/evaluate_v5_heldout.py": "9a618744c7ac9874e37682ff67f01c474e685022a563b4e4be62c4b621cc037c",
+    "scripts/evaluate_v3_preliminary.py": "758d6e3602637f8c931a3f8e8df58ea81df61c31bc31adc97ccfe0de14d6f2d5",
+    "scripts/freeze_v5_heldout.py": "f3818d8b1c2cd85ed7971f4f09b4b9e5cb728b3ecb59ee29f9e378d8a5132562"
+  }
+}
